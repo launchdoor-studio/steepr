@@ -513,7 +513,7 @@ const faqs = [
           </section>
           <section class="doc-section">
             <h2>Contact</h2>
-            <p>For privacy questions, email <a href="mailto:support@maskedsyntax.com">support@maskedsyntax.com</a>.</p>
+            <p>For privacy questions, email <a href="mailto:hello@launchdoor.studio">hello@launchdoor.studio</a>.</p>
           </section>
         </div>
       </main>
@@ -522,7 +522,7 @@ const faqs = [
         <header class="doc-header">
           <h1>Support</h1>
           <p class="lede">
-            Email <a href="mailto:support@maskedsyntax.com">support@maskedsyntax.com</a>
+            Email <a href="mailto:hello@launchdoor.studio">hello@launchdoor.studio</a>
             with your device model, iOS version, and a short description of the issue.
           </p>
         </header>
@@ -540,7 +540,7 @@ const faqs = [
 
     <footer class="site-footer">
       <div class="wrap footer-row">
-        <p>© 2026 Aftaab Siddiqui. Steepr is built for iPhone and Apple Watch.</p>
+        <p>© 2026 <a href="https://launchdoor.studio" rel="noopener">Launchdoor Studio</a>. Steepr is built for iPhone and Apple Watch.</p>
         <nav aria-label="Footer">
           <a href="/privacy/" @click="navigate($event, navItems[1])">Privacy</a>
           <a href="/support/" @click="navigate($event, navItems[2])">Support</a>
