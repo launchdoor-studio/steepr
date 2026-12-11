@@ -28,7 +28,6 @@ Steepr Pro is a one-time purchase for people who brew often.
 - Advanced haptics.
 - Guided re-steeps for later infusions.
 - Stronger completion haptic option.
-- Family Sharing support.
 
 ## Privacy
 

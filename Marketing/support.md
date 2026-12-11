@@ -40,7 +40,7 @@ Steepr Pro includes iCloud sync for teas, preferences, and brew history. Active 
 
 ### How do I restore Steepr Pro?
 
-Open Settings in Steepr and use Restore purchases. Purchases are restored through your Apple ID, and Pro is covered by Family Sharing.
+Open Settings in Steepr and use Restore purchases. Purchases are restored through your Apple ID.
 
 ### How do I contact support?
 

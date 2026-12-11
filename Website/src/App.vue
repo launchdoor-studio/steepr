@@ -223,8 +223,7 @@ const proItems = [
   'iCloud sync for teas, preferences, and brew history',
   'Full brew journal with tasting notes',
   'Guided re-steeps for later infusions',
-  'Stronger completion haptic option',
-  'Family Sharing support'
+  'Stronger completion haptic option'
 ]
 
 const privacySections = [
@@ -304,7 +303,7 @@ const faqs = [
   },
   {
     question: 'How do I restore Steepr Pro?',
-    answer: 'Open Settings in Steepr and use Restore purchases. Purchases are restored through your Apple ID, and Pro is covered by Family Sharing.'
+    answer: 'Open Settings in Steepr and use Restore purchases. Purchases are restored through your Apple ID.'
   }
 ]
 </script>

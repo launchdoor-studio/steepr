@@ -56,7 +56,7 @@ struct PaywallView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("One-time purchase")
                                     .font(compact ? .headline : .title3.bold())
-                                Text("No subscription. Family Sharing supported.")
+                                Text("No subscription. Restore anytime.")
                                     .font(.footnote)
                                     .foregroundStyle(.secondary)
                             }
