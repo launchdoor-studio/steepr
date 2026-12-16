@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1284, initial-scale=1">
+<title>Steepr 1.5.2 screenshots</title>
+<style>
+  @font-face { font-family: "New York"; src: url("file:///System/Library/Fonts/NewYork.ttf"); }
+  @font-face { font-family: "SF Pro"; src: url("file:///System/Library/Fonts/SFNS.ttf"); }
+  @font-face { font-family: "SF Rounded"; src: url("file:///System/Library/Fonts/SFNSRounded.ttf"); }
+
+  :root {
+    --forest: #123f2f;
+    --forest-deep: #0b3022;
+    --cream: #f8f3e8;
+    --paper: #f6f2ea;
+    --sage: #5b6e62;
+    --mist: #d3dfd0;
+    --matcha: rgb(120, 179, 56);
+    --green: rgb(64, 158, 92);
+    --black-tea: rgb(153, 107, 64);
+    --oolong: rgb(217, 115, 46);
+    --chai: rgb(199, 79, 46);
+  }
+  * { box-sizing: border-box; }
+  html, body { width: 1284px; height: 2778px; margin: 0; overflow: hidden; }
+  body { font-family: "SF Pro", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .canvas { position: relative; display: none; width: 1284px; height: 2778px; overflow: hidden; }
+  .light { color: var(--forest); background: radial-gradient(circle at 88% 9%, #e3e7d2, transparent 34%), var(--cream); }
+  .dark { color: var(--cream); background: radial-gradient(circle at 84% 46%, #4f725b, transparent 42%), linear-gradient(160deg, #163f30, #072d20); }
+  .photo { color: var(--cream); background: #0e2a1f url("assets/forest-tea-background.png") center / cover; }
+  .photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,30,22,.72), rgba(8,30,22,.25) 40%, rgba(8,30,22,.55)); }
+
+  .brand { position: absolute; z-index: 2; top: 70px; left: 82px; display: flex; gap: 20px; align-items: center; font-size: 30px; font-weight: 800; letter-spacing: .19em; }
+  .brand-mark { width: 50px; height: 38px; border-radius: 65% 8% 65% 8%; background: currentColor; transform: rotate(-18deg); }
+  h1 { position: absolute; z-index: 2; top: 166px; left: 82px; width: 1120px; margin: 0; font: 800 116px/.94 "New York", Georgia, serif; letter-spacing: -.045em; }
+  .subhead { position: absolute; z-index: 2; top: 440px; left: 84px; width: 1080px; margin: 0; font-size: 41px; line-height: 1.25; }
+  .light .subhead { color: var(--sage); }
+  .dark .subhead, .photo .subhead { color: var(--mist); }
+
+  /* iPhone 17 Pro proportions: 402 × 874 pt screen. */
+  .device { position: absolute; z-index: 2; left: 50%; top: 700px; transform: translateX(-50%); padding: 16px; border-radius: 132px;
+    background: linear-gradient(100deg, #1b211f, #737e79 16%, #121715 42%, #6c7772 74%, #1a201d);
+    box-shadow: 0 60px 120px rgba(6, 34, 24, .38), 0 18px 40px rgba(6, 34, 24, .22), inset 0 0 0 2px rgba(255,255,255,.28); }
+  .screen { position: relative; width: 840px; height: 1826px; border-radius: 116px; overflow: hidden; background: var(--paper); }
+  .screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .island { position: absolute; z-index: 5; top: 24px; left: 50%; transform: translateX(-50%); width: 262px; height: 77px; border-radius: 40px; background: #000; }
+
+  .chip { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 16px; padding: 22px 34px 22px 24px; border-radius: 999px; font-size: 34px; font-weight: 650; white-space: nowrap;
+    background: rgba(11, 48, 34, .86); color: var(--cream); box-shadow: 0 20px 50px rgba(0,0,0,.25); border: 1.5px solid rgba(248,243,232,.16); }
+  .light .chip { background: #fffdf8; color: var(--forest); border-color: rgba(18,63,47,.10); box-shadow: 0 20px 50px rgba(18,63,47,.14); }
+  .tick { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(120,179,56,.22); color: #9fd06a; font-size: 26px; }
+  .light .tick { background: #e4eddc; color: #3e7d4f; }
+
+  svg.icon { display: block; }
+
+  /* ---------- Lock Screen + Live Activity ---------- */
+  .lock { position: absolute; inset: 0; background: url("assets/forest-tea-background.png") 60% center / cover; }
+  .lock::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,22,16,.25), rgba(5,22,16,.05) 45%, rgba(5,22,16,.35)); }
+  .lock-date { position: absolute; z-index: 2; top: 150px; width: 100%; text-align: center; color: rgba(255,255,255,.9); font: 600 44px "SF Pro"; }
+  .lock-time { position: absolute; z-index: 2; top: 196px; width: 100%; text-align: center; color: rgba(255,255,255,.94); font: 700 236px/1 "SF Rounded"; letter-spacing: -.02em; }
+  .live { position: absolute; z-index: 3; left: 29px; right: 29px; top: 1290px; padding: 34px 34px 32px; border-radius: 52px; background: rgba(250, 248, 243, .94); color: #1b1f1d; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .live-row { display: flex; align-items: center; gap: 22px; }
+  .live-name { font-size: 37px; font-weight: 650; }
+  .live-status { margin-top: 4px; font-size: 26px; color: #6d736f; }
+  .live-time { margin-left: auto; font: 700 66px/1 "SF Rounded"; font-variant-numeric: tabular-nums; }
+  .progress { height: 10px; border-radius: 6px; background: rgba(27,31,29,.10); overflow: hidden; }
+  .progress > span { display: block; height: 100%; border-radius: 6px; background: var(--matcha); }
+  .live .progress { margin: 28px 0 26px; }
+  .live-buttons { display: flex; gap: 18px; }
+  .live-btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px; background: rgba(27,31,29,.08); color: #2f6b45; font-size: 30px; font-weight: 600; }
+  .lock-controls { position: absolute; z-index: 3; bottom: 92px; width: 100%; display: flex; justify-content: space-between; padding: 0 96px; }
+  .lock-controls span { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: rgba(20,24,22,.45); backdrop-filter: blur(10px); }
+  .home-bar { position: absolute; z-index: 3; bottom: 18px; left: 50%; transform: translateX(-50%); width: 290px; height: 10px; border-radius: 6px; background: rgba(255,255,255,.85); }
+
+  .island-zoom { position: absolute; z-index: 7; top: 600px; right: 60px; display: flex; align-items: center; justify-content: space-between; width: 470px; height: 132px; padding: 0 46px 0 38px; border-radius: 80px; background: #000;
+    box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.06); color: #fff; font: 600 50px "SF Rounded"; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Widgets ---------- */
+  .widget { position: absolute; z-index: 3; border-radius: 64px; background: #fbfaf6; color: #1b1f1d; box-shadow: 0 40px 90px rgba(0,0,0,.32), 0 0 0 1px rgba(255,255,255,.4); }
+  .w-head { display: flex; align-items: center; gap: 12px; color: #6d736f; font-size: 34px; font-weight: 700; }
+  .w-head small { margin-left: auto; font-size: 26px; font-weight: 500; }
+  .tea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+  .tea-card { padding: 30px 32px 28px; border-radius: 44px; border: 2px solid; }
+  .tea-card .top { display: flex; align-items: center; justify-content: space-between; font-size: 34px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tea-card .name { margin-top: 22px; font-size: 48px; font-weight: 750; }
+  .big-time { font: 700 112px/1 "SF Rounded"; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .w-buttons { display: flex; gap: 16px; margin-top: 30px; }
+  .w-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 76px; border-radius: 999px; font-size: 28px; font-weight: 650; background: rgba(27,31,29,.07); }
+  .w-btn.stop { background: rgba(255, 59, 48, .14); color: #b3261e; }
+  .acc { position: absolute; z-index: 3; color: #fff; }
+  .acc-label { position: absolute; z-index: 3; color: rgba(248,243,232,.7); font-size: 28px; font-weight: 600; letter-spacing: .02em; }
+
+  /* ---------- Feature cards (timing, journal) ---------- */
+  .card { position: absolute; z-index: 3; left: 110px; right: 110px; padding: 56px 60px; border-radius: 72px; background: #fffdf8; color: #1b1f1d; box-shadow: 0 40px 90px rgba(6, 34, 24, .28); }
+  .card-label { font-size: 30px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6f7d73; }
+  .card-title { margin-top: 18px; font: 750 60px/1.1 "SF Pro"; letter-spacing: -.01em; }
+  .outcomes { display: flex; gap: 18px; margin-top: 42px; }
+  .outcome { flex: 1; height: 96px; display: grid; place-items: center; border-radius: 999px; background: #edf0ea; color: #3e5a48; font-size: 34px; font-weight: 600; }
+  .outcome.on { background: #3e6b4c; color: #fff; }
+  .timing-row { display: flex; align-items: center; gap: 34px; margin-top: 18px; }
+  .old-time { font: 600 66px "SF Rounded"; color: #a3aaa5; text-decoration: line-through; text-decoration-thickness: 4px; }
+  .new-time { font: 700 118px/1 "SF Rounded"; color: var(--forest); font-variant-numeric: tabular-nums; }
+  .plus { padding: 14px 26px; border-radius: 999px; background: #e4eddc; color: #2f6b45; font-size: 34px; font-weight: 700; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; margin-top: 44px; padding-top: 40px; border-top: 2px solid #eee9df; font-size: 36px; font-weight: 550; }
+  .toggle { width: 132px; height: 78px; border-radius: 999px; background: #3e6b4c; position: relative; }
+  .toggle::after { content: ""; position: absolute; top: 7px; right: 7px; width: 64px; height: 64px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.2); }
+
+  .stars { display: flex; gap: 14px; margin-top: 30px; }
+  .note { margin-top: 34px; padding: 34px 38px; border-radius: 36px; background: #f4f1ea; font: italic 400 40px/1.35 "New York", Georgia, serif; color: #3b443f; }
+  .meta { display: flex; gap: 16px; margin-top: 30px; }
+  .pill { padding: 14px 26px; border-radius: 999px; background: #edf0ea; color: #3e5a48; font-size: 30px; font-weight: 600; }
+
+  .steps { margin-top: 36px; }
+  .step { display: flex; align-items: center; gap: 30px; padding: 26px 0; border-top: 2px solid #eee9df; font-size: 40px; }
+  .step:first-child { border-top: 0; }
+  .dot { display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%; background: #edf0ea; color: #3e5a48; font-size: 32px; font-weight: 700; }
+  .step.done .dot { background: #e4eddc; color: #2f6b45; }
+  .step.now { margin: 0 -30px; padding: 26px 30px; border-radius: 40px; border-top-color: transparent; background: #fbefe4; }
+  .step.now .dot { background: var(--oolong); color: #fff; }
+  .step.now + .step { border-top-color: transparent; }
+  .step .t { margin-left: auto; font: 650 44px "SF Rounded"; font-variant-numeric: tabular-nums; }
+  .step.done .t { color: #8b948e; }
+  .step .lbl { font-weight: 600; }
+  .step .sub { font-size: 28px; color: #7b847e; margin-top: 4px; }
+
+  /* ---------- Pro ---------- */
+  .pro-card { position: absolute; z-index: 3; left: 96px; right: 96px; top: 700px; padding: 70px 70px 64px; border-radius: 80px; background: linear-gradient(170deg, #fffdf8, #f6f1e6); color: #1b1f1d; box-shadow: 0 50px 110px rgba(0,0,0,.35); }
+  .pro-top { display: flex; align-items: center; gap: 30px; }
+  .pro-badge { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 36px; background: linear-gradient(150deg, #2f6b45, #123f2f); }
+  .pro-name { font: 800 70px/1 "New York", Georgia, serif; letter-spacing: -.02em; color: var(--forest); }
+  .pro-tag { margin-top: 10px; font-size: 32px; color: #6f7d73; }
+  .features { margin-top: 56px; }
+  .feature { display: flex; align-items: center; gap: 34px; padding: 30px 0; border-top: 2px solid #ece6da; }
+  .feature:first-child { border-top: 0; }
+  .f-icon { display: grid; place-items: center; flex: none; width: 92px; height: 92px; border-radius: 30px; background: #e8efe2; }
+  .f-title { font-size: 42px; font-weight: 700; }
+  .f-sub { margin-top: 4px; font-size: 31px; color: #6f7d73; }
+  .price { display: flex; align-items: baseline; justify-content: space-between; margin-top: 44px; padding-top: 46px; border-top: 2px solid #ece6da; }
+  .price strong { font: 800 92px/1 "SF Rounded"; color: var(--forest); }
+  .price span { font-size: 34px; color: #6f7d73; text-align: right; line-height: 1.3; }
+  .buy { margin-top: 44px; height: 128px; display: grid; place-items: center; border-radius: 999px; background: #2f5a3f; color: #fff; font-size: 42px; font-weight: 650; }
+</style>
+</head>
+<body>
+
+<!-- 01 Hero -->
+<section class="canvas light" data-name="quick">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>Matcha to chai,<br>timed in one tap.</h1>
+  <p class="subhead">Pick a tea and Steepr times every steep for you.</p>
+  <div class="device"><div class="screen"><img src="../raw/01-quick-picks.png" alt=""><div class="island"></div></div></div>
+</section>
+
+<!-- 03 Timer -->
+<section class="canvas light" data-name="timer">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>Steep with<br>peace of mind.</h1>
+  <p class="subhead">A clear countdown and a gentle alert when it is ready.</p>
+  <div class="device"><div class="screen"><img src="../raw/04-active-timer.png" alt=""><div class="island"></div></div></div>
+</section>
+
+<!-- 04 Live Activity + Dynamic Island -->
+<section class="canvas dark" data-name="live">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>Your timer<br>stays in view.</h1>
+  <p class="subhead">Follow every brew from the Lock Screen and Dynamic Island.</p>
+  <div class="device"><div class="screen">
+    <div class="lock"></div>
+    <div class="island"></div>
+    <div class="lock-date">Wednesday, December 16</div>
+    <div class="lock-time">9:41</div>
+    <div class="live">
+      <div class="live-row">
+        <svg class="icon" width="58" height="58" viewBox="0 0 24 24" fill="var(--matcha)"><circle cx="12" cy="5" r="2.6"/><circle cx="6.2" cy="8.5" r="2.6"/><circle cx="17.8" cy="8.5" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="6.2" cy="15.5" r="2.6"/><circle cx="17.8" cy="15.5" r="2.6"/><circle cx="12" cy="19" r="2.6"/></svg>
+        <div><div class="live-name">Matcha</div><div class="live-status">Brewing</div></div>
+        <div class="live-time">0:18</div>
+      </div>
+      <div class="progress"><span style="width:40%"></span></div>
+      <div class="live-buttons">
+        <span class="live-btn"><svg width="22" height="24" viewBox="0 0 22 24" fill="currentColor"><rect x="2" y="2" width="6" height="20" rx="2"/><rect x="14" y="2" width="6" height="20" rx="2"/></svg>Pause</span>
+        <span class="live-btn"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 4l14 14M18 4L4 18"/></svg>Cancel</span>
+      </div>
+    </div>
+    <div class="lock-controls">
+      <span><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M9 2h6l-1 6h-4zM10 9h4v11a2 2 0 0 1-4 0z"/></svg></span>
+      <span><svg width="46" height="40" viewBox="0 0 26 22" fill="none" stroke="#fff" stroke-width="2.2"><rect x="1.5" y="5" width="23" height="15" rx="3"/><path d="M8 5l2-3h6l2 3"/><circle cx="13" cy="12.5" r="4"/></svg></span>
+    </div>
+    <div class="home-bar"></div>
+  </div></div>
+  <div class="island-zoom">
+    <svg class="icon" width="60" height="60" viewBox="0 0 24 24" fill="var(--matcha)"><circle cx="12" cy="5" r="2.6"/><circle cx="6.2" cy="8.5" r="2.6"/><circle cx="17.8" cy="8.5" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="6.2" cy="15.5" r="2.6"/><circle cx="17.8" cy="15.5" r="2.6"/><circle cx="12" cy="19" r="2.6"/></svg>
+    <span>0:18</span>
+  </div>
+</section>
+
+<!-- 05 Widgets -->
+<section class="canvas photo" data-name="widgets">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>Brew straight<br>from a widget.</h1>
+  <p class="subhead">Start a favorite from your Home Screen and watch it count down.</p>
+
+  <div class="widget" style="left:96px; right:96px; top:760px; padding:46px 48px 52px;">
+    <div class="w-head">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C10 3 4 8 4 15c0 2 .6 3.7 1.6 5L3 22.5 4.5 24l2.4-2.5C8.3 22.5 10 23 12 23c7 0 10-7 8-20z"/></svg>
+      Quick Brew <small>Tap to start</small>
+    </div>
+    <div class="tea-grid">
+      <div class="tea-card" style="color:var(--matcha); background:linear-gradient(135deg, rgba(120,179,56,.22), rgba(120,179,56,.09)); border-color:rgba(120,179,56,.28)">
+        <div class="top"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.6"/><circle cx="6.2" cy="8.5" r="2.6"/><circle cx="17.8" cy="8.5" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="6.2" cy="15.5" r="2.6"/><circle cx="17.8" cy="15.5" r="2.6"/><circle cx="12" cy="19" r="2.6"/></svg>30s</div>
+        <div class="name" style="color:#4f7d22">Matcha</div>
+      </div>
+      <div class="tea-card" style="color:var(--green); background:linear-gradient(135deg, rgba(64,158,92,.22), rgba(64,158,92,.09)); border-color:rgba(64,158,92,.28)">
+        <div class="top"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C10 3 4 8 4 15c0 2 .6 3.7 1.6 5L3 22.5 4.5 24l2.4-2.5C8.3 22.5 10 23 12 23c7 0 10-7 8-20z"/></svg>2m 30s</div>
+        <div class="name" style="color:#2d7444">Green</div>
+      </div>
+      <div class="tea-card" style="color:var(--oolong); background:linear-gradient(135deg, rgba(217,115,46,.22), rgba(217,115,46,.09)); border-color:rgba(217,115,46,.28)">
+        <div class="top"><svg width="30" height="34" viewBox="0 0 20 24" fill="currentColor"><path d="M10 0c1 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 3-7 0 3 1 4 2 4 0-4 1-8 3-12z"/></svg>3m 30s</div>
+        <div class="name" style="color:#a9531a">Oolong</div>
+      </div>
+      <div class="tea-card" style="color:var(--black-tea); background:linear-gradient(135deg, rgba(153,107,64,.22), rgba(153,107,64,.09)); border-color:rgba(153,107,64,.28)">
+        <div class="top"><svg width="38" height="30" viewBox="0 0 28 22" fill="currentColor"><path d="M3 3h18v8a8 8 0 0 1-16 0V3zm18 2h2a4 4 0 0 1 0 8h-2.4l.4-2h2a2 2 0 0 0 0-4h-2zM0 19h26c-1 2-3 3-5 3H5c-2 0-4-1-5-3z"/></svg>4m</div>
+        <div class="name" style="color:#7a522d">Black</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="widget" style="left:96px; width:540px; top:1440px; padding:42px 44px 44px;">
+    <div class="w-head">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C10 3 4 8 4 15c0 2 .6 3.7 1.6 5L3 22.5 4.5 24l2.4-2.5C8.3 22.5 10 23 12 23c7 0 10-7 8-20z"/></svg>
+      Current Brew
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; margin-top:28px; font-size:38px; font-weight:650;">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--matcha)"><circle cx="12" cy="5" r="2.6"/><circle cx="6.2" cy="8.5" r="2.6"/><circle cx="17.8" cy="8.5" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="6.2" cy="15.5" r="2.6"/><circle cx="17.8" cy="15.5" r="2.6"/><circle cx="12" cy="19" r="2.6"/></svg>Matcha
+    </div>
+    <div class="big-time" style="margin-top:14px">0:18</div>
+    <div class="progress" style="margin-top:22px"><span style="width:40%"></span></div>
+    <div class="w-buttons">
+      <span class="w-btn"><svg width="20" height="22" viewBox="0 0 22 24" fill="currentColor"><rect x="2" y="2" width="6" height="20" rx="2"/><rect x="14" y="2" width="6" height="20" rx="2"/></svg>Pause</span>
+      <span class="w-btn stop"><svg width="18" height="18" viewBox="0 0 22 22" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M4 4l14 14M18 4L4 18"/></svg>Stop</span>
+    </div>
+  </div>
+
+  <div class="widget" style="left:684px; right:96px; top:1440px; height:466px; padding:44px; display:flex; flex-direction:column; justify-content:center; gap:44px; background:rgba(20, 40, 32, .55); color:#fff; backdrop-filter: blur(20px); box-shadow:0 40px 90px rgba(0,0,0,.3), inset 0 0 0 2px rgba(255,255,255,.14);">
+    <div style="display:flex; align-items:center; gap:30px;">
+      <div style="position:relative; width:150px; height:150px; flex:none;">
+        <svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="105.6 263.9" transform="rotate(-90 50 50)"/></svg>
+        <div style="position:absolute; inset:0; display:grid; place-items:center; font:700 38px 'SF Rounded';">0:18</div>
+      </div>
+      <div style="font-size:32px; font-weight:600; color:rgba(255,255,255,.72); line-height:1.3">Lock Screen</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:22px;">
+      <svg width="52" height="42" viewBox="0 0 28 22" fill="rgba(255,255,255,.7)"><path d="M3 3h18v8a8 8 0 0 1-16 0V3zm18 2h2a4 4 0 0 1 0 8h-2.4l.4-2h2a2 2 0 0 0 0-4h-2zM0 19h26c-1 2-3 3-5 3H5c-2 0-4-1-5-3z"/></svg>
+      <div><div style="font-size:40px; font-weight:700">Matcha</div><div style="font-size:32px; color:rgba(255,255,255,.75); font-variant-numeric:tabular-nums">0:18</div></div>
+    </div>
+  </div>
+
+  <div class="chip" style="left:96px; top:2060px;"><span class="tick">✓</span>Pause or stop without opening the app</div>
+</section>
+
+<!-- 06 Library -->
+<section class="canvas dark" data-name="library">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>A tea for<br>every mood.</h1>
+  <p class="subhead">Explore 52 guided teas, organized and easy to find.</p>
+  <div class="device"><div class="screen"><img src="../raw/02-library.png" alt=""><div class="island"></div></div></div>
+</section>
+
+<!-- 07 Learns your steep -->
+<section class="canvas light" data-name="learn">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>Learns your<br>perfect steep.</h1>
+  <p class="subhead">Tell Steepr how the cup tasted and it adjusts next time.</p>
+
+  <div class="card" style="top:760px;">
+    <div class="card-label">After your brew</div>
+    <div class="card-title">How was your Green?</div>
+    <div class="outcomes">
+      <div class="outcome on">Too weak</div>
+      <div class="outcome">Good</div>
+      <div class="outcome">Too strong</div>
+    </div>
+  </div>
+
+  <svg style="position:absolute; z-index:3; left:606px; top:1270px" width="72" height="110" viewBox="0 0 72 110" fill="none" stroke="#3e6b4c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M36 6v90M12 74l24 24 24-24"/></svg>
+
+  <div class="card" style="top:1430px;">
+    <div class="card-label">Next time</div>
+    <div class="timing-row" style="margin-top:30px">
+      <span class="old-time">2m 30s</span>
+      <span class="plus">+15s</span>
+    </div>
+    <div class="new-time" style="margin-top:20px">2m 45s</div>
+    <div class="toggle-row">Use 2m 45s next time <span class="toggle"></span></div>
+  </div>
+
+  <div class="chip" style="left:110px; top:2400px;"><span class="tick">✓</span>Your timing, saved per tea</div>
+</section>
+
+<!-- 08 Journal + re-steeps -->
+<section class="canvas dark" data-name="journal">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>Make the next<br>cup yours.</h1>
+  <p class="subhead">Rate each brew, add a note, and re-steep with guided timing.</p>
+
+  <div class="card" style="top:700px; padding-bottom:60px;">
+    <div class="card-label">Brew journal</div>
+    <div class="card-title">Tieguanyin</div>
+    <div class="stars">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="#e8b23a"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="#e8b23a"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="#e8b23a"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="#e8b23a"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#c9c3b6" stroke-width="1.6"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+    </div>
+    <div class="note">“Orchid on the nose. Sweeter and rounder by the second cup.”</div>
+    <div class="meta"><span class="pill">Good</span><span class="pill">90°C</span><span class="pill">3 infusions</span></div>
+  </div>
+
+  <div class="card" style="top:1530px;">
+    <div class="card-label">Guided re-steeps</div>
+    <div class="steps">
+      <div class="step done"><span class="dot">✓</span><div class="lbl">Infusion 1</div><span class="t">3:30</span></div>
+      <div class="step done"><span class="dot">✓</span><div class="lbl">Infusion 2</div><span class="t">4:00</span></div>
+      <div class="step now"><span class="dot">3</span><div><div class="lbl">Infusion 3</div><div class="sub">Steeping now</div></div><span class="t">4:30</span></div>
+      <div class="step"><span class="dot">4</span><div class="lbl">Infusion 4</div><span class="t">5:00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Pro -->
+<section class="canvas photo" data-name="pro">
+  <div class="brand"><span class="brand-mark"></span>STEEPR</div>
+  <h1>One purchase.<br>More tea.</h1>
+  <p class="subhead">Steepr Pro is yours forever. No subscription.</p>
+
+  <div class="pro-card">
+    <div class="pro-top">
+      <div class="pro-badge"><svg width="66" height="66" viewBox="0 0 24 24" fill="#f8f3e8"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8zM18.5 13l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></svg></div>
+      <div><div class="pro-name">Steepr Pro</div><div class="pro-tag">Save, sync, and repeat your best tea routines.</div></div>
+    </div>
+    <div class="features">
+      <div class="feature"><span class="f-icon"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2f6b45" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><div><div class="f-title">Unlimited custom teas</div><div class="f-sub">Save every recipe you love.</div></div></div>
+      <div class="feature"><span class="f-icon"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2f6b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><div><div class="f-title">Guided re-steeps</div><div class="f-sub">Longer timing for each infusion.</div></div></div>
+      <div class="feature"><span class="f-icon"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2f6b45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><div><div class="f-title">Full brew journal</div><div class="f-sub">Every note, rating, and brew.</div></div></div>
+      <div class="feature"><span class="f-icon"><svg width="50" height="40" viewBox="0 0 28 20" fill="#2f6b45"><path d="M7 19a6 6 0 0 1-.8-12A8 8 0 0 1 21.6 6 6.5 6.5 0 0 1 21 19z"/></svg></span><div><div class="f-title">iCloud sync</div><div class="f-sub">Your library on every device.</div></div></div>
+      <div class="feature"><span class="f-icon"><svg width="50" height="46" viewBox="0 0 28 24" fill="none" stroke="#2f6b45" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="10" height="18" rx="3"/><path d="M5 8v8M2 10v4M23 8v8M26 10v4"/></svg></span><div><div class="f-title">Stronger haptics</div><div class="f-sub">Feel it when your tea is ready.</div></div></div>
+    </div>
+    <div class="price"><strong>$5.99</strong><span>One-time purchase<br>Restore anytime</span></div>
+    <div class="buy">Unlock forever</div>
+  </div>
+</section>
+
+<script>
+  const shot = new URLSearchParams(location.search).get("shot") || "quick";
+  const section = document.querySelector(`[data-name="${shot}"]`);
+  if (section) section.style.display = "block";
+</script>
+</body>
+</html>
