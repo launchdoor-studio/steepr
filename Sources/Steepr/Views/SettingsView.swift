@@ -106,9 +106,9 @@ struct SettingsView: View {
                             Label("Keep your full tea journal", systemImage: "sparkles")
                         }
                     }
-                    Link("Privacy policy", destination: URL(string: "https://steepr.maskedsyntax.com/privacy")!)
-                    Link("Support", destination: URL(string: "https://steepr.maskedsyntax.com/support")!)
-                    Link("Contact support", destination: URL(string: "mailto:support@maskedsyntax.com")!)
+                    Link("Privacy policy", destination: URL(string: "https://steepr.launchdoor.studio/privacy")!)
+                    Link("Support", destination: URL(string: "https://steepr.launchdoor.studio/support")!)
+                    Link("Contact support", destination: URL(string: "mailto:hello@launchdoor.studio")!)
                 }
 
                 #if DEBUG
@@ -126,7 +126,7 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .sheet(isPresented: $showingPaywall) {
-                PaywallView(trigger: "Settings")
+                PaywallView()
             }
             .task {
                 await refreshNotificationStatus()

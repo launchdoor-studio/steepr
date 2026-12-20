@@ -6,125 +6,62 @@ struct PaywallView: View {
     @EnvironmentObject private var purchaseCoordinator: PurchaseCoordinator
     @Environment(\.dismiss) private var dismiss
 
-    let trigger: String
-
     var body: some View {
         NavigationStack {
-            GeometryReader { proxy in
-                let compact = proxy.size.height < 720
-                let columns = [
-                    GridItem(.flexible(), spacing: compact ? 10 : 12),
-                    GridItem(.flexible(), spacing: compact ? 10 : 12)
-                ]
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Get more from every leaf")
+                            .font(.system(.largeTitle, design: .serif).bold())
+                            .foregroundStyle(SteeprPalette.ink)
+                        Text("Good tea can be steeped again and again. Steepr Pro times each infusion for you.")
+                            .font(.body)
+                            .foregroundStyle(SteeprPalette.inkSecondary)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
 
-                VStack(spacing: compact ? 12 : 18) {
-                    Spacer(minLength: 0)
-
-                    VStack(spacing: compact ? 10 : 14) {
-                        ZStack {
-                            Circle()
-                                .fill(TeaColorSlot.green.color.opacity(0.13))
-                                .frame(width: compact ? 70 : 88, height: compact ? 70 : 88)
-                            Image(systemName: "sparkles")
-                                .font(.system(size: compact ? 30 : 38, weight: .semibold))
-                                .foregroundStyle(TeaColorSlot.green.color)
-                        }
-
-                        VStack(spacing: 6) {
-                            Text("Steepr Pro")
-                                .font((compact ? Font.title : .largeTitle).bold())
-                                .multilineTextAlignment(.center)
-                            Text("Save, sync, and repeat your best tea routines.")
-                                .font(compact ? .subheadline : .title3)
-                                .foregroundStyle(.secondary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
+                    if let oolong = Tea.builtIns.first(where: { $0.name == "Oolong" }) {
+                        ReSteepChart(tea: oolong)
                     }
 
-                    LazyVGrid(columns: columns, spacing: compact ? 10 : 12) {
-                        PaywallFeatureCard(symbol: "plus.circle.fill", title: "Unlimited teas", detail: "Save every recipe.")
-                        PaywallFeatureCard(symbol: "clock.arrow.circlepath", title: "Brew journal", detail: "Keep notes and history.")
-                        PaywallFeatureCard(symbol: "arrow.clockwise", title: "Guided re-steeps", detail: "Timed later infusions.")
-                        PaywallFeatureCard(symbol: "icloud.fill", title: "iCloud sync", detail: "Sync across devices.")
+                    VStack(alignment: .leading, spacing: 16) {
+                        ProBenefitRow(
+                            symbol: "book.closed",
+                            title: "Full brew history",
+                            detail: "Every brew and note, not just the last five."
+                        )
+                        ProBenefitRow(
+                            symbol: "icloud",
+                            title: "iCloud sync",
+                            detail: "Your teas and history on all your devices."
+                        )
+                        ProBenefitRow(
+                            symbol: "hand.tap",
+                            title: "Stronger haptics",
+                            detail: "A firmer tap when your tea is ready."
+                        )
                     }
-
-                    Spacer(minLength: 0)
-
-                    VStack(spacing: compact ? 9 : 12) {
-                        HStack(alignment: .firstTextBaseline) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text("One-time purchase")
-                                    .font(compact ? .headline : .title3.bold())
-                                Text("No subscription. Restore anytime.")
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                            }
-
-                            Spacer()
-
-                            Text(purchaseCoordinator.priceText ?? "Loading…")
-                                .font((compact ? Font.title3 : .title).bold())
-                                .foregroundStyle(TeaColorSlot.green.color)
-                        }
-
-                        Button {
-                            Task {
-                                await purchaseCoordinator.purchasePro(store: teaStore, brewSessionStore: brewSessionStore)
-                                if teaStore.preferences.proPurchased {
-                                    dismiss()
-                                }
-                            }
-                        } label: {
-                            if purchaseCoordinator.isLoading {
-                                ProgressView()
-                                    .frame(maxWidth: .infinity)
-                            } else if let priceText = purchaseCoordinator.priceText {
-                                Text("Unlock forever - \(priceText)")
-                                    .frame(maxWidth: .infinity)
-                            } else {
-                                Text("Steepr Pro unavailable")
-                                    .frame(maxWidth: .infinity)
-                            }
-                        }
-                        .disabled(purchaseCoordinator.isLoading || !purchaseCoordinator.isProductAvailable)
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-
-                        Button("Restore purchase") {
-                            Task {
-                                await purchaseCoordinator.restorePurchases(store: teaStore, brewSessionStore: brewSessionStore)
-                                if teaStore.preferences.proPurchased {
-                                    dismiss()
-                                }
-                            }
-                        }
-                        .font(.subheadline.weight(.medium))
-                        .frame(maxWidth: .infinity)
-
-                        if let errorMessage = purchaseCoordinator.errorMessage {
-                            Text(errorMessage)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .frame(maxWidth: .infinity)
-                                .multilineTextAlignment(.center)
-                        }
-                    }
-                    .padding(compact ? 14 : 16)
-                    .background(.thinMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .padding(.horizontal, compact ? 20 : 28)
-                    .padding(.bottom, compact ? 10 : 16)
                 }
-                .padding(.horizontal, compact ? 16 : 24)
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
             }
-            .navigationTitle(trigger)
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
+            .scrollBounceBehavior(.basedOnSize)
+            .background(SteeprPalette.background.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom) { purchaseBar }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                    }
+                    .accessibilityLabel("Close")
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Restore", action: restore)
+                        .accessibilityLabel("Restore purchase")
+                        .disabled(purchaseCoordinator.isLoading)
                 }
             }
             .task {
@@ -132,43 +69,136 @@ struct PaywallView: View {
             }
         }
     }
-}
 
-private struct PaywallFeatureCard: View {
-    let symbol: String
-    let title: String
-    let detail: String
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Image(systemName: symbol)
-                .font(.system(size: 23, weight: .semibold))
-                .foregroundStyle(TeaColorSlot.green.color)
-                .frame(width: 42, height: 42)
-                .background(TeaColorSlot.green.color.opacity(0.12))
-                .clipShape(Circle())
-
-            VStack(spacing: 4) {
-                Text(title)
+    private var purchaseBar: some View {
+        VStack(spacing: 10) {
+            Button(action: purchase) {
+                purchaseLabel
                     .font(.headline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.78)
-                Text(detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.82)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+                    .background(SteeprPalette.accentSolid, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .disabled(purchaseCoordinator.isLoading || !purchaseCoordinator.isProductAvailable)
+
+            Text("Pay once, keep it forever. No subscription.")
+                .font(.footnote)
+                .foregroundStyle(SteeprPalette.inkSecondary)
+
+            if let errorMessage = purchaseCoordinator.errorMessage {
+                Text(errorMessage)
+                    .font(.footnote)
+                    .foregroundStyle(SteeprPalette.temperature)
                     .multilineTextAlignment(.center)
             }
         }
-        .padding(12)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 12)
+        .frame(maxWidth: 520)
         .frame(maxWidth: .infinity)
-        .frame(height: 126)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .stroke(Color.secondary.opacity(0.14), lineWidth: 1)
+        .background(SteeprPalette.background.ignoresSafeArea())
+    }
+
+    @ViewBuilder
+    private var purchaseLabel: some View {
+        if purchaseCoordinator.isLoading {
+            ProgressView()
+                .tint(.white)
+        } else if let priceText = purchaseCoordinator.priceText {
+            Text("Get Steepr Pro for \(priceText)")
+        } else {
+            Text("Steepr Pro unavailable")
         }
+    }
+
+    private func purchase() {
+        Task {
+            await purchaseCoordinator.purchasePro(store: teaStore, brewSessionStore: brewSessionStore)
+            dismissIfPurchased()
+        }
+    }
+
+    private func restore() {
+        Task {
+            await purchaseCoordinator.restorePurchases(store: teaStore, brewSessionStore: brewSessionStore)
+            dismissIfPurchased()
+        }
+    }
+
+    private func dismissIfPurchased() {
+        if teaStore.preferences.proPurchased {
+            dismiss()
+        }
+    }
+}
+
+/// Shows how guided re-steeps lengthen each infusion, using the app's real timings.
+private struct ReSteepChart: View {
+    let tea: Tea
+
+    private let infusions = 1...4
+    private let tallestBar: CGFloat = 96
+
+    private func seconds(_ infusion: Int) -> Int {
+        tea.steepSeconds(forInfusion: infusion, proPurchased: true)
+    }
+
+    private func barHeight(_ infusion: Int) -> CGFloat {
+        tallestBar * CGFloat(seconds(infusion)) / CGFloat(seconds(infusions.upperBound))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("\(tea.name), steeped four times")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(SteeprPalette.ink)
+
+            HStack(alignment: .bottom, spacing: 10) {
+                ForEach(infusions, id: \.self) { infusion in
+                    VStack(spacing: 8) {
+                        Text(String(format: "%d:%02d", seconds(infusion) / 60, seconds(infusion) % 60))
+                            .font(.system(.title3, design: .serif).bold().monospacedDigit())
+                            .foregroundStyle(SteeprPalette.ink)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(tea.colorSlot.color.opacity(1.15 - Double(infusion) * 0.2))
+                            .frame(height: barHeight(infusion))
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .padding(18)
+        .background(SteeprPalette.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct ProBenefitRow: View {
+    let symbol: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 16) {
+            Image(systemName: symbol)
+                .font(.title3)
+                .foregroundStyle(SteeprPalette.accent)
+                .frame(width: 30)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(SteeprPalette.ink)
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(SteeprPalette.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }

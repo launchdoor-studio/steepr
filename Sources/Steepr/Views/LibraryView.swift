@@ -7,7 +7,6 @@ struct LibraryView: View {
     @Binding var path: NavigationPath
 
     @State private var showingAddTea = false
-    @State private var showingPaywall = false
     @State private var showingFavoriteLimit = false
     @State private var pendingTeaDeleteIDs: [Tea.ID] = []
     @State private var searchText = ""
@@ -70,11 +69,7 @@ struct LibraryView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
-                        if teaStore.canAddCustomTea {
-                            showingAddTea = true
-                        } else {
-                            showingPaywall = true
-                        }
+                        showingAddTea = true
                     } label: {
                         Image(systemName: "plus")
                     }
@@ -93,9 +88,6 @@ struct LibraryView: View {
             }
             .sheet(isPresented: $showingAddTea) {
                 AddTeaSheet(defaultSteepSeconds: teaStore.preferences.defaultSteepSeconds)
-            }
-            .sheet(isPresented: $showingPaywall) {
-                PaywallView(trigger: "Custom teas")
             }
             .alert("Favorite limit reached", isPresented: $showingFavoriteLimit) {
                 Button("OK", role: .cancel) { }

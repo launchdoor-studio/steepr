@@ -9,7 +9,7 @@ Steepr is a calm tea timer and brew guide for iPhone and Apple Watch. Choose you
 - 52 built-in tea guides, from everyday green and black tea to Sencha, Gyokuro, oolong varieties, herbal infusions, and pu-erh.
 - One-tap Quick Picks before you set up favorites.
 - Searchable library grouped by tea family.
-- Custom teas with steep time, temperature, notes, color, and icon.
+- Unlimited custom teas with steep time, temperature, notes, color, and icon.
 - Sequential timer controls with pause, resume, cancel, and brew-again actions.
 - Lock Screen widgets and Live Activities for the active brew.
 - Apple Watch quick-start favorites, active timer controls, haptics, and complications.
@@ -23,9 +23,8 @@ Steepr is a calm tea timer and brew guide for iPhone and Apple Watch. Choose you
 
 Steepr Pro is a one-time purchase for people who brew often.
 
-- Unlimited custom teas.
 - iCloud sync for teas, preferences, and brew history.
-- Advanced haptics.
+- Full brew history, with every rating and note.
 - Guided re-steeps for later infusions.
 - Stronger completion haptic option.
 

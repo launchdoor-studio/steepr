@@ -79,7 +79,7 @@ struct BrewHistoryView: View {
         #endif
         .searchable(text: $searchText, prompt: "Search brews")
         .sheet(isPresented: $showingPaywall) {
-            PaywallView(trigger: "Brew journal")
+            PaywallView()
         }
         .sheet(item: $journalSession) { session in
             NavigationStack {

@@ -9,7 +9,6 @@ struct TeaDetailView: View {
     @Binding var selectedTab: Int
 
     @State private var showingEdit = false
-    @State private var showingPaywall = false
     @State private var showingFavoriteLimit = false
     @State private var showingDeleteConfirmation = false
 
@@ -106,9 +105,6 @@ struct TeaDetailView: View {
                 editingTea: currentTea,
                 defaultSteepSeconds: teaStore.preferences.defaultSteepSeconds
             )
-        }
-        .sheet(isPresented: $showingPaywall) {
-            PaywallView(trigger: "Custom teas")
         }
         .alert("Favorite limit reached", isPresented: $showingFavoriteLimit) {
             Button("OK", role: .cancel) { }

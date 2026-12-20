@@ -219,9 +219,8 @@ const features = [
 ]
 
 const proItems = [
-  'Unlimited custom teas',
   'iCloud sync for teas, preferences, and brew history',
-  'Full brew journal with tasting notes',
+  'Full brew history, with every rating and note',
   'Guided re-steeps for later infusions',
   'Stronger completion haptic option'
 ]
@@ -290,8 +289,8 @@ const faqs = [
     answer: 'Open the Library tab, choose to add a tea, then set the name, steep time, temperature, notes, color, and icon.'
   },
   {
-    question: 'Why can I only create a few custom teas?',
-    answer: 'The free version includes a small number of custom teas. Steepr Pro unlocks unlimited custom teas.'
+    question: 'How many custom teas can I add?',
+    answer: 'As many as you like, for free. Versions before 1.5.3 were limited to three without Steepr Pro, so update the app if you still see a limit.'
   },
   {
     question: 'Do widgets, Live Activities, and the Dynamic Island follow the active timer?',
@@ -474,7 +473,7 @@ const faqs = [
             <div class="pro-copy">
               <h2 id="pro-title">Steepr Pro is one purchase. No subscription.</h2>
               <p>
-                The free app covers the timer, all 52 guides, and a few custom teas.
+                The free app covers the timer, all 52 guides, and as many custom teas as you like.
                 Pro is for people who brew often and want everything to follow them.
               </p>
             </div>

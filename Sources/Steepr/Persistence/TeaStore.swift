@@ -51,10 +51,6 @@ final class TeaStore: ObservableObject {
         }
     }
 
-    var canAddCustomTea: Bool {
-        preferences.proPurchased || customTeas.count < 3
-    }
-
     func tea(with id: Tea.ID) -> Tea? {
         if let tea = teas.first(where: { $0.id == id }) {
             return tea

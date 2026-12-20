@@ -77,7 +77,7 @@ struct BrewView: View {
                 await refreshNotificationStatus()
             }
             .sheet(isPresented: $showingPaywall) {
-                PaywallView(trigger: "Guided infusions")
+                PaywallView()
             }
             .confirmationDialog(
                 "Cancel timer?",

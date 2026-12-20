@@ -11,6 +11,6 @@ Routes:
 Maintenance checklist:
 
 - Keep App Store links aligned with the live listing.
-- Confirm support email routing for `support@maskedsyntax.com`.
+- Confirm support email routing for `hello@launchdoor.studio`.
 - Re-check the privacy policy against shipped capabilities in App Store Connect.
 - Refresh website images when app screens or Pro features change.

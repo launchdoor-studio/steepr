@@ -2,7 +2,7 @@
 
 For help with Steepr, email:
 
-support@maskedsyntax.com
+hello@launchdoor.studio
 
 ## Common Questions
 
@@ -10,9 +10,9 @@ support@maskedsyntax.com
 
 Open the Library tab, choose to add a tea, then set the name, steep time, temperature, notes, color, and icon.
 
-### Why can I only create a few custom teas?
+### How many custom teas can I add?
 
-The free version includes a small number of custom teas. Steepr Pro unlocks unlimited custom teas.
+As many as you like, for free. Versions before 1.5.3 were limited to three without Steepr Pro, so update the app if you still see a limit.
 
 ### How do I use Steepr on Apple Watch?
 
@@ -25,10 +25,6 @@ Yes. Steepr provides App Intents, so you can start a tea by voice with Siri or f
 ### How do guided re-steeps work?
 
 After an infusion finishes, Steepr offers the next one with its timing already adjusted, so oolong, pu-erh, and gongfu sessions stay on track. Guided re-steeps are part of Steepr Pro.
-
-### Where does the daily caffeine total come from?
-
-It is estimated from the teas you brewed today and shown on the Brew tab. It is a guide for your own reference, not a medical measurement.
 
 ### Do widgets, Live Activities, and the Dynamic Island follow the active timer?
 
@@ -44,4 +40,4 @@ Open Settings in Steepr and use Restore purchases. Purchases are restored throug
 
 ### How do I contact support?
 
-Email support@maskedsyntax.com with your device model, iOS or watchOS version, and a short description of the issue.
+Email hello@launchdoor.studio with your device model, iOS or watchOS version, and a short description of the issue.
