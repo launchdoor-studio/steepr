@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steepr 1.5.4 localized screenshots</title>
+<style>
+  @font-face { font-family: "SF Pro"; src: url("file:///System/Library/Fonts/SFNS.ttf"); font-weight: 1 1000; }
+  @font-face { font-family: "SF Rounded"; src: url("file:///System/Library/Fonts/SFNSRounded.ttf"); font-weight: 1 1000; }
+
+  * { box-sizing: border-box; }
+  html, body { width: 1284px; height: 2778px; margin: 0; overflow: hidden; }
+  body { font-family: "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* Each background is the colour of the brewed tea. */
+  .shot { position: relative; display: none; width: 1284px; height: 2778px; overflow: hidden; }
+  .black    { background: #b0441a; color: #fff6ea; }
+  .green    { background: #d9d56c; color: #262a0e; }
+  .hibiscus { background: #8f1d3d; color: #ffeef0; }
+  .matcha   { background: #94b344; color: #1a2608; }
+  .oolong   { background: #e3a336; color: #2f1b05; }
+
+  h1 { position: absolute; left: 84px; right: 60px; top: 128px; margin: 0; z-index: 2; white-space: nowrap; font-family: "Avenir Next"; font-weight: 700; font-size: 126px; line-height: 1.04; letter-spacing: -.025em; }
+
+  h1:lang(ja) { font-family: "Hiragino Sans"; font-weight: 700; font-size: 124px; line-height: 1.24; letter-spacing: 0; }
+  h1:lang(zh-Hans) { font-family: "PingFang SC"; font-weight: 600; font-size: 132px; line-height: 1.22; letter-spacing: 0; }
+  h1:lang(fr) { font-size: 108px; line-height: 1.1; }
+
+  /* Phones are laid out in points (402 x 874) and scaled up. */
+  .phone { position: absolute; left: 50%; top: 560px; width: 402px; height: 874px; transform-origin: 0 0; transform: scale(2.8) translateX(-50%); border-radius: 56px; background: #000; box-shadow: 0 0 0 5px #0c0c0c, 0 0 0 6.5px #57534e; }
+  .phone .screen { position: absolute; inset: 0; border-radius: 56px; overflow: hidden; }
+  .phone img.capture { display: block; width: 402px; height: 874px; }
+  /* The captures were taken in Fahrenheit; these markets default to Celsius. */
+  .celsius { position: absolute; width: 50px; transform: translateY(-50%); white-space: nowrap; }
+  .black .celsius { background: rgb(255,254,250); color: rgb(26,28,24); font-size: 15px; font-weight: 600; line-height: 18px; }
+  .oolong .celsius { background: rgb(255,255,255); color: rgb(127,127,127); font-size: 13px; font-weight: 500; line-height: 16px; margin-top: -.7px; }
+  .island { position: absolute; left: 50%; top: 13px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: #000; }
+
+  .sym { display: inline-block; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; }
+
+  /* Lock Screen, matching BrewLiveActivityView. */
+  .lock { color: #fff; background: #e9a3a9; text-align: center; }
+  /* Wallpaper: a cup of hibiscus tea seen from above. */
+  .saucer, .cup, .tea { position: absolute; left: 50%; top: 405px; border-radius: 50%; transform: translate(-50%, -50%); }
+  .saucer { width: 356px; height: 356px; background: #f3c6c6; }
+  .cup { width: 232px; height: 232px; background: #fff4ee; }
+  .handle { position: absolute; left: 280px; top: 320px; width: 70px; height: 26px; border-radius: 13px; background: #fff4ee; transform: rotate(-32deg); }
+  .tea { width: 204px; height: 204px; background: #a8284a; }
+  .lock .date, .lock .clock { color: #6e1430; }
+  .lock .date { position: absolute; top: 70px; width: 100%; font-size: 21px; font-weight: 600; }
+  .lock .clock { position: absolute; top: 88px; width: 100%; font-size: 104px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+  .activity { position: absolute; left: 14px; right: 14px; top: 600px; padding: 16px; border-radius: 26px; background: #fff; color: #000; text-align: left; }
+  .activity .row { display: flex; align-items: center; gap: 10px; }
+  .activity .name { font-size: 17px; font-weight: 600; line-height: 22px; }
+  .activity .status { font-size: 12px; line-height: 16px; color: #8a8a8e; }
+  .activity .left { margin-left: auto; font: 700 30px/36px "SF Rounded"; font-variant-numeric: tabular-nums; }
+  .activity .bar { height: 5px; margin: 12px 0; border-radius: 3px; background: #e6e6ea; overflow: hidden; }
+  .activity .bar i { display: block; width: 67%; height: 100%; border-radius: 3px; background: #3f5f42; }
+  .activity .controls { display: flex; gap: 18px; color: #3f5f42; font-size: 17px; }
+  .activity .controls span { display: flex; align-items: center; gap: 6px; }
+  .corner { position: absolute; bottom: 48px; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: rgba(60, 8, 24, .35); }
+  .homebar { position: absolute; bottom: 8px; left: 50%; width: 139px; height: 5px; margin-left: -70px; border-radius: 3px; background: #fff; }
+
+  /* Watch, laid out in the capture's pixels (416 x 496). */
+  .watch { position: absolute; left: 50%; top: 1620px; transform: translate(-50%, -50%) scale(2.15); width: 486px; height: 566px; }
+  .strap { position: absolute; left: 63px; width: 360px; height: 900px; background: #7d9a33; }
+  .strap.up { bottom: 520px; }
+  .strap.down { top: 520px; }
+  .case { position: absolute; inset: 0; border-radius: 138px; background: #2b2b2d; box-shadow: inset 0 0 0 5px #4a4a4d; }
+  .crown { position: absolute; right: -19px; top: 150px; width: 24px; height: 84px; border-radius: 9px; background: #3a3a3c; }
+  .side { position: absolute; right: -6px; top: 306px; width: 10px; height: 118px; border-radius: 5px; background: #3a3a3c; }
+  .face { position: absolute; left: 14px; top: 14px; width: 458px; height: 538px; border-radius: 124px; background: #000; }
+  .face svg { position: absolute; left: 21px; top: 21px; }
+</style>
+</head>
+<body>
+
+<section class="shot black" data-name="timer">
+  <h1>Stop over-steeping<br>your tea</h1>
+  <div class="phone"><div class="screen"><img class="capture" src="../../1.5.3/raw/timer.png" alt=""></div><div class="island"></div></div>
+</section>
+
+<section class="shot green" data-name="taste">
+  <h1>Too weak? Steep it<br>longer next time</h1>
+  <div class="phone"><div class="screen"><img class="capture" src="../../1.5.3/raw/done.png" alt=""></div><div class="island"></div></div>
+</section>
+
+<section class="shot hibiscus" data-name="lock">
+  <div class="phone" style="top:-130px">
+    <div class="screen lock">
+      <div class="saucer"></div><div class="handle"></div><div class="cup"></div><div class="tea"></div>
+      <div class="date">Sunday, December 20</div>
+      <div class="clock">9:41</div>
+      <div class="activity">
+        <div class="row">
+          <span class="sym" style="--i:url(../../1.5.3/design/symbols/cup.and.saucer.fill.png); width:26px; height:22px"></span>
+          <div><div class="name">Black</div><div class="status">Brewing</div></div>
+          <div class="left">1:20</div>
+        </div>
+        <div class="bar"><i></i></div>
+        <div class="controls">
+          <span><i class="sym" style="--i:url(../../1.5.3/design/symbols/pause.fill.png); width:14px; height:16px"></i>Pause</span>
+          <span><i class="sym" style="--i:url(../../1.5.3/design/symbols/xmark.png); width:14px; height:14px"></i>Cancel</span>
+        </div>
+      </div>
+      <div class="corner" style="left:46px"><i class="sym" style="--i:url(../../1.5.3/design/symbols/flashlight.off.fill.png); width:22px; height:24px"></i></div>
+      <div class="corner" style="right:46px"><i class="sym" style="--i:url(../../1.5.3/design/symbols/camera.fill.png); width:24px; height:20px"></i></div>
+      <div class="homebar"></div>
+    </div>
+    <div class="island"></div>
+  </div>
+  <h1 style="top:2404px">Check the time<br>without unlocking</h1>
+</section>
+
+<section class="shot matcha" data-name="watch">
+  <h1>Start a brew<br>from your wrist</h1>
+  <div class="watch">
+    <div class="strap up"></div><div class="strap down"></div>
+    <div class="crown"></div><div class="side"></div><div class="case"></div>
+    <div class="face">
+      <svg width="416" height="496" viewBox="0 0 416 496" font-family="SF Rounded" fill="#fff">
+        <text x="208" y="74" text-anchor="middle" font-family="SF Pro" font-size="33" font-weight="600">Green</text>
+        <text x="385" y="63" text-anchor="end" font-family="SF Pro" font-size="33" font-weight="500">9:41</text>
+        <circle cx="208" cy="225" r="126" fill="none" stroke="#6fa873" stroke-opacity=".2" stroke-width="18"/>
+        <circle cx="208" cy="225" r="126" fill="none" stroke="#6fa873" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="65 100" transform="rotate(-90 208 225)"/>
+        <text x="208" y="249" text-anchor="middle" font-size="68" font-weight="700">0:52</text>
+        <rect x="12" y="367" width="188" height="105" rx="52.5" fill="#48484a"/>
+        <rect x="96" y="403" width="8" height="33" rx="2.5"/><rect x="108" y="403" width="8" height="33" rx="2.5"/>
+        <rect x="216" y="367" width="188" height="105" rx="52.5" fill="#3f1312"/>
+        <path d="M299 408l22 22M321 408l-22 22" stroke="#ff453a" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="shot oolong" data-name="library">
+  <h1>52 teas built in,<br>plus all of yours</h1>
+  <div class="phone"><div class="screen"><img class="capture" src="../../1.5.3/raw/library.png" alt=""></div><div class="island"></div></div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const headlines = {
+    ja: {
+      timer: "もう、お茶を<br>渋くしない",
+      taste: "薄かったら、<br>次は少し長めに",
+      lock: "ロックしたまま<br>残り時間を確認",
+      watch: "Apple Watchで<br>すぐスタート",
+      library: "52種類を収録、<br>自分のお茶も追加"
+    },
+    "zh-Hans": {
+      timer: "好茶，<br>不再泡过头",
+      taste: "味道太淡？<br>下次多泡一会儿",
+      lock: "无需解锁，<br>就能看倒计时",
+      watch: "轻点手表，<br>开始计时",
+      library: "内置52种茶，<br>还能自己添加"
+    },
+    "fr-FR": {
+      timer: "Fini le thé<br>trop infusé",
+      taste: "Trop léger ?<br>Prolongez l’infusion",
+      lock: "Le temps restant,<br>sans déverrouiller",
+      watch: "Lancez l’infusion<br>depuis votre poignet",
+      library: "52 thés intégrés,<br>plus tous les vôtres"
+    }
+  };
+  const lang = q.get("lang") || "ja";
+  document.querySelectorAll(".shot").forEach(shot => {
+    const h1 = shot.querySelector("h1");
+    h1.lang = lang;
+    h1.innerHTML = headlines[lang][shot.dataset.name];
+  });
+  // Label positions in the captures' points: [left, vertical centre, text].
+  const celsius = {
+    timer: [[82.3, 589.3, "95°C"]],
+    library: [
+      [246.7, 258.7, "100°C"], [246, 334.7, "100°C"], [273.7, 410.7, "90°C"], [271.3, 486.7, "90°C"],
+      [269.3, 562.7, "70°C"], [244.7, 696.7, "80°C"], [246.3, 772.7, "75°C"]
+    ]
+  };
+  for (const [name, labels] of Object.entries(celsius)) {
+    const screen = document.querySelector(`[data-name="${name}"] .screen`);
+    for (const [left, top, text] of labels) {
+      const label = document.createElement("span");
+      label.className = "celsius";
+      label.textContent = text;
+      label.style.left = `${left}px`;
+      label.style.top = `${top}px`;
+      screen.append(label);
+    }
+  }
+  document.querySelector(`[data-name="${q.get("shot") || "timer"}"]`).style.display = "block";
+</script>
+</body>
+</html>
