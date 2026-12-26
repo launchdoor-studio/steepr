@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import { teaBlocks } from './src/render-teas.js'
 
-const pages = ['', 'teas', 'app', 'blog', 'blog/tea-steeping-times', 'support', 'privacy']
+const pages = ['', 'teas', 'app', 'blog', 'blog/tea-steeping-times', 'blog/apple-watch-tea-timer', 'support', 'privacy']
 
 // Every page is plain HTML, so it can be read without JavaScript.
 // `<!-- include name -->` is replaced by a tea block or by partials/name.html.
