@@ -1,0 +1,17 @@
+<meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        let theme
+        try {
+          theme = localStorage.getItem('steepr-theme')
+        } catch {}
+        // Light unless the visitor has chosen dark.
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light'
+      })()
+    </script>
+    <meta name="apple-itunes-app" content="app-id=6775478425" />
+    <link rel="icon" type="image/png" href="/assets/steepr-favicon.png" />
+    <meta property="og:site_name" content="Steepr" />
+    <meta property="og:image" content="https://steepr.launchdoor.studio/assets/steepr-og-1.4.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" src="/src/site.js"></script>

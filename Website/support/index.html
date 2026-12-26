@@ -4,39 +4,61 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Support - Steepr</title>
-    <meta name="description" content="Get support for Steepr, the tea timer and brew guide for iPhone and Apple Watch, including the Watch app, Siri and Shortcuts, guided re-steeps, custom teas, widgets, iCloud sync, and purchase restore questions." />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1713" />
-    <script>
-      (() => {
-        let storedTheme
-        try {
-          storedTheme = localStorage.getItem('steepr-theme')
-        } catch {}
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : prefersDark ? 'dark' : 'light'
-        document.documentElement.dataset.theme = theme
-        document.documentElement.style.colorScheme = theme
-      })()
-    </script>
-    <meta name="apple-itunes-app" content="app-id=6775478425" />
+    <meta name="description" content="Get help with the Steepr tea timer app for iPhone and Apple Watch." />
     <link rel="canonical" href="https://steepr.launchdoor.studio/support/" />
-    <link rel="icon" type="image/png" href="/assets/steepr-favicon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Support - Steepr" />
-    <meta property="og:description" content="Help and common questions for Steepr, the tea timer and brew guide for iPhone and Apple Watch." />
+    <meta property="og:description" content="Get help with the Steepr tea timer app." />
     <meta property="og:url" content="https://steepr.launchdoor.studio/support/" />
-    <meta property="og:image" content="https://steepr.launchdoor.studio/assets/steepr-og.jpg" />
+    <!-- include head -->
   </head>
-  <body data-page="support">
-    <noscript>
-      <main>
-        <h1>Steepr Support</h1>
-        <p>Contact Launchdoor Studio for help with Steepr on iPhone and Apple Watch.</p>
-      </main>
-    </noscript>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+  <body>
+    <!-- include header -->
+    <main id="content" class="wrap page">
+      <header class="page-head">
+        <h1>Support</h1>
+        <p class="lede">Email <a href="mailto:hello@launchdoor.studio">hello@launchdoor.studio</a> with your device model, iOS version, and a short description of the issue.</p>
+      </header>
+      <section class="prose" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <details>
+          <summary>Does Steepr work on Apple Watch?</summary>
+          <p>Yes. The Apple Watch app starts favorite teas, follows the active brew, and gives a haptic when the timer finishes. Supported watch faces can show brew progress in a complication.</p>
+        </details>
+        <details>
+          <summary>Can I start a brew with Siri or a Shortcut?</summary>
+          <p>Yes. Steepr provides App Intents, so you can start a tea by voice with Siri or from the Shortcuts app without opening Steepr.</p>
+        </details>
+        <details>
+          <summary>How do guided re-steeps work?</summary>
+          <p>After an infusion finishes, Steepr offers the next one with its timing already adjusted, so oolong, pu-erh, and gongfu sessions stay on track. Guided re-steeps are part of Steepr Pro.</p>
+        </details>
+        <details>
+          <summary>Can I change a suggested steep time?</summary>
+          <p>Yes. Edit a tea profile directly, or save a personal time after a cup tastes too weak or too strong.</p>
+        </details>
+        <details>
+          <summary>How do I create a custom tea?</summary>
+          <p>Open the Library tab, choose to add a tea, then set the name, steep time, temperature, notes, color, and icon.</p>
+        </details>
+        <details>
+          <summary>How many custom teas can I add?</summary>
+          <p>As many as you like, for free. Versions before 1.5.3 were limited to three without Steepr Pro, so update the app if you still see a limit.</p>
+        </details>
+        <details>
+          <summary>Do widgets, Live Activities, and the Dynamic Island follow the active timer?</summary>
+          <p>Yes. Widgets, Live Activities, and the Dynamic Island use a local shared timer snapshot so they show the current brew state.</p>
+        </details>
+        <details>
+          <summary>Does Steepr sync with iCloud?</summary>
+          <p>Steepr Pro includes iCloud sync for teas, preferences, and brew history. Active timers remain local-only.</p>
+        </details>
+        <details>
+          <summary>How do I restore Steepr Pro?</summary>
+          <p>Open Settings in Steepr and use Restore purchases. Purchases are restored through your Apple ID.</p>
+        </details>
+      </section>
+    </main>
+    <!-- include footer -->
   </body>
 </html>

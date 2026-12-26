@@ -5,38 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy - Steepr</title>
     <meta name="description" content="Steepr stores tea data locally by default, does not collect analytics, advertising identifiers, location, contacts, or health data, and uses notifications only for timer alerts." />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1713" />
-    <script>
-      (() => {
-        let storedTheme
-        try {
-          storedTheme = localStorage.getItem('steepr-theme')
-        } catch {}
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : prefersDark ? 'dark' : 'light'
-        document.documentElement.dataset.theme = theme
-        document.documentElement.style.colorScheme = theme
-      })()
-    </script>
-    <meta name="apple-itunes-app" content="app-id=6775478425" />
     <link rel="canonical" href="https://steepr.launchdoor.studio/privacy/" />
-    <link rel="icon" type="image/png" href="/assets/steepr-favicon.png" />
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Privacy Policy - Steepr" />
     <meta property="og:description" content="Steepr collects as little information as possible and keeps tea data local unless you enable iCloud sync." />
     <meta property="og:url" content="https://steepr.launchdoor.studio/privacy/" />
-    <meta property="og:image" content="https://steepr.launchdoor.studio/assets/steepr-og.jpg" />
+    <!-- include head -->
   </head>
-  <body data-page="privacy">
-    <noscript>
-      <main>
+  <body>
+    <!-- include header -->
+    <main id="content" class="wrap page">
+      <header class="page-head">
         <h1>Privacy Policy</h1>
-        <p>Steepr is designed to collect as little information as possible. By default, app data is stored locally on your device.</p>
-      </main>
-    </noscript>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+        <p class="lede">Steepr is designed to collect as little information as possible.</p>
+        <p class="meta">Effective June 5, 2026</p>
+      </header>
+      <div class="prose">
+        <h2>Data Steepr stores</h2>
+        <ul>
+          <li>Tea profiles you create or edit.</li>
+          <li>Favorite teas.</li>
+          <li>Brewing preferences.</li>
+          <li>Brew history.</li>
+          <li>Active timer state.</li>
+          <li>Purchase entitlement state for Steepr Pro.</li>
+        </ul>
+        <h2>Where data is stored</h2>
+        <p>By default, Steepr stores app data locally on your device. If you use Steepr Pro and iCloud sync is enabled, Steepr syncs teas, preferences, and brew history using Apple CloudKit in your private iCloud database. Active timer state is local-only and is not synced through iCloud.</p>
+        <h2>Data Steepr does not collect</h2>
+        <ul>
+          <li>Analytics or tracking data.</li>
+          <li>Advertising identifiers.</li>
+          <li>Location.</li>
+          <li>Contacts.</li>
+          <li>Health data.</li>
+          <li>Account credentials.</li>
+          <li>Personal notes outside the tea notes you choose to enter.</li>
+        </ul>
+        <h2>Notifications</h2>
+        <p>If you allow notifications, Steepr uses them only for tea timer alerts, including optional pre-completion alerts and brew completion alerts.</p>
+        <h2>Purchases</h2>
+        <p>Steepr Pro purchases are handled by Apple through StoreKit. Steepr receives purchase entitlement status from Apple, but does not receive your payment information.</p>
+        <h2>Data deletion</h2>
+        <p>You can delete custom teas and brew history in the app. Deleting the app removes local app data from the device. If iCloud sync is enabled, data stored in iCloud may remain available to your Apple ID according to Apple’s iCloud behavior.</p>
+        <h2>Contact</h2>
+        <p>For privacy questions, email <a href="mailto:hello@launchdoor.studio">hello@launchdoor.studio</a>.</p>
+      </div>
+    </main>
+    <!-- include footer -->
   </body>
 </html>

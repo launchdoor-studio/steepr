@@ -3,76 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Steepr Tea Timer - iPhone and Apple Watch Brew Guide</title>
-    <meta name="description" content="Start tea in one tap with Steepr. Explore 52 tea guides, follow a calm timer on iPhone and Apple Watch, and get a gentle alert when your cup is ready." />
-    <meta name="keywords" content="tea timer, Apple Watch tea timer, matcha timer, tea steep timer, iPhone tea timer, gongfu re-steep timer, tea brewing app, brew journal, Steepr" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ef" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1713" />
-    <script>
-      (() => {
-        let storedTheme
-        try {
-          storedTheme = localStorage.getItem('steepr-theme')
-        } catch {}
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : prefersDark ? 'dark' : 'light'
-        document.documentElement.dataset.theme = theme
-        document.documentElement.style.colorScheme = theme
-      })()
-    </script>
-    <meta name="apple-itunes-app" content="app-id=6775478425" />
+    <title>Tea Timer for 52 Teas - Steepr</title>
+    <meta name="description" content="A free online tea timer with the right steep time and water temperature for 52 teas, plus brewing guides and the Steepr app for iPhone and Apple Watch." />
     <link rel="canonical" href="https://steepr.launchdoor.studio/" />
-    <link rel="icon" type="image/png" href="/assets/steepr-favicon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Steepr Tea Timer - iPhone and Apple Watch Brew Guide" />
-    <meta property="og:description" content="Find your tea among 52 guided presets and start a calm timer in one tap on iPhone or Apple Watch." />
+    <meta property="og:title" content="Tea Timer for 52 Teas - Steepr" />
+    <meta property="og:description" content="Pick a tea, get the right time and temperature, and start steeping." />
     <meta property="og:url" content="https://steepr.launchdoor.studio/" />
-    <meta property="og:image" content="https://steepr.launchdoor.studio/assets/steepr-og-1.4.jpg" />
-    <meta property="al:ios:app_store_id" content="6775478425" />
-    <meta property="al:ios:app_name" content="Steepr" />
-    <meta property="al:ios:url" content="https://apps.apple.com/us/app/steepr/id6775478425" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Steepr Tea Timer for iPhone and Apple Watch" />
-    <meta name="twitter:description" content="Your next cup, one tap away. Explore 52 tea guides on iPhone and Apple Watch." />
-    <meta name="twitter:image" content="https://steepr.launchdoor.studio/assets/steepr-og-1.4.jpg" />
+    <!-- include head -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "WebSite",
         "name": "Steepr",
-        "applicationCategory": "LifestyleApplication",
-        "operatingSystem": "iOS, watchOS",
-        "description": "Steepr is a calm tea timer for iPhone and Apple Watch with 52 tea guides, one-tap Quick Picks, guided re-steeps, and gentle alerts.",
-        "image": "https://steepr.launchdoor.studio/assets/steepr-og-1.4.jpg",
-        "downloadUrl": "https://apps.apple.com/us/app/steepr/id6775478425",
-        "installUrl": "https://apps.apple.com/us/app/steepr/id6775478425",
-        "sameAs": "https://apps.apple.com/us/app/steepr/id6775478425",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://apps.apple.com/us/app/steepr/id6775478425"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Launchdoor Studio",
-          "url": "https://launchdoor.studio"
-        },
-        "url": "https://steepr.launchdoor.studio/"
+        "url": "https://steepr.launchdoor.studio/",
+        "publisher": { "@type": "Organization", "name": "Launchdoor Studio", "url": "https://launchdoor.studio" }
       }
     </script>
   </head>
-  <body data-page="home">
-    <noscript>
-      <main>
-        <h1>Steepr</h1>
-        <p>Perfect tea, no guesswork. A calm tea timer and brew guide for iPhone and Apple Watch, available on the App Store.</p>
-        <p><a href="https://apps.apple.com/us/app/steepr/id6775478425">Download Steepr on the App Store</a></p>
-      </main>
-    </noscript>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+  <body>
+    <!-- include header -->
+    <main id="content">
+      <section class="timer" aria-labelledby="timer-title" style="--tea: #a9b04a; --on-tea: #000000">
+        <div class="wrap timer-body">
+          <div class="timer-setup">
+            <h1 id="timer-title">What tea are you steeping?</h1>
+            <label class="visually-hidden" for="tea">Tea</label>
+            <div class="tea-select"><select id="tea" autocomplete="off"><!-- include tea-options --></select></div>
+            <p class="timer-temperature">80°C / 176°F</p>
+            <p class="timer-taste">Lower heat keeps green tea smooth.</p>
+          </div>
+          <div class="timer-run">
+            <p class="timer-clock" role="timer">2:30</p>
+            <div class="timer-controls">
+              <button class="timer-start" type="button">Start</button>
+              <button type="button" data-adjust="-15">15 sec less</button>
+              <button type="button" data-adjust="15">15 sec more</button>
+              <button class="timer-reset" type="button" hidden>Reset</button>
+            </div>
+          </div>
+          <p class="visually-hidden timer-status" role="status"></p>
+        </div>
+        <div class="timer-families" role="group" aria-label="Tea types"><!-- include family-buttons --></div>
+      </section>
+
+      <p class="wrap timer-tip">
+        Keep this page open to hear the chime. To lock your phone and still get the alert,
+        <a href="/app/">use the Steepr app</a>.
+      </p>
+
+      <section class="wrap band" aria-labelledby="index-title">
+        <div class="band-head">
+          <h2 id="index-title">Find your tea</h2>
+          <p>Times and temperatures for 52 teas. <a href="/teas/">Search them all</a></p>
+        </div>
+        <ul class="family-index">
+          <!-- include family-index -->
+        </ul>
+      </section>
+
+      <section class="wrap band" aria-labelledby="blog-title">
+        <div class="band-head">
+          <h2 id="blog-title">From the blog</h2>
+          <p><a href="/blog/">All posts</a></p>
+        </div>
+        <article class="feature-post">
+          <h3><a href="/blog/tea-steeping-times/">Tea steeping times and temperatures: a simple chart</a></h3>
+          <div>
+            <p>How long to steep every kind of tea, how to reach 80°C without a thermometer, and what to change when a cup turns out bitter or weak.</p>
+            <p class="meta"><time datetime="2026-12-27">December 27, 2026</time></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="app-band" aria-labelledby="app-title">
+        <div class="wrap app-band-row">
+          <div class="app-band-copy">
+            <h2 id="app-title">Leave the kitchen. Your wrist will tell you.</h2>
+            <p>The Steepr app runs the same 52 guides on iPhone and Apple Watch, and alerts you when your tea is ready, even with your phone locked.</p>
+            <p>The timer, all the guides, and your own teas are free.</p>
+            <div class="actions">
+              <a class="button" href="https://apps.apple.com/us/app/steepr/id6775478425" target="_blank" rel="noopener">Download on the App Store</a>
+              <a href="/app/">See what the app does</a>
+            </div>
+          </div>
+          <div class="app-band-screens">
+            <img class="phone" src="/assets/steepr-phone-timer.png" alt="Steepr on iPhone, with 1:20 left on a black tea timer, the water temperature, and pause, cancel, and finish." width="832" height="1776" loading="lazy" />
+            <img class="watch" src="/assets/steepr-watch.png" alt="Steepr on Apple Watch, with 0:52 left on a green tea timer and buttons to pause or cancel." width="789" height="1560" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- include footer -->
+    <script type="module" src="/src/timer.js"></script>
   </body>
 </html>

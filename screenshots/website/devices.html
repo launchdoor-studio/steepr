@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steepr website devices</title>
+<style>
+  @font-face { font-family: "SF Pro"; src: url("file:///System/Library/Fonts/SFNS.ttf"); font-weight: 1 1000; }
+  @font-face { font-family: "SF Rounded"; src: url("file:///System/Library/Fonts/SFNSRounded.ttf"); font-weight: 1 1000; }
+
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+  body { font-family: "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* One device per page, on a transparent background. */
+  .shot { position: relative; display: none; width: 100%; height: 100%; }
+
+  /* Phones are laid out in points (402 x 874) and scaled up. */
+  .phone { position: absolute; left: 7px; top: 7px; width: 402px; height: 874px; border-radius: 56px; background: #000; box-shadow: 0 0 0 5px #0c0c0c, 0 0 0 6.5px #57534e; }
+  .phone .screen { position: absolute; inset: 0; border-radius: 56px; overflow: hidden; }
+  .phone img.capture { display: block; width: 402px; height: 874px; }
+  .island { position: absolute; left: 50%; top: 13px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: #000; }
+
+  .sym { display: inline-block; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; }
+
+  /* Lock Screen, matching BrewLiveActivityView. */
+  .lock { color: #fff; background: #e9a3a9; text-align: center; }
+  /* Wallpaper: a cup of hibiscus tea seen from above. */
+  .saucer, .cup, .tea { position: absolute; left: 50%; top: 405px; border-radius: 50%; transform: translate(-50%, -50%); }
+  .saucer { width: 356px; height: 356px; background: #f3c6c6; }
+  .cup { width: 232px; height: 232px; background: #fff4ee; }
+  .handle { position: absolute; left: 280px; top: 320px; width: 70px; height: 26px; border-radius: 13px; background: #fff4ee; transform: rotate(-32deg); }
+  .tea { width: 204px; height: 204px; background: #a8284a; }
+  .lock .date, .lock .clock { color: #6e1430; }
+  .lock .date { position: absolute; top: 70px; width: 100%; font-size: 21px; font-weight: 600; }
+  .lock .clock { position: absolute; top: 88px; width: 100%; font-size: 104px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+  .activity { position: absolute; left: 14px; right: 14px; top: 600px; padding: 16px; border-radius: 26px; background: #fff; color: #000; text-align: left; }
+  .activity .row { display: flex; align-items: center; gap: 10px; }
+  .activity .name { font-size: 17px; font-weight: 600; line-height: 22px; }
+  .activity .status { font-size: 12px; line-height: 16px; color: #8a8a8e; }
+  .activity .left { margin-left: auto; font: 700 30px/36px "SF Rounded"; font-variant-numeric: tabular-nums; }
+  .activity .bar { height: 5px; margin: 12px 0; border-radius: 3px; background: #e6e6ea; overflow: hidden; }
+  .activity .bar i { display: block; width: 67%; height: 100%; border-radius: 3px; background: #3f5f42; }
+  .activity .controls { display: flex; gap: 18px; color: #3f5f42; font-size: 17px; }
+  .activity .controls span { display: flex; align-items: center; gap: 6px; }
+  .corner { position: absolute; bottom: 48px; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: rgba(60, 8, 24, .35); }
+  .homebar { position: absolute; bottom: 8px; left: 50%; width: 139px; height: 5px; margin-left: -70px; border-radius: 3px; background: #fff; }
+
+  /* Watch, laid out in the capture's pixels (416 x 496). */
+  .watch { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 486px; height: 566px; }
+  .band { position: absolute; left: 0; top: -232px; width: 486px; height: 1030px; }
+  .case { position: absolute; inset: 0; border-radius: 138px; background: linear-gradient(100deg, #f4f5f6, #c3c8cb 22%, #dfe2e4 60%, #a4aaae); box-shadow: inset 0 0 0 2px #8f9599, inset 0 0 6px 3px rgba(255, 255, 255, .55); }
+  .crown { position: absolute; right: -15px; top: 146px; width: 24px; height: 88px; border-radius: 8px; background: repeating-linear-gradient(#8d9397 0 3px, #d5d9db 3px 7px); box-shadow: inset 0 0 0 1.5px #868c90; }
+  .side { position: absolute; right: -5px; top: 300px; width: 10px; height: 122px; border-radius: 5px; background: #a9afb3; }
+  .face { position: absolute; left: 14px; top: 14px; width: 458px; height: 538px; border-radius: 124px; background: #000; }
+  .face svg { position: absolute; left: 21px; top: 21px; }
+</style>
+</head>
+<body>
+
+<section class="shot" data-name="timer">
+  <div class="phone"><div class="screen"><img class="capture" src="../AppStore/1.5.3/raw/timer.png" alt=""></div><div class="island"></div></div>
+</section>
+
+<section class="shot" data-name="taste">
+  <div class="phone"><div class="screen"><img class="capture" src="../AppStore/1.5.3/raw/done.png" alt=""></div><div class="island"></div></div>
+</section>
+
+<section class="shot" data-name="lock">
+  <div class="phone">
+    <div class="screen lock">
+      <div class="saucer"></div><div class="handle"></div><div class="cup"></div><div class="tea"></div>
+      <div class="date">Sunday, December 20</div>
+      <div class="clock">9:41</div>
+      <div class="activity">
+        <div class="row">
+          <span class="sym" style="--i:url(../AppStore/1.5.3/design/symbols/cup.and.saucer.fill.png); width:26px; height:22px"></span>
+          <div><div class="name">Black</div><div class="status">Brewing</div></div>
+          <div class="left">1:20</div>
+        </div>
+        <div class="bar"><i></i></div>
+        <div class="controls">
+          <span><i class="sym" style="--i:url(../AppStore/1.5.3/design/symbols/pause.fill.png); width:14px; height:16px"></i>Pause</span>
+          <span><i class="sym" style="--i:url(../AppStore/1.5.3/design/symbols/xmark.png); width:14px; height:14px"></i>Cancel</span>
+        </div>
+      </div>
+      <div class="corner" style="left:46px"><i class="sym" style="--i:url(../AppStore/1.5.3/design/symbols/flashlight.off.fill.png); width:22px; height:24px"></i></div>
+      <div class="corner" style="right:46px"><i class="sym" style="--i:url(../AppStore/1.5.3/design/symbols/camera.fill.png); width:24px; height:20px"></i></div>
+      <div class="homebar"></div>
+    </div>
+    <div class="island"></div>
+  </div>
+</section>
+
+<section class="shot" data-name="watch">
+  <div class="watch">
+    <svg class="band" viewBox="0 0 486 1030">
+      <defs>
+        <linearGradient id="along" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d2b22" stop-opacity=".55"/><stop offset=".13" stop-color="#1d2b22" stop-opacity=".12"/><stop offset=".22" stop-color="#1d2b22" stop-opacity="0"/>
+          <stop offset=".78" stop-color="#1d2b22" stop-opacity="0"/><stop offset=".87" stop-color="#1d2b22" stop-opacity=".12"/><stop offset="1" stop-color="#1d2b22" stop-opacity=".55"/>
+        </linearGradient>
+        <linearGradient id="across">
+          <stop offset=".1" stop-color="#000" stop-opacity=".28"/><stop offset=".19" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".05"/><stop offset=".9" stop-color="#000" stop-opacity=".3"/>
+        </linearGradient>
+        <path id="strap" d="M58 330 C60 200 84 120 92 40 Q95 6 130 6 H356 Q391 6 394 40 C402 120 426 200 428 330 Z M58 700 C60 830 84 910 92 990 Q95 1024 130 1024 H356 Q391 1024 394 990 C402 910 426 830 428 700 Z"/>
+      </defs>
+      <use href="#strap" fill="#aeb9ad"/><use href="#strap" fill="url(#across)"/><use href="#strap" fill="url(#along)"/>
+      <g fill="#1d2b22" fill-opacity=".45"><rect x="228" y="906" width="30" height="13" rx="6.5"/><rect x="228" y="950" width="30" height="13" rx="6.5"/><rect x="228" y="994" width="30" height="13" rx="6.5"/></g>
+    </svg>
+    <div class="crown"></div><div class="side"></div><div class="case"></div>
+    <div class="face">
+      <svg width="416" height="496" viewBox="0 0 416 496" font-family="SF Rounded" fill="#fff">
+        <text x="208" y="74" text-anchor="middle" font-family="SF Pro" font-size="33" font-weight="600">Green</text>
+        <text x="385" y="63" text-anchor="end" font-family="SF Pro" font-size="33" font-weight="500">9:41</text>
+        <circle cx="208" cy="225" r="126" fill="none" stroke="#6fa873" stroke-opacity=".2" stroke-width="18"/>
+        <circle cx="208" cy="225" r="126" fill="none" stroke="#6fa873" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="65 100" transform="rotate(-90 208 225)"/>
+        <text x="208" y="249" text-anchor="middle" font-size="68" font-weight="700">0:52</text>
+        <rect x="12" y="367" width="188" height="105" rx="52.5" fill="#48484a"/>
+        <rect x="96" y="403" width="8" height="33" rx="2.5"/><rect x="108" y="403" width="8" height="33" rx="2.5"/>
+        <rect x="216" y="367" width="188" height="105" rx="52.5" fill="#3f1312"/>
+        <path d="M299 408l22 22M321 408l-22 22" stroke="#ff453a" stroke-width="3.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="shot" data-name="library">
+  <div class="phone"><div class="screen"><img class="capture" src="../AppStore/1.5.3/raw/library.png" alt=""></div><div class="island"></div></div>
+</section>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  document.querySelector(`[data-name="${q.get("shot") || "timer"}"]`).style.display = "block";
+</script>
+</body>
+</html>
