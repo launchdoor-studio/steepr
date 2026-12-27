@@ -15,5 +15,7 @@ nonisolated struct SteeprLiveActivityAttributes: ActivityAttributes {
     var teaName: String
     var symbolName: String
     var durationSeconds: Int
+    /// Optional so brews started by an older version still decode.
+    var colorSlot: String?
 }
 #endif

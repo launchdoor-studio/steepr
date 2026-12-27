@@ -12,7 +12,10 @@ struct BrewView: View {
     @Environment(\.openURL) private var openURL
     @ObservedObject var timerCoordinator: TimerCoordinator
     @Binding var selectedTab: Int
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("hidesLiveActivitiesBanner") private var hidesLiveActivitiesBanner = false
     @State private var notificationsDenied = false
+    @State private var liveActivitiesOff = false
     @State private var showingPaywall = false
     @State private var showingCancelConfirmation = false
 
@@ -58,6 +61,8 @@ struct BrewView: View {
                             VStack(alignment: .leading, spacing: 24) {
                                 if notificationsDenied {
                                     notificationDeniedBanner
+                                } else if liveActivitiesOff && !hidesLiveActivitiesBanner {
+                                    liveActivitiesOffBanner
                                 }
                                 idleContent
                             }
@@ -74,7 +79,12 @@ struct BrewView: View {
             .toolbar(isActiveSession ? .hidden : .automatic, for: .navigationBar)
             #endif
             .task {
-                await refreshNotificationStatus()
+                await refreshPermissions()
+            }
+            .onChange(of: scenePhase) { _, phase in
+                // Picks up changes made in Settings.
+                guard phase == .active else { return }
+                Task { await refreshPermissions() }
             }
             .sheet(isPresented: $showingPaywall) {
                 PaywallView(source: "brew")
@@ -119,30 +129,68 @@ struct BrewView: View {
     // MARK: - Idle
 
     private var notificationDeniedBanner: some View {
+        settingsBanner(
+            systemImage: "bell.slash.fill",
+            title: "Notifications are off",
+            message: "Enable notifications so Steepr can alert you when your tea is ready."
+        )
+    }
+
+    private var liveActivitiesOffBanner: some View {
+        settingsBanner(
+            systemImage: "lock.iphone",
+            title: "Lock Screen timer is off",
+            message: "Turn on Live Activities to see your brew without unlocking.",
+            onDismiss: { hidesLiveActivitiesBanner = true }
+        )
+    }
+
+    private func settingsBanner(
+        systemImage: String,
+        title: LocalizedStringKey,
+        message: LocalizedStringKey,
+        onDismiss: (() -> Void)? = nil
+    ) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "bell.slash.fill")
+            Image(systemName: systemImage)
                 .foregroundStyle(SteeprPalette.inkSecondary)
                 .frame(width: 24)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Notifications are off")
+                Text(title)
                     .font(.headline)
                     .foregroundStyle(SteeprPalette.ink)
-                Text("Enable notifications so Steepr can alert you when your tea is ready.")
+                Text(message)
                     .font(.footnote)
                     .foregroundStyle(SteeprPalette.inkSecondary)
-            }
 
-            Spacer()
-
-            Button("Settings") {
-                #if os(iOS)
-                if let url = URL(string: UIApplication.openSettingsURLString) {
-                    openURL(url)
+                Button("Open Settings") {
+                    #if os(iOS)
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                    #endif
                 }
-                #endif
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(SteeprPalette.accent)
+                .buttonStyle(.plain)
+                .frame(minHeight: 32)
             }
-            .buttonStyle(.bordered)
+
+            Spacer(minLength: 0)
+
+            if let onDismiss {
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(SteeprPalette.inkSecondary)
+                        .frame(width: 32, height: 32)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Dismiss")
+            }
         }
         .padding(14)
         .steeprCard()
@@ -560,10 +608,11 @@ struct BrewView: View {
         )
     }
 
-    private func refreshNotificationStatus() async {
+    private func refreshPermissions() async {
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         await MainActor.run {
             notificationsDenied = settings.authorizationStatus == .denied
+            liveActivitiesOff = !LiveActivityService.isEnabled
         }
     }
 }

@@ -44,61 +44,40 @@ struct CurrentBrewWidget: Widget {
 struct BrewLiveActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SteeprLiveActivityAttributes.self) { context in
-            BrewLiveActivityView(
-                sessionID: context.attributes.sessionID,
-                teaName: context.attributes.teaName,
-                symbolName: context.attributes.symbolName,
-                state: context.state.state,
-                endDate: context.state.endDate,
-                secondsRemaining: context.state.secondsRemaining,
-                progress: context.state.progress
-            )
-            .activityBackgroundTint(Color(uiColor: .systemBackground))
-            .activitySystemActionForegroundColor(.primary)
+            BrewLiveActivityView(brew: LiveBrew(context))
+                .activityBackgroundTint(LivePalette.background)
+                .activitySystemActionForegroundColor(LivePalette.ink)
         } dynamicIsland: { context in
-            DynamicIsland {
+            let brew = LiveBrew(context)
+
+            return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label(context.attributes.teaName, systemImage: context.attributes.symbolName)
+                    Label(brew.teaName, systemImage: brew.symbolName)
                         .font(.headline)
                         .lineLimit(1)
                 }
 
                 DynamicIslandExpandedRegion(.trailing) {
-                    liveActivityTimeText(
-                        state: context.state.state,
-                        endDate: context.state.endDate,
-                        secondsRemaining: context.state.secondsRemaining,
-                        sessionID: context.attributes.sessionID
-                    )
-                    .font(.title3.monospacedDigit().weight(.semibold))
+                    LiveBrewTime(brew: brew)
+                        .font(.title3.weight(.semibold))
                 }
 
                 DynamicIslandExpandedRegion(.bottom) {
-                    HStack(spacing: 10) {
-                        ProgressView(value: context.state.progress)
-
-                        Link(destination: WidgetTimerControlURL.pause) {
-                            Image(systemName: "pause.fill")
-                        }
-
-                        Link(destination: WidgetTimerControlURL.stop) {
-                            Image(systemName: "xmark")
-                        }
+                    VStack(spacing: 12) {
+                        LiveBrewProgress(brew: brew)
+                        LiveBrewControls(brew: brew)
                     }
-                    .tint(.primary)
                 }
             } compactLeading: {
-                Image(systemName: context.attributes.symbolName)
+                Image(systemName: brew.symbolName)
+                    .foregroundStyle(brew.tint)
             } compactTrailing: {
-                liveActivityTimeText(
-                    state: context.state.state,
-                    endDate: context.state.endDate,
-                    secondsRemaining: context.state.secondsRemaining,
-                    sessionID: context.attributes.sessionID
-                )
-                .font(.caption2.monospacedDigit())
+                LiveBrewTime(brew: brew)
+                    .font(.caption2.weight(.semibold))
+                    .frame(maxWidth: 44)
             } minimal: {
-                Image(systemName: "cup.and.saucer.fill")
+                Image(systemName: brew.symbolName)
+                    .foregroundStyle(brew.tint)
             }
         }
     }
@@ -386,83 +365,167 @@ private struct QuickBrewCard: View {
     }
 }
 
-private struct BrewLiveActivityView: View {
-    let sessionID: UUID
+private enum LivePalette {
+    static let background = adaptive(light: (246, 243, 235), dark: (18, 20, 17))
+    static let ink = adaptive(light: (26, 28, 24), dark: (242, 240, 232))
+    static let inkSecondary = adaptive(light: (107, 112, 102), dark: (163, 168, 158))
+    static let control = adaptive(light: (226, 221, 210), dark: (42, 47, 41))
+
+    private typealias RGB = (CGFloat, CGFloat, CGFloat)
+
+    private static func adaptive(light: RGB, dark: RGB) -> Color {
+        Color(uiColor: UIColor { traits in
+            let (red, green, blue) = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: red / 255, green: green / 255, blue: blue / 255, alpha: 1)
+        })
+    }
+}
+
+/// What the Lock Screen and Dynamic Island show, worked out once per update.
+private struct LiveBrew {
     let teaName: String
     let symbolName: String
-    let state: String
-    let endDate: Date?
+    let tint: Color
+    let state: WidgetActiveTimerState
+    /// Set while the timer runs, so the system can move the clock and bar by itself.
+    let interval: ClosedRange<Date>?
     let secondsRemaining: Int
     let progress: Double
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                Image(systemName: symbolName)
-                    .font(.title3)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(teaName)
-                        .font(.headline)
-                        .lineLimit(1)
-                    Text(statusText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+    init(_ context: ActivityViewContext<SteeprLiveActivityAttributes>) {
+        let attributes = context.attributes
+        let snapshot = WidgetActiveTimerSnapshot.load().flatMap { $0.sessionID == attributes.sessionID ? $0 : nil }
+        let savedState = snapshot?.state ?? WidgetActiveTimerState(rawValue: context.state.state) ?? .idle
+        let endDate = snapshot?.endDate ?? context.state.endDate
 
-                Spacer()
+        teaName = attributes.teaName
+        symbolName = attributes.symbolName
+        tint = attributes.colorSlot.flatMap(WidgetTeaColorSlot.init(rawValue:))?.tintColor ?? LivePalette.ink
 
-                liveActivityTimeText(
-                    state: state,
-                    endDate: endDate,
-                    secondsRemaining: secondsRemaining,
-                    sessionID: sessionID
-                )
-                .font(.system(size: 30, weight: .bold, design: .rounded))
-                .monospacedDigit()
-            }
+        // The app is usually asleep when the tea is ready, so go by the end time.
+        let hasEnded = savedState == .running && (context.isStale || (endDate ?? .distantFuture) <= Date())
+        state = hasEnded ? .completed : savedState
 
-            ProgressView(value: progress)
-
-            HStack(spacing: 10) {
-                Link(destination: WidgetTimerControlURL.pause) {
-                    Label("Pause", systemImage: "pause.fill")
-                }
-
-                Link(destination: WidgetTimerControlURL.stop) {
-                    Label("Cancel", systemImage: "xmark")
-                }
-            }
-            .buttonStyle(.bordered)
+        if state == .running, let endDate {
+            interval = endDate.addingTimeInterval(-Double(attributes.durationSeconds))...endDate
+        } else {
+            interval = nil
         }
-        .padding()
+        secondsRemaining = state == .completed ? 0 : max(0, snapshot?.currentSecondsRemaining ?? context.state.secondsRemaining)
+        progress = state == .completed ? 1 : snapshot?.progress ?? context.state.progress
     }
 
-    private var statusText: String {
+    var statusText: LocalizedStringKey {
         switch state {
-        case "running":
-            return "Brewing"
-        case "paused":
-            return "Paused"
-        case "completed":
-            return "Ready"
-        default:
-            return "Idle"
+        case .running: return "Steeping"
+        case .paused: return "Paused"
+        case .completed: return "Ready"
+        case .idle: return "Idle"
         }
     }
 }
 
-@ViewBuilder
-private func liveActivityTimeText(state: String, endDate: Date?, secondsRemaining: Int, sessionID: UUID) -> some View {
-    let snapshot = WidgetActiveTimerSnapshot.load().flatMap { $0.sessionID == sessionID ? $0 : nil }
-    let resolvedState = snapshot?.state.rawValue ?? state
-    let resolvedEndDate = snapshot?.endDate ?? endDate
-    let resolvedSecondsRemaining = snapshot?.currentSecondsRemaining ?? secondsRemaining
+private struct BrewLiveActivityView: View {
+    let brew: LiveBrew
 
-    if resolvedState == "running", let resolvedEndDate {
-        Text(timerInterval: Date()...resolvedEndDate, countsDown: true)
-    } else {
-        let value = max(0, resolvedSecondsRemaining)
-        Text(String(format: "%d:%02d", value / 60, value % 60))
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 12) {
+                Image(systemName: brew.symbolName)
+                    .font(.system(size: 18, weight: .medium))
+                    .foregroundStyle(brew.tint)
+                    .frame(width: 42, height: 42)
+                    .background(brew.tint.opacity(0.18), in: Circle())
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(brew.teaName)
+                        .font(.headline)
+                        .foregroundStyle(LivePalette.ink)
+                    Text(brew.statusText)
+                        .font(.subheadline)
+                        .foregroundStyle(LivePalette.inkSecondary)
+                }
+                .lineLimit(1)
+
+                Spacer(minLength: 8)
+
+                LiveBrewTime(brew: brew)
+                    .font(.system(size: 36, weight: .bold, design: .serif))
+                    .foregroundStyle(LivePalette.ink)
+                    .frame(maxWidth: 130, alignment: .trailing)
+            }
+
+            LiveBrewProgress(brew: brew)
+            LiveBrewControls(brew: brew)
+        }
+        .padding(16)
+    }
+}
+
+private struct LiveBrewTime: View {
+    let brew: LiveBrew
+
+    var body: some View {
+        Group {
+            if let interval = brew.interval {
+                Text(timerInterval: interval, countsDown: true)
+            } else {
+                Text(String(format: "%d:%02d", brew.secondsRemaining / 60, brew.secondsRemaining % 60))
+            }
+        }
+        .monospacedDigit()
+        // Timer text takes all the width it is offered, so push the digits to the edge.
+        .multilineTextAlignment(.trailing)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+}
+
+private struct LiveBrewProgress: View {
+    let brew: LiveBrew
+
+    var body: some View {
+        Group {
+            if let interval = brew.interval {
+                ProgressView(timerInterval: interval, countsDown: false) {
+                    EmptyView()
+                } currentValueLabel: {
+                    EmptyView()
+                }
+            } else {
+                ProgressView(value: brew.progress)
+            }
+        }
+        .progressViewStyle(.linear)
+        .tint(brew.tint)
+    }
+}
+
+private struct LiveBrewControls: View {
+    let brew: LiveBrew
+
+    var body: some View {
+        if brew.state == .running || brew.state == .paused {
+            HStack(spacing: 10) {
+                if brew.state == .running {
+                    control("Pause", systemImage: "pause.fill", url: WidgetTimerControlURL.pause)
+                } else {
+                    control("Resume", systemImage: "play.fill", url: WidgetTimerControlURL.resume)
+                }
+                control("Cancel", systemImage: "xmark", url: WidgetTimerControlURL.stop)
+            }
+        }
+    }
+
+    private func control(_ title: LocalizedStringKey, systemImage: String, url: URL) -> some View {
+        Link(destination: url) {
+            Label(title, systemImage: systemImage)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(LivePalette.ink)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, minHeight: 38)
+                .background(LivePalette.control, in: Capsule())
+        }
     }
 }
 
@@ -558,7 +621,8 @@ private struct WidgetActiveTimerSnapshot: Codable, Equatable {
 
     var timerInterval: ClosedRange<Date>? {
         guard state == .running, let endDate else { return nil }
-        return Date()...endDate
+        // Never build a range that ends before it starts: that crashes the widget.
+        return min(Date(), endDate)...endDate
     }
 
     var compactTimeText: String {
@@ -674,6 +738,7 @@ nonisolated struct SteeprLiveActivityAttributes: ActivityAttributes {
     var teaName: String
     var symbolName: String
     var durationSeconds: Int
+    var colorSlot: String?
 }
 
 private enum WidgetActiveTimerState: String, Codable, Equatable {
@@ -761,6 +826,31 @@ private enum WidgetTeaColorSlot: String, Codable, Equatable {
     case matcha
     case customA
     case customB
+
+    var tintColor: Color {
+        switch self {
+        case .green:
+            return Color(red: 0.25, green: 0.62, blue: 0.36)
+        case .black:
+            return Color(red: 0.60, green: 0.42, blue: 0.25)
+        case .oolong:
+            return Color(red: 0.85, green: 0.45, blue: 0.18)
+        case .white:
+            return Color(red: 0.72, green: 0.62, blue: 0.42)
+        case .herbal:
+            return Color(red: 0.66, green: 0.35, blue: 0.68)
+        case .chai:
+            return Color(red: 0.78, green: 0.31, blue: 0.18)
+        case .puerh:
+            return Color(red: 0.45, green: 0.25, blue: 0.16)
+        case .matcha:
+            return Color(red: 0.47, green: 0.70, blue: 0.22)
+        case .customA:
+            return Color(red: 0.24, green: 0.50, blue: 0.84)
+        case .customB:
+            return Color(red: 0.75, green: 0.38, blue: 0.50)
+        }
+    }
 }
 
 private struct WidgetTea: Codable, Equatable, Hashable, Identifiable {
@@ -793,30 +883,7 @@ private struct WidgetTea: Codable, Equatable, Hashable, Identifiable {
         return seconds == 0 ? "\(minutes)m" : "\(minutes)m \(seconds)s"
     }
 
-    var tintColor: Color {
-        switch colorSlot {
-        case .green:
-            return Color(red: 0.25, green: 0.62, blue: 0.36)
-        case .black:
-            return Color(red: 0.60, green: 0.42, blue: 0.25)
-        case .oolong:
-            return Color(red: 0.85, green: 0.45, blue: 0.18)
-        case .white:
-            return Color(red: 0.72, green: 0.62, blue: 0.42)
-        case .herbal:
-            return Color(red: 0.66, green: 0.35, blue: 0.68)
-        case .chai:
-            return Color(red: 0.78, green: 0.31, blue: 0.18)
-        case .puerh:
-            return Color(red: 0.45, green: 0.25, blue: 0.16)
-        case .matcha:
-            return Color(red: 0.47, green: 0.70, blue: 0.22)
-        case .customA:
-            return Color(red: 0.24, green: 0.50, blue: 0.84)
-        case .customB:
-            return Color(red: 0.75, green: 0.38, blue: 0.50)
-        }
-    }
+    var tintColor: Color { colorSlot.tintColor }
 
     var quickBrewURL: URL {
         URL(string: "steepr://quick-brew/\(id.uuidString)")!
@@ -835,6 +902,7 @@ private struct WidgetTea: Codable, Equatable, Hashable, Identifiable {
 
 private enum WidgetTimerControlURL {
     static let pause = URL(string: "steepr://timer/pause")!
+    static let resume = URL(string: "steepr://timer/resume")!
     static let stop = URL(string: "steepr://timer/stop")!
 }
 

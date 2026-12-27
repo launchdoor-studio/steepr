@@ -4,8 +4,13 @@ import Foundation
 import ActivityKit
 
 enum LiveActivityService {
+    /// False when Live Activities are turned off for Steepr in Settings.
+    static var isEnabled: Bool {
+        ActivityAuthorizationInfo().areActivitiesEnabled
+    }
+
     static func start(snapshot: ActiveTimerSnapshot) {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        guard isEnabled else { return }
 
         Task {
             await endAll(except: snapshot.sessionID)
@@ -14,7 +19,8 @@ enum LiveActivityService {
                 sessionID: snapshot.sessionID,
                 teaName: snapshot.tea.name,
                 symbolName: snapshot.tea.symbolName,
-                durationSeconds: snapshot.durationSeconds
+                durationSeconds: snapshot.durationSeconds,
+                colorSlot: snapshot.tea.colorSlot.rawValue
             )
             let content = ActivityContent(
                 state: contentState(from: snapshot),
@@ -76,6 +82,7 @@ enum LiveActivityService {
 }
 #else
 enum LiveActivityService {
+    static let isEnabled = true
     static func start(snapshot: ActiveTimerSnapshot) {}
     static func update(snapshot: ActiveTimerSnapshot) {}
     static func end(sessionID: UUID? = nil) {}

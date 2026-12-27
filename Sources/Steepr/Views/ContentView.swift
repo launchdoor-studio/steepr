@@ -187,6 +187,8 @@ struct ContentView: View {
         switch action {
         case "pause":
             timerCoordinator.pause()
+        case "resume":
+            timerCoordinator.resume(preferences: teaStore.preferences)
         case "stop":
             timerCoordinator.cancel()
         default:
