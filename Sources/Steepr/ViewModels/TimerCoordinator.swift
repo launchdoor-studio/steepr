@@ -14,6 +14,8 @@ enum ActiveTimerState: String, Codable, Equatable {
 }
 
 final class TimerCoordinator: ObservableObject {
+    /// The app's one live timer, also driven by the Lock Screen buttons when no screen is open.
+    static let shared = TimerCoordinator()
     static var notificationsEnabled = true
     private static let sharedTimerDidChangeNotification = "com.maskedsyntax.steepr.sharedTimerDidChange"
 
@@ -357,7 +359,7 @@ final class TimerCoordinator: ObservableObject {
         #endif
     }
 
-    private static func loadSharedPreferences() -> UserPreferences {
+    static func loadSharedPreferences() -> UserPreferences {
         guard
             let data = AppGroup.userDefaults.data(forKey: UserPreferencesSnapshot.storageKey),
             let snapshot = try? JSONDecoder().decode(UserPreferencesSnapshot.self, from: data)

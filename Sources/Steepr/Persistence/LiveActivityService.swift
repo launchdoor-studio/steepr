@@ -9,10 +9,25 @@ enum LiveActivityService {
         ActivityAuthorizationInfo().areActivitiesEnabled
     }
 
+    /// Updates run one at a time, so an older one can never land after a newer one.
+    private static var lastUpdate: Task<Void, Never>?
+
+    private static func enqueue(_ update: @escaping () async -> Void) {
+        let previous = lastUpdate
+        lastUpdate = Task {
+            await previous?.value
+            await update()
+        }
+    }
+
+    static func waitForUpdates() async {
+        await lastUpdate?.value
+    }
+
     static func start(snapshot: ActiveTimerSnapshot) {
         guard isEnabled else { return }
 
-        Task {
+        enqueue {
             await endAll(except: snapshot.sessionID)
 
             let attributes = SteeprLiveActivityAttributes(
@@ -32,7 +47,7 @@ enum LiveActivityService {
     }
 
     static func update(snapshot: ActiveTimerSnapshot) {
-        Task {
+        enqueue {
             for activity in Activity<SteeprLiveActivityAttributes>.activities
                 where activity.attributes.sessionID == snapshot.sessionID
             {
@@ -46,7 +61,7 @@ enum LiveActivityService {
     }
 
     static func end(sessionID: UUID? = nil) {
-        Task {
+        enqueue {
             for activity in Activity<SteeprLiveActivityAttributes>.activities
                 where sessionID == nil || activity.attributes.sessionID == sessionID
             {
@@ -83,6 +98,7 @@ enum LiveActivityService {
 #else
 enum LiveActivityService {
     static let isEnabled = true
+    static func waitForUpdates() async {}
     static func start(snapshot: ActiveTimerSnapshot) {}
     static func update(snapshot: ActiveTimerSnapshot) {}
     static func end(sessionID: UUID? = nil) {}

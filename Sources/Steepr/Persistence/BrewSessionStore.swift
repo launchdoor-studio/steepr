@@ -114,6 +114,31 @@ final class BrewSessionStore: ObservableObject {
         saveSessions()
     }
 
+    /// Call before cancelling, while the timer still knows what was brewing.
+    func recordCancellation(of timer: TimerCoordinator) {
+        guard
+            timer.state == .running || timer.state == .paused,
+            let tea = timer.activeTea,
+            let startedAt = timer.startedAt
+        else {
+            return
+        }
+
+        let elapsedSeconds = max(0, timer.durationSeconds - timer.secondsRemaining)
+        Analytics.capture(.brewCancelled, [
+            "tea": Analytics.teaLabel(tea),
+            "infusion": timer.infusionNumber,
+            "elapsed_seconds": elapsedSeconds
+        ])
+        recordCancellation(
+            sessionID: timer.currentSessionID,
+            tea: tea,
+            startedAt: startedAt,
+            elapsedSeconds: elapsedSeconds,
+            infusionNumber: timer.infusionNumber
+        )
+    }
+
     func recordCancellation(
         sessionID: UUID,
         tea: Tea,

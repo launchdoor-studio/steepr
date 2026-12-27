@@ -10,7 +10,7 @@ struct ContentView: View {
     @EnvironmentObject private var brewSessionStore: BrewSessionStore
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
-    @StateObject private var timerCoordinator = TimerCoordinator()
+    @StateObject private var timerCoordinator = TimerCoordinator.shared
     @State private var selectedTab = 0
     @State private var libraryPath = NavigationPath()
     @State private var showingCompletionSheet = false
@@ -56,6 +56,10 @@ struct ContentView: View {
         #endif
         .task {
             timerCoordinator.restoreIfNeeded(preferences: teaStore.preferences)
+            // A brew can finish before this screen exists, when a Lock Screen button launched the app.
+            if timerCoordinator.state == .completed {
+                recordCompletionIfNeeded()
+            }
             Analytics.capture(.appOpened, ["pro": teaStore.preferences.proPurchased])
             askForAnalyticsConsentIfNeeded()
         }
@@ -190,6 +194,7 @@ struct ContentView: View {
         case "resume":
             timerCoordinator.resume(preferences: teaStore.preferences)
         case "stop":
+            brewSessionStore.recordCancellation(of: timerCoordinator)
             timerCoordinator.cancel()
         default:
             return

@@ -525,7 +525,7 @@ struct BrewView: View {
     }
 
     private func cancelTimer() {
-        recordCancellationIfNeeded()
+        brewSessionStore.recordCancellation(of: timerCoordinator)
         timerCoordinator.cancel()
     }
 
@@ -583,29 +583,6 @@ struct BrewView: View {
 
         let completedBrews = brewSessionStore.sessions.filter { $0.completedAt != nil }.count
         return completedBrews >= 7
-    }
-
-    private func recordCancellationIfNeeded() {
-        guard
-            let tea = timerCoordinator.activeTea,
-            let startedAt = timerCoordinator.startedAt
-        else {
-            return
-        }
-
-        let elapsedSeconds = max(0, timerCoordinator.durationSeconds - timerCoordinator.secondsRemaining)
-        Analytics.capture(.brewCancelled, [
-            "tea": Analytics.teaLabel(tea),
-            "infusion": timerCoordinator.infusionNumber,
-            "elapsed_seconds": elapsedSeconds
-        ])
-        brewSessionStore.recordCancellation(
-            sessionID: timerCoordinator.currentSessionID,
-            tea: tea,
-            startedAt: startedAt,
-            elapsedSeconds: elapsedSeconds,
-            infusionNumber: timerCoordinator.infusionNumber
-        )
     }
 
     private func refreshPermissions() async {

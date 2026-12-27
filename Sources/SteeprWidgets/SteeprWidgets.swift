@@ -3,7 +3,6 @@ import ActivityKit
 import Foundation
 import SwiftUI
 import UIKit
-import UserNotifications
 import WidgetKit
 
 @main
@@ -185,26 +184,24 @@ private struct CurrentBrewWidgetView: View {
                 if snapshot.state == .running || snapshot.state == .paused {
                     HStack(spacing: 7) {
                         if snapshot.state == .running {
-                            Link(destination: WidgetTimerControlURL.pause) {
-                                Label("Pause", systemImage: "pause.fill")
-                                    .font(.caption.weight(.semibold))
-                                    .frame(maxWidth: .infinity, minHeight: 30)
-                                    .background(.thinMaterial, in: Capsule())
+                            Button(intent: PauseBrewTimerIntent()) {
+                                controlLabel("Pause", systemImage: "pause.fill")
                             }
                         } else {
-                            Label("Paused", systemImage: "pause")
-                                .font(.caption.weight(.semibold))
-                                .frame(maxWidth: .infinity, minHeight: 30)
-                                .background(.thinMaterial, in: Capsule())
+                            Button(intent: ResumeBrewTimerIntent()) {
+                                controlLabel("Resume", systemImage: "play.fill")
+                            }
                         }
 
-                        Link(destination: WidgetTimerControlURL.stop) {
-                            Label("Stop", systemImage: "xmark")
+                        Button(intent: CancelBrewTimerIntent()) {
+                            Image(systemName: "xmark")
                                 .font(.caption.weight(.semibold))
-                                .frame(maxWidth: .infinity, minHeight: 30)
-                                .background(Color.red.opacity(0.18), in: Capsule())
+                                .frame(width: 30, height: 30)
+                                .background(.thinMaterial, in: Circle())
                         }
+                        .accessibilityLabel("Cancel")
                     }
+                    .buttonStyle(.plain)
                 }
             } else {
                 EmptyWidgetState(
@@ -215,6 +212,14 @@ private struct CurrentBrewWidgetView: View {
             }
         }
         .padding(14)
+    }
+
+    private func controlLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
+        Label(title, systemImage: systemImage)
+            .font(.caption.weight(.semibold))
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, minHeight: 30)
+            .background(.thinMaterial, in: Capsule())
     }
 
     private func activeBrewContent(_ snapshot: WidgetActiveTimerSnapshot) -> some View {
@@ -508,30 +513,41 @@ private struct LiveBrewControls: View {
         if brew.state == .running || brew.state == .paused {
             HStack(spacing: 10) {
                 if brew.state == .running {
-                    control("Pause", systemImage: "pause.fill", url: WidgetTimerControlURL.pause)
+                    Button(intent: PauseBrewTimerIntent()) {
+                        wideLabel("Pause", systemImage: "pause.fill")
+                    }
                 } else {
-                    control("Resume", systemImage: "play.fill", url: WidgetTimerControlURL.resume)
+                    Button(intent: ResumeBrewTimerIntent()) {
+                        wideLabel("Resume", systemImage: "play.fill")
+                    }
                 }
-                control("Cancel", systemImage: "xmark", url: WidgetTimerControlURL.stop)
+
+                // Small and set apart, because it ends the brew without asking.
+                Button(intent: CancelBrewTimerIntent()) {
+                    Image(systemName: "xmark")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LivePalette.inkSecondary)
+                        .frame(width: 40, height: 40)
+                        .background(LivePalette.control, in: Circle())
+                }
+                .accessibilityLabel("Cancel")
             }
+            .buttonStyle(.plain)
         }
     }
 
-    private func control(_ title: LocalizedStringKey, systemImage: String, url: URL) -> some View {
-        Link(destination: url) {
-            Label(title, systemImage: systemImage)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(LivePalette.ink)
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, minHeight: 38)
-                .background(LivePalette.control, in: Capsule())
-        }
+    private func wideLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
+        Label(title, systemImage: systemImage)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(LivePalette.ink)
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, minHeight: 40)
+            .background(LivePalette.control, in: Capsule())
     }
 }
 
 private struct WidgetActiveTimerSnapshot: Codable, Equatable {
     static let storageKey = "steepr.activeTimer"
-    private static let sharedTimerDidChangeNotification = "com.maskedsyntax.steepr.sharedTimerDidChange"
 
     var sessionID: UUID
     var tea: WidgetTea
@@ -674,56 +690,6 @@ private struct WidgetActiveTimerSnapshot: Codable, Equatable {
         return snapshot
     }
 
-    static func pause() -> WidgetActiveTimerSnapshot? {
-        guard var snapshot = load(), snapshot.state == .running else { return nil }
-        let remaining = snapshot.currentSecondsRemaining
-        snapshot.state = .paused
-        snapshot.secondsRemaining = remaining
-        snapshot.pausedRemainingSeconds = remaining
-        snapshot.endDate = nil
-        save(snapshot)
-        return snapshot
-    }
-
-    static func cancel() {
-        UserDefaults(suiteName: "group.com.maskedsyntax.steepr")?.removeObject(forKey: storageKey)
-        notifySharedTimerDidChange()
-    }
-
-    static func start(tea: WidgetTea) {
-        let preferences = WidgetUserPreferencesSnapshot.load()?.preferences ?? .defaults
-        let now = Date()
-        let snapshot = WidgetActiveTimerSnapshot(
-            sessionID: UUID(),
-            tea: tea,
-            state: .running,
-            startedAt: now,
-            hapticStyle: preferences.hapticStyle,
-            soundEnabled: preferences.soundEnabled,
-            durationSeconds: tea.effectiveSteepSeconds,
-            secondsRemaining: tea.effectiveSteepSeconds,
-            endDate: now.addingTimeInterval(TimeInterval(tea.effectiveSteepSeconds)),
-            pausedRemainingSeconds: 0
-        )
-
-        save(snapshot)
-    }
-
-    private static func save(_ snapshot: WidgetActiveTimerSnapshot) {
-        guard let data = try? JSONEncoder().encode(snapshot) else { return }
-        UserDefaults(suiteName: "group.com.maskedsyntax.steepr")?.set(data, forKey: storageKey)
-        notifySharedTimerDidChange()
-    }
-
-    private static func notifySharedTimerDidChange() {
-        CFNotificationCenterPostNotification(
-            CFNotificationCenterGetDarwinNotifyCenter(),
-            CFNotificationName(sharedTimerDidChangeNotification as CFString),
-            nil,
-            nil,
-            true
-        )
-    }
 }
 
 nonisolated struct SteeprLiveActivityAttributes: ActivityAttributes {
@@ -900,78 +866,26 @@ private struct WidgetTea: Codable, Equatable, Hashable, Identifiable {
     }()
 }
 
-private enum WidgetTimerControlURL {
-    static let pause = URL(string: "steepr://timer/pause")!
-    static let resume = URL(string: "steepr://timer/resume")!
-    static let stop = URL(string: "steepr://timer/stop")!
+// Buttons need these types here, but Live Activity intents run inside the app.
+// The working versions, with the same names, are in the app's BrewControlIntents.swift.
+
+struct PauseBrewTimerIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Pause Brew"
+    static let isDiscoverable = false
+
+    func perform() async throws -> some IntentResult { .result() }
 }
 
-struct PauseBrewTimerIntent: AppIntent {
-    static var title: LocalizedStringResource = "Pause Brew Timer"
-    static var description = IntentDescription("Pauses the active Steepr timer.")
-    static var openAppWhenRun = false
+struct ResumeBrewTimerIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Resume Brew"
+    static let isDiscoverable = false
 
-    @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard let snapshot = WidgetActiveTimerSnapshot.pause() else {
-            return .result(dialog: "No running tea timer.")
-        }
-
-        removePendingTimerNotifications()
-        await updateLiveActivity(snapshot: snapshot)
-        WidgetCenter.shared.reloadAllTimelines()
-        return .result(dialog: "\(snapshot.tea.name) paused.")
-    }
+    func perform() async throws -> some IntentResult { .result() }
 }
 
-struct CancelBrewTimerIntent: AppIntent {
-    static var title: LocalizedStringResource = "Cancel Brew Timer"
-    static var description = IntentDescription("Cancels the active Steepr timer.")
-    static var openAppWhenRun = false
+struct CancelBrewTimerIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Cancel Brew"
+    static let isDiscoverable = false
 
-    @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        let teaName = WidgetActiveTimerSnapshot.load()?.tea.name
-        WidgetActiveTimerSnapshot.cancel()
-        removePendingTimerNotifications()
-        await endLiveActivities()
-        WidgetCenter.shared.reloadAllTimelines()
-
-        if let teaName {
-            return .result(dialog: "\(teaName) stopped.")
-        }
-        return .result(dialog: "No active tea timer.")
-    }
-}
-
-private func removePendingTimerNotifications() {
-    UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [
-        "steepr.brew.complete",
-        "steepr.brew.pre-alert"
-    ])
-}
-
-private func updateLiveActivity(snapshot: WidgetActiveTimerSnapshot) async {
-    let state = SteeprLiveActivityAttributes.ContentState(
-        state: snapshot.state.rawValue,
-        endDate: snapshot.endDate,
-        secondsRemaining: snapshot.currentSecondsRemaining,
-        progress: snapshot.progress
-    )
-    let content = ActivityContent(state: state, staleDate: snapshot.endDate)
-
-    let matchingActivities = Activity<SteeprLiveActivityAttributes>.activities.filter {
-        $0.attributes.sessionID == snapshot.sessionID
-    }
-    let activities = matchingActivities.isEmpty ? Activity<SteeprLiveActivityAttributes>.activities : matchingActivities
-
-    for activity in activities {
-        await activity.update(content)
-    }
-}
-
-private func endLiveActivities() async {
-    for activity in Activity<SteeprLiveActivityAttributes>.activities {
-        await activity.end(nil, dismissalPolicy: .immediate)
-    }
+    func perform() async throws -> some IntentResult { .result() }
 }

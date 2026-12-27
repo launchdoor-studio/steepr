@@ -22,6 +22,7 @@ struct SteeprApp: App {
         let brewSessionStore = BrewSessionStore()
         _teaStore = StateObject(wrappedValue: teaStore)
         _brewSessionStore = StateObject(wrappedValue: brewSessionStore)
+        BrewControl.sessionStore = brewSessionStore
         _purchaseCoordinator = StateObject(wrappedValue: PurchaseCoordinator())
 
         #if DEBUG
