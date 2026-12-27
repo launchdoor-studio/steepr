@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var selectedTab = 0
     @State private var libraryPath = NavigationPath()
     @State private var showingCompletionSheet = false
+    @State private var showingAnalyticsConsent = false
     @State private var recordedCompletedSessions: Set<UUID> = []
 
     private var isImmersiveSession: Bool {
@@ -55,6 +56,8 @@ struct ContentView: View {
         #endif
         .task {
             timerCoordinator.restoreIfNeeded(preferences: teaStore.preferences)
+            Analytics.capture(.appOpened, ["pro": teaStore.preferences.proPurchased])
+            askForAnalyticsConsentIfNeeded()
         }
         .onChange(of: timerCoordinator.state) { _, state in
             guard state == .completed else { return }
@@ -81,6 +84,15 @@ struct ContentView: View {
             TimerCompleteSheet(timerCoordinator: timerCoordinator)
                 .environmentObject(teaStore)
         }
+        .sheet(isPresented: $showingAnalyticsConsent, onDismiss: {
+            // Swiping the question away counts as a no, so it is only ever asked once.
+            if Analytics.consent == .notAsked {
+                Analytics.setConsent(.declined)
+            }
+        }) {
+            AnalyticsConsentView { showingAnalyticsConsent = false }
+                .presentationDetents([.medium, .large])
+        }
         .onboardingPresentation(isPresented: Binding(
             get: { !teaStore.preferences.onboardingComplete },
             set: { _ in }
@@ -88,6 +100,14 @@ struct ContentView: View {
             OnboardingView()
                 .environmentObject(teaStore)
         }
+    }
+
+    /// Existing users, and anyone who skipped onboarding, are asked at the next launch.
+    private func askForAnalyticsConsentIfNeeded() {
+        showingAnalyticsConsent = Analytics.isAvailable
+            && Analytics.consent == .notAsked
+            && teaStore.preferences.onboardingComplete
+            && timerCoordinator.state == .idle
     }
 
     private func recordCompletionIfNeeded() {

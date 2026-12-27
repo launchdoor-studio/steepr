@@ -161,6 +161,8 @@ struct UserPreferences: Codable, Equatable {
 }
 
 extension Tea {
+    static let gyokuroID = UUID(uuidString: "2E2A25B8-1E8E-432C-B0F0-000000000010")!
+
     var guidedReSteepIncrementSeconds: Int {
         switch colorSlot {
         case .green, .white: return 15
@@ -180,6 +182,11 @@ extension Tea {
         let baseSeconds = effectiveSteepSeconds
         guard proPurchased, infusion > 1, supportsGuidedReSteep else {
             return baseSeconds
+        }
+
+        // Gyokuro is brewed strong, so its open leaves need a much shorter second steep.
+        if id == Self.gyokuroID {
+            return min(baseSeconds, 30 + 15 * (infusion - 2))
         }
         let addedSeconds = guidedReSteepIncrementSeconds * (infusion - 1)
         return min(baseSeconds + addedSeconds, baseSeconds + 180)

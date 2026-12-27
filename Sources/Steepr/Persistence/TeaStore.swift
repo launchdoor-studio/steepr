@@ -206,6 +206,14 @@ final class TeaStore: ObservableObject {
             changed = true
         }
 
+        // 1.5.4 and earlier described GABA oolong the wrong way round. Edited notes are left alone.
+        let oldNote = "Oxygen-processed leaves give a fruity, rounded sweetness."
+        if let index = teas.firstIndex(where: { $0.isBuiltIn && $0.notes == oldNote }),
+           let builtIn = Tea.builtIns.first(where: { $0.id == teas[index].id }) {
+            teas[index].notes = builtIn.notes
+            changed = true
+        }
+
         if changed {
             saveTeas()
         }

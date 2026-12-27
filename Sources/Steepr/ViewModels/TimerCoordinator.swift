@@ -90,6 +90,7 @@ final class TimerCoordinator: ObservableObject {
         scheduleNotifications(for: tea, preferences: preferences, durationSeconds: duration)
         persistTimer()
         startTicker()
+        Analytics.capture(.brewStarted, ["tea": Analytics.teaLabel(tea), "infusion": self.infusionNumber])
     }
 
     func restoreIfNeeded(preferences: UserPreferences) {
@@ -251,6 +252,13 @@ final class TimerCoordinator: ObservableObject {
         endDate = nil
         pausedRemainingSeconds = 0
         persistTimer()
+        if let activeTea {
+            Analytics.capture(.brewCompleted, [
+                "tea": Analytics.teaLabel(activeTea),
+                "infusion": infusionNumber,
+                "finished_early": completedDurationSeconds < durationSeconds
+            ])
+        }
         if playFeedback {
             Haptics.shared.playCompletion(style: completionHapticStyle, soundEnabled: completionSoundEnabled)
         }

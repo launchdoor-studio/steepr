@@ -30,7 +30,7 @@ Steepr Pro is a one-time purchase for people who brew often.
 
 ## Privacy
 
-No accounts. No ads. No tracking. Tea data stays on your device unless you enable iCloud sync through Steepr Pro, in which case Apple CloudKit stores your data in your private iCloud database.
+No accounts. No ads. No tracking. Anonymous usage is shared only if you opt in. Tea data stays on your device unless you enable iCloud sync through Steepr Pro, in which case Apple CloudKit stores your data in your private iCloud database.
 
 ## Download
 

@@ -17,12 +17,15 @@ struct OnboardingView: View {
                 welcomePage.tag(0)
                 favoritesPage.tag(1)
                 notificationsPage.tag(2)
+                if Analytics.isAvailable {
+                    AnalyticsConsentView(onAnswer: finish).tag(3)
+                }
             }
             #if os(iOS)
             .tabViewStyle(.page(indexDisplayMode: .never))
             #endif
             .safeAreaInset(edge: .bottom) {
-                PageDots(count: 3, currentPage: page)
+                PageDots(count: Analytics.isAvailable ? 4 : 3, currentPage: page)
                     .padding(.bottom, 8)
             }
             .toolbar {
@@ -195,7 +198,7 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
 
                     Button("Not now") {
-                        finish()
+                        finishNotifications()
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -210,12 +213,21 @@ struct OnboardingView: View {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, _ in
             DispatchQueue.main.async {
                 teaStore.preferences.notificationsAuthorized = granted
-                finish()
+                finishNotifications()
             }
         }
     }
 
+    private func finishNotifications() {
+        if Analytics.isAvailable, Analytics.consent == .notAsked {
+            page = 3
+        } else {
+            finish()
+        }
+    }
+
     private func finish() {
+        Analytics.capture(.onboardingFinished)
         teaStore.setOnboardingComplete(true)
         dismiss()
     }

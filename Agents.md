@@ -31,7 +31,7 @@ The goal is to provide a clean, distraction-free experience for timing multi-ste
 
 * No accounts or cloud sync
 * No social or sharing features
-* No analytics or tracking
+* No tracking, and no analytics beyond anonymous usage events the user has opted in to
 * No complex customization or theming
 
 ---

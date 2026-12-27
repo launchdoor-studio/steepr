@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: June 5, 2026.
+Effective date: December 27, 2026.
 
 Steepr is designed to collect as little information as possible.
 
@@ -27,13 +27,19 @@ Active timer state is local-only and is not synced through iCloud.
 
 Steepr does not collect:
 
-- Analytics or tracking data.
+- Data used to track you across apps or websites.
 - Advertising identifiers.
 - Location.
 - Contacts.
 - Health data.
 - Account credentials.
 - Personal notes outside the tea notes you choose to enter.
+
+## Anonymous Usage, If You Opt In
+
+If you agree, Steepr sends anonymous usage events to PostHog, which stores them on servers in the EU. They cover things like opening the app, starting or finishing a brew, which built-in tea it was, viewing the Pro screen, buying Pro, and using the ratio calculator, along with the app version and a random ID. The ID is not connected to your name, email, or Apple Account.
+
+Names of teas you add, notes, and ratings are never sent. We use the events only to improve Steepr. Sharing is off unless you turn it on, and you can turn it off at any time in Settings, which also deletes the random ID from your device.
 
 ## Notifications
 

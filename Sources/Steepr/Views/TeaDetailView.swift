@@ -42,6 +42,8 @@ struct TeaDetailView: View {
                     personalTimingCard(preferredSeconds)
                 }
 
+                RatioCalculatorView(tea: currentTea)
+
                 brewStepsPreview
 
                 VStack(spacing: 12) {

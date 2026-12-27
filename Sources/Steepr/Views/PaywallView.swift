@@ -6,6 +6,9 @@ struct PaywallView: View {
     @EnvironmentObject private var purchaseCoordinator: PurchaseCoordinator
     @Environment(\.dismiss) private var dismiss
 
+    /// The screen that opened the paywall.
+    let source: String
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -68,6 +71,7 @@ struct PaywallView: View {
                 await purchaseCoordinator.loadProducts()
             }
         }
+        .onAppear { Analytics.capture(.paywallViewed, ["source": source]) }
     }
 
     private var purchaseBar: some View {

@@ -77,7 +77,7 @@ struct BrewView: View {
                 await refreshNotificationStatus()
             }
             .sheet(isPresented: $showingPaywall) {
-                PaywallView()
+                PaywallView(source: "brew")
             }
             .confirmationDialog(
                 "Cancel timer?",
@@ -587,6 +587,11 @@ struct BrewView: View {
         }
 
         let elapsedSeconds = max(0, timerCoordinator.durationSeconds - timerCoordinator.secondsRemaining)
+        Analytics.capture(.brewCancelled, [
+            "tea": Analytics.teaLabel(tea),
+            "infusion": timerCoordinator.infusionNumber,
+            "elapsed_seconds": elapsedSeconds
+        ])
         brewSessionStore.recordCancellation(
             sessionID: timerCoordinator.currentSessionID,
             tea: tea,

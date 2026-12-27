@@ -72,6 +72,7 @@ final class PurchaseCoordinator: ObservableObject {
                     return
                 }
                 await unlockPro(for: transaction, store: store, brewSessionStore: brewSessionStore)
+                Analytics.capture(.proPurchased)
             case .pending:
                 errorMessage = "The purchase is pending approval."
             case .userCancelled:

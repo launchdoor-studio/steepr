@@ -10,6 +10,7 @@ struct SettingsView: View {
     @EnvironmentObject private var brewSessionStore: BrewSessionStore
     @EnvironmentObject private var purchaseCoordinator: PurchaseCoordinator
     @Environment(\.openURL) private var openURL
+    @AppStorage(Analytics.consentKey) private var analyticsConsent = Analytics.Consent.notAsked.rawValue
     @State private var showingPaywall = false
     @State private var notificationStatus: NotificationPermissionStatus = .notRequested
 
@@ -96,6 +97,19 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                if Analytics.isAvailable {
+                    Section {
+                        Toggle("Share anonymous usage", isOn: Binding(
+                            get: { analyticsConsent == Analytics.Consent.allowed.rawValue },
+                            set: { Analytics.setConsent($0 ? .allowed : .declined) }
+                        ))
+                    } header: {
+                        Text("Privacy")
+                    } footer: {
+                        Text("Your own tea names, notes and ratings are never sent.")
+                    }
+                }
+
                 Section("About") {
                     LabeledContent("Version", value: appVersion)
                     if shouldShowSettingsProPrompt {
@@ -108,6 +122,7 @@ struct SettingsView: View {
                     }
                     Link("Privacy policy", destination: URL(string: "https://steepr.launchdoor.studio/privacy")!)
                     Link("Support", destination: URL(string: "https://steepr.launchdoor.studio/support")!)
+                    Link("Tell us what’s missing", destination: URL(string: "mailto:hello@launchdoor.studio?subject=Steepr%20feedback")!)
                     Link("Contact support", destination: URL(string: "mailto:hello@launchdoor.studio")!)
                 }
 
@@ -126,7 +141,7 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .sheet(isPresented: $showingPaywall) {
-                PaywallView()
+                PaywallView(source: "settings")
             }
             .task {
                 await refreshNotificationStatus()
