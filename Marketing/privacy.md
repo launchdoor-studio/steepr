@@ -37,7 +37,7 @@ Steepr does not collect:
 
 ## Anonymous Usage, If You Opt In
 
-If you agree, Steepr sends anonymous usage events to PostHog, which stores them on servers in the EU. They cover things like opening the app, starting or finishing a brew, which built-in tea it was, viewing the Pro screen, buying Pro, and using the ratio calculator, along with the app version and a random ID. The ID is not connected to your name, email, or Apple Account.
+If you agree, Steepr sends anonymous usage events to PostHog, which stores them on servers in the United States. They cover things like opening the app, starting or finishing a brew, which built-in tea it was, viewing the Pro screen, buying Pro, and using the ratio calculator, along with the app version and a random ID. The ID is not connected to your name, email, or Apple Account.
 
 Names of teas you add, notes, and ratings are never sent. We use the events only to improve Steepr. Sharing is off unless you turn it on, and you can turn it off at any time in Settings, which also deletes the random ID from your device.
 

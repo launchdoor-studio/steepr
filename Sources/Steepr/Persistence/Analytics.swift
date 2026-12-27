@@ -1,16 +1,16 @@
 import Foundation
 
-/// Anonymous usage events, sent to PostHog's EU servers only after the user agrees.
+/// Anonymous usage events, sent to PostHog's US servers only after the user agrees.
 /// Tea names the user typed, notes, and ratings must never be passed in here.
 enum Analytics {
     /// The public project API key. While it is empty, release builds never ask or send.
-    static let projectKey = ""
+    static let projectKey = "phc_Di4qgScxgsUxnNDNFAQsVY6gqbzFdaWfDBLhBxxPGoso"
 
     static let consentKey = "analyticsConsent"
     static var defaults = UserDefaults.standard
 
     private static let anonymousIDKey = "analyticsAnonymousID"
-    private static let endpoint = URL(string: "https://eu.i.posthog.com/i/v0/e/")!
+    private static let endpoint = URL(string: "https://us.i.posthog.com/i/v0/e/")!
 
     enum Consent: String {
         case notAsked, allowed, declined
