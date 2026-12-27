@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tea-to-Water Ratio Calculator: Grams and Teaspoons - Steepr</title>
+    <meta name="description" content="Work out how much loose leaf tea to use for any cup or pot, in grams and teaspoons, for 52 teas." />
+    <link rel="canonical" href="https://steepr.launchdoor.studio/tea-ratio-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tea-to-water ratio calculator" />
+    <meta property="og:description" content="Work out how much loose leaf tea to use for any cup or pot, in grams and teaspoons, for 52 teas." />
+    <meta property="og:url" content="https://steepr.launchdoor.studio/tea-ratio-calculator/" />
+    <!-- include head -->
+  </head>
+  <body>
+    <!-- include header -->
+    <main id="content">
+      <section class="tool" aria-labelledby="tool-title" style="--tea: #a9b04a; --on-tea: #000000">
+        <div class="wrap tool-body">
+          <div>
+            <h1 id="tool-title">How much tea should you use?</h1>
+            <form class="tool-fields" id="ratio" autocomplete="off">
+              <div class="wide"><label for="ratio-tea">Tea</label><select id="ratio-tea"><!-- include ratio-options --></select></div>
+              <div><label for="ratio-size">Water per cup</label><input id="ratio-size" type="number" inputmode="decimal" min="0" step="any" value="240" /></div>
+              <div><label for="ratio-unit">Unit</label><select id="ratio-unit"><option value="ml">ml</option><option value="oz">US fl oz</option></select></div>
+              <div><label for="ratio-cups">Cups</label><input id="ratio-cups" type="number" inputmode="numeric" min="1" step="1" value="1" /></div>
+              <div><label for="ratio-strength">Strength</label><select id="ratio-strength"><option value="0.8">Light</option><option value="1" selected>Normal</option><option value="1.2">Strong</option></select></div>
+            </form>
+          </div>
+          <div class="tool-result" role="status">
+            <p class="tool-number" id="ratio-grams">2.5 g</p>
+            <p id="ratio-detail">About 1 level teaspoon, for 240 ml of water.</p>
+            <p class="tool-link"><a id="ratio-link" href="/tea/green/">How to brew it</a></p>
+          </div>
+        </div>
+      </section>
+      <div class="wrap page">
+        <div class="prose">
+          <h2>The basic ratio</h2>
+          <p>For most tea in a mug, use 2 to 3 grams of leaf for every 240 ml (8 oz) of water. That is roughly 1 gram per 100 ml, which is easy to remember for a pot: 600 ml of water needs about 6 grams.</p>
+          <p>A few teas are made stronger on purpose, and the calculator allows for them:</p>
+          <table class="steep-table">
+            <thead><tr><th scope="col">Tea</th><th scope="col">Leaf</th><th scope="col">Water</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Most teas</th><td>2 to 3 g</td><td>240 ml / 8 oz</td></tr>
+              <tr><th scope="row"><a href="/tea/bancha/">Bancha</a></th><td>4 g</td><td>240 ml / 8 oz</td></tr>
+              <tr><th scope="row"><a href="/tea/hojicha/">Hojicha</a></th><td>5 g</td><td>240 ml / 8 oz</td></tr>
+              <tr><th scope="row"><a href="/tea/gyokuro/">Gyokuro</a></th><td>5 g</td><td>150 ml / 5 oz</td></tr>
+              <tr><th scope="row"><a href="/tea/matcha/">Matcha</a></th><td>2 g</td><td>70 ml / 2.4 oz</td></tr>
+              <tr><th scope="row"><a href="/tea/koicha/">Koicha</a></th><td>4 g</td><td>30 ml / 1 oz</td></tr>
+            </tbody>
+          </table>
+          <h2>Why teaspoons are only a guess</h2>
+          <p>A level teaspoon of tightly rolled oolong can weigh about 3 grams. The same spoon of White Peony may hold less than 1, because the leaves are large and full of air. The calculator allows for the shape of each tea, but yours may be broken smaller or rolled tighter.</p>
+          <p>A kitchen scale that shows tenths of a gram settles it. Weigh a spoonful of each tea once, and you can go back to using the spoon.</p>
+          <h2>If the cup isn’t right</h2>
+          <ul>
+            <li><strong>Too weak:</strong> add half a gram per cup before you add time. Longer steeps also add bitterness.</li>
+            <li><strong>Too strong:</strong> use less leaf, or stop sooner. You can also just top up the cup with hot water.</li>
+            <li><strong>Making a big pot:</strong> scale the leaf with the water, but keep the time the same.</li>
+          </ul>
+          <h2>What about gongfu brewing?</h2>
+          <p>Gongfu uses a small pot, far more leaf, and a row of steeps that last seconds. A common start is about 5 grams for 100 ml. This calculator and the times on this site are for mugs and ordinary teapots, so don’t mix the two.</p>
+          <aside class="post-app">
+            <h2>Then let Steepr time it</h2>
+            <p>Steepr is a free tea timer for iPhone and Apple Watch, with times and temperatures for 52 teas. No iPhone? <a href="/">Use the online timer</a>.</p>
+            <a class="button" href="https://apps.apple.com/us/app/steepr/id6775478425" target="_blank" rel="noopener">Download on the App Store</a>
+            <p class="meta">On Android? <a href="/android/">Join the waitlist</a></p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <!-- include footer -->
+    <script type="module" src="/src/ratio.js"></script>
+  </body>
+</html>

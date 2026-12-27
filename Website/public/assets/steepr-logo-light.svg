@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <title>Steepr</title>
+  <defs>
+    <linearGradient id="cup" x2="35%" y2="100%">
+      <stop stop-color="#318352"/>
+      <stop offset="1" stop-color="#073f2b"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="85%" y2="55%">
+      <stop stop-color="#a6cb36"/>
+      <stop offset="1" stop-color="#428424"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#leaf)" d="M35 39C31 14 59 20 65 1Q66 -1 67 2C78 34 50 28 36 39Z"/>
+  <path fill="#a6cb36" opacity=".55" d="M35 39C31 14 59 20 65 1C64 22 42 19 35 39Z"/>
+  <path fill="none" stroke="url(#cup)" stroke-width="7" d="M77 55C104 42 101 82 70 80"/>
+  <path fill="url(#cup)" d="M7 50C7 39 79 39 79 50C79 115 7 115 7 50Z"/>
+  <ellipse cx="43" cy="50" rx="32" ry="5.2" fill="#fff3d7"/>
+  <path fill="#ec920b" d="M13 52C23 46 63 46 73 52C64 57 22 57 13 52Z"/>
+</svg>

@@ -1,0 +1,1333 @@
+{
+  "green": {
+    "inline": "green tea",
+    "title": "Green tea",
+    "flavour": [
+      "Green tea is heated soon after picking so the leaf stays green. Japanese teas are usually steamed, which makes them grassy and savory. Chinese teas are usually pan-fired, which makes them softer, with nutty or bean-like notes.",
+      "These settings suit a green tea you don’t know much about. If yours has a name on the packet, look it up below, because the best temperature ranges from 60°C for gyokuro to boiling for hojicha."
+    ],
+    "infusions": 2,
+    "resteep": "Loose green tea usually gives a good second cup. The first carries most of the aroma, and the second is softer. Bags are normally done after one.",
+    "mistakes": [
+      [
+        "Treating every green tea the same",
+        "Steamed Japanese teas turn harsh sooner than pan-fired Chinese ones. If a cup is bitter, drop the water by 5°C before you change anything else."
+      ],
+      [
+        "Squeezing the tea bag",
+        "It presses out the strongest, most drying part of the brew. Lift the bag and let it drip."
+      ]
+    ],
+    "related": [
+      "sencha",
+      "dragon-well",
+      "jasmine-green"
+    ]
+  },
+  "black": {
+    "inline": "black tea",
+    "title": "Black tea",
+    "flavour": [
+      "Black tea is fully oxidized, which gives it a dark color and a malty, brisk taste. It is the base of most breakfast blends and the one that suits milk best.",
+      "Leaf size matters as much as time. Tea bags hold small pieces that are ready in about 3 minutes. Whole leaves can use the full 4 or 5."
+    ],
+    "infusions": 2,
+    "resteep": "Whole leaves give a lighter second cup. Broken leaf and bags have usually given everything the first time.",
+    "mistakes": [
+      [
+        "Reheating a cup in the microwave",
+        "It brings the drying taste forward. Make a smaller cup, or keep the pot under a cozy with the leaves taken out."
+      ],
+      [
+        "Adding milk before the tea is ready",
+        "Milk cools the water and slows the brew. Take the leaves out first, then add it."
+      ]
+    ],
+    "related": [
+      "assam",
+      "ceylon",
+      "english-breakfast"
+    ]
+  },
+  "oolong": {
+    "inline": "oolong",
+    "flavour": [
+      "Oolong sits between green and black tea, and covers most of the ground between them. Light ones are floral and creamy, and dark ones taste of toast, stone fruit, and honey.",
+      "If you don’t know which you have, look at the leaves. Green, tightly rolled balls suit 90°C. Dark, twisted strips can take water just off the boil."
+    ],
+    "infusions": 4,
+    "resteep": "Oolong is the best tea for this. Rolled leaves often taste better on the second cup, once they have opened, and four or more cups is normal.",
+    "mistakes": [
+      [
+        "Throwing the leaves out after one cup",
+        "You’d be losing the best part. Drain them fully and brew again in the same sitting."
+      ],
+      [
+        "Filling the infuser",
+        "Rolled oolong swells to several times its size. The dry leaves should cover only the bottom."
+      ]
+    ],
+    "related": [
+      "tieguanyin",
+      "dong-ding",
+      "da-hong-pao"
+    ]
+  },
+  "herbal": {
+    "inline": "herbal tea",
+    "title": "Herbal tea",
+    "flavour": [
+      "Herbal tea isn’t made from the tea plant. It can be flowers, leaves, roots, seeds, or fruit, so the taste depends entirely on what is in the packet.",
+      "As a rule, tough parts need more time. Soft leaves and flowers are ready in about 5 minutes, and roots, bark, and seeds can go for 10 or more."
+    ],
+    "infusions": 1,
+    "resteep": "Most herbal blends give their flavor in one go. Large pieces, such as whole roots or fruit, can manage a second, longer steep.",
+    "mistakes": [
+      [
+        "Leaving the cup uncovered",
+        "Much of the flavor is in oils that leave with the steam. Put a saucer on top while it steeps."
+      ],
+      [
+        "Assuming it has no caffeine",
+        "Most herbs don’t, but yerba mate and guayusa do, and some blends include real tea. Check the ingredients."
+      ]
+    ],
+    "related": [
+      "peppermint",
+      "chamomile",
+      "rooibos"
+    ]
+  },
+  "white": {
+    "inline": "white tea",
+    "title": "White tea",
+    "flavour": [
+      "White tea is the least handled kind: the leaves are withered and dried, with little else done to them. It is soft and lightly sweet, with hints of hay, melon, or honey.",
+      "The setting here is deliberately gentle. White tea made mostly of leaves, or aged for a few years, can take much hotter water."
+    ],
+    "infusions": 3,
+    "resteep": "Whole white leaves keep going for three cups or more, and the second is often the fullest.",
+    "mistakes": [
+      [
+        "Assuming a pale cup is weak",
+        "White tea stays light in color even when it is ready. Taste it before you steep it longer."
+      ],
+      [
+        "Measuring fluffy leaf by the teaspoon",
+        "A level teaspoon can hold under a gram. Use two heaped spoonfuls, or a scale."
+      ]
+    ],
+    "related": [
+      "white-peony",
+      "silver-needle",
+      "shou-mei"
+    ]
+  },
+  "chai": {
+    "inline": "chai",
+    "flavour": [
+      "Chai here means masala chai: strong black tea with spices such as cardamom, ginger, cinnamon, cloves, and black pepper. It is warm and sweet-smelling, with a peppery kick.",
+      "Steeping in water is the quick way. For the fuller version, simmer the tea and spices in water for a few minutes, add an equal amount of milk, and bring it back to a simmer."
+    ],
+    "infusions": 1,
+    "resteep": "The black tea is spent after one steep. The whole spices may have a little left, so you can add them to your next pot with fresh tea.",
+    "mistakes": [
+      [
+        "Adding milk to a normal-strength cup",
+        "It ends up tasting of warm milk. Use about twice the tea if you plan to add a lot."
+      ],
+      [
+        "Leaving spices whole and untouched",
+        "Crack the cardamom and lightly crush the rest. They give much more flavor in five minutes."
+      ],
+      [
+        "Leaving out sugar completely",
+        "A little sweetness brings the spices forward. Try half a teaspoon before you decide."
+      ]
+    ],
+    "related": [
+      "assam",
+      "ginger",
+      "black"
+    ]
+  },
+  "pu-erh": {
+    "inline": "pu-erh",
+    "flavour": [
+      "Pu-erh is tea from Yunnan, in southwest China, that is often pressed into cakes and aged. It comes in two kinds. Ripe is dark, smooth, and earthy. Raw is lighter, brighter, and can be bitter when young.",
+      "These settings are a middle ground for when the packet doesn’t say. A very dark cake that smells of damp earth is ripe, and you can use boiling water. Greenish or silvery leaves are raw, so go cooler."
+    ],
+    "infusions": 5,
+    "resteep": "Pu-erh keeps going longer than almost any tea. Five mugs from one lot of leaves is realistic, and small-pot brewing gets many more.",
+    "mistakes": [
+      [
+        "Skipping the rinse on a pressed cake",
+        "Pour hot water over the leaves and tip it out after a few seconds. It clears dust and starts to loosen the piece."
+      ],
+      [
+        "Confusing raw and ripe",
+        "They need different water and taste nothing alike. Look for sheng (raw) or shou (ripe) on the wrapper."
+      ]
+    ],
+    "related": [
+      "ripe-pu-erh",
+      "raw-pu-erh",
+      "shou-mei"
+    ]
+  },
+  "matcha": {
+    "inline": "matcha",
+    "whisked": true,
+    "grams": "2 g",
+    "water": "70 ml (2.4 oz)",
+    "flavour": [
+      "Matcha is shade-grown green tea ground to a fine powder. You drink the whole leaf, so the taste is fuller than any steeped green tea: savory and creamy, with a fresh, grassy smell and a little bitterness to balance it.",
+      "Powder sold for drinking straight is usually sweeter and smoother. Powder sold for cooking is often sharper, which suits lattes and baking better than a plain bowl."
+    ],
+    "steps": [
+      "Warm the bowl with hot water, then empty and dry it.",
+      "Sift 2 g of matcha into the bowl. That is about one level teaspoon.",
+      "Add 70 ml of water at about 75°C (167°F).",
+      "Whisk quickly in a W or M shape for about 30 seconds, until fine foam covers the top."
+    ],
+    "resteep": "There is nothing to steep again, because the powder is in the cup and you drink it. For another bowl, start with fresh matcha. Drink it soon after whisking, before the powder settles.",
+    "mistakes": [
+      [
+        "Skipping the sieve",
+        "Matcha clumps in the tin, and a whisk won’t break up every lump. Sifting takes ten seconds and fixes it."
+      ],
+      [
+        "Using boiling water",
+        "It makes matcha harsh. Pour boiling water into a cup first, let it cool for a few minutes, then add it to the bowl."
+      ],
+      [
+        "Stirring in circles",
+        "Circles move the tea around without adding air. Whisk back and forth from the wrist, just above the bottom of the bowl."
+      ],
+      [
+        "Leaving the tin open",
+        "Fine powder goes stale quickly. Seal it, keep it cool and dark, and use it soon after opening."
+      ]
+    ],
+    "related": [
+      "koicha",
+      "gyokuro",
+      "sencha"
+    ]
+  },
+  "sencha": {
+    "inline": "sencha",
+    "flavour": [
+      "Sencha is Japan’s everyday green tea. The leaves are steamed soon after picking, which keeps them green and gives the cup its fresh, grassy taste, with some savory depth and a light astringency at the end.",
+      "Cooler water brings out the sweet, savory side. Hotter water makes a brisker, more bitter cup. If the leaves look fine and broken, you may have deep-steamed sencha (fukamushi), which brews faster, so start checking it after a minute."
+    ],
+    "infusions": 3,
+    "resteep": "Sencha usually has a second cup in it, and often a third. Pour out every drop each time, because leaves sitting in leftover water keep brewing. If you use a small Japanese teapot with much more leaf, these times don’t apply: the second steep there is often under 30 seconds.",
+    "mistakes": [
+      [
+        "Pouring straight from the boil",
+        "Boiling water makes sencha bitter fast. Mix 2 parts boiling water with 1 part room-temperature water, or let the kettle cool first."
+      ],
+      [
+        "Leaving the leaves in the mug",
+        "Two minutes is enough. Lift the infuser out, or pour the whole pot, when the time is up."
+      ],
+      [
+        "Steeping longer for a stronger cup",
+        "Extra time adds bitterness along with strength. Add another half gram of leaf instead."
+      ]
+    ],
+    "related": [
+      "gyokuro",
+      "bancha",
+      "genmaicha"
+    ]
+  },
+  "gyokuro": {
+    "inline": "gyokuro",
+    "grams": "5 g",
+    "water": "150 ml (5 oz)",
+    "flavour": [
+      "Gyokuro is shaded before harvest, which makes the leaves darker and the cup sweeter and more savory. Expect something close to broth, with a thick texture and very little bitterness.",
+      "It is brewed small and strong. That is why this recipe uses twice the leaf of an ordinary green tea in a much smaller cup. Sip it slowly, like an espresso."
+    ],
+    "infusions": 1,
+    "resteep": "Good gyokuro gives two or three more small cups. The leaves are already open, so keep the second steep short, about 15 to 30 seconds, and use slightly warmer water for the ones after that.",
+    "mistakes": [
+      [
+        "Brewing it like sencha",
+        "Hotter water brings out bitterness that hides the savory taste you paid for. Equal parts boiling and room-temperature water gets you to about 60°C."
+      ],
+      [
+        "Making a full mug",
+        "Spread over 240 ml, gyokuro tastes thin. Use a small pot or cup and keep the leaf generous."
+      ],
+      [
+        "Leaving the last drops in the pot",
+        "They are the most concentrated part of the brew. Tip the pot until it stops dripping."
+      ]
+    ],
+    "related": [
+      "sencha",
+      "matcha",
+      "kukicha"
+    ]
+  },
+  "hojicha": {
+    "inline": "hojicha",
+    "grams": "5 g",
+    "flavour": [
+      "Hojicha is Japanese green tea that has been roasted until it turns brown. Roasting swaps the grassy taste for toast, caramel, and a little cocoa, with almost no bitterness.",
+      "It is one of the few green teas that likes boiling water. It also takes milk well: use double the leaf and top up with hot milk for a simple latte."
+    ],
+    "infusions": 2,
+    "resteep": "The second cup is lighter and still pleasant. Most of the roasted smell goes into the first, so don’t expect a third.",
+    "mistakes": [
+      [
+        "Using cooler water because it’s a green tea",
+        "Hojicha needs heat to release its roasted aroma. At 80°C it tastes flat."
+      ],
+      [
+        "Being shy with the leaf",
+        "The steep is only 30 seconds and the leaves are light and bulky. Weigh them, or use about two level tablespoons."
+      ]
+    ],
+    "related": [
+      "genmaicha",
+      "bancha",
+      "kukicha"
+    ]
+  },
+  "genmaicha": {
+    "inline": "genmaicha",
+    "flavour": [
+      "Genmaicha is green tea mixed with roasted rice. The rice brings a warm, popcorn-like smell and a savory, cereal taste, and the tea underneath stays light.",
+      "Some versions are dusted with matcha, which turns the cup bright green and a little fuller. Steep those for about a minute, since the powder adds strength straight away."
+    ],
+    "infusions": 2,
+    "resteep": "The second cup has less toasted rice and more green tea. If you prefer the rice, make a fresh pot instead.",
+    "mistakes": [
+      [
+        "Judging the amount by eye",
+        "About half of the mix is rice, so a normal-looking spoonful holds less tea than you’d think. Go up to 4 g if your cup tastes thin."
+      ],
+      [
+        "Steeping until it tastes strong",
+        "The toasted flavor comes out in the first minute or so. After that you mostly add bitterness from the leaf."
+      ]
+    ],
+    "related": [
+      "hojicha",
+      "bancha",
+      "sencha"
+    ]
+  },
+  "jasmine-green": {
+    "inline": "jasmine green tea",
+    "title": "Jasmine green tea",
+    "flavour": [
+      "Jasmine tea is green tea that has been layered with fresh jasmine flowers so the leaf takes on their scent. The better ones smell strongly of flowers but taste soft and slightly sweet.",
+      "Jasmine pearls are the same idea, with the leaves rolled into small balls. They need the full time to open, while loose, flat leaves can be ready in 2 minutes."
+    ],
+    "infusions": 3,
+    "resteep": "Pearls and whole leaves handle three cups. The scent fades a little each time and the green tea comes forward.",
+    "mistakes": [
+      [
+        "Using water that’s too hot",
+        "It sends the perfume off as steam and pulls bitterness from the leaf. Smell the cup as you pour: it should be floral, not sharp."
+      ],
+      [
+        "Crowding the pearls",
+        "They open to several times their size. Brew them loose in a pot or a wide basket, not a small tea ball."
+      ]
+    ],
+    "related": [
+      "green",
+      "dragon-well",
+      "rose"
+    ]
+  },
+  "dragon-well": {
+    "inline": "Dragon Well",
+    "flavour": [
+      "Dragon Well, or Longjing, is a Chinese green tea from around Hangzhou. The leaves are pressed flat in a hot pan, which gives them a toasted chestnut smell and a smooth, slightly sweet taste.",
+      "It is mellow for a green tea and hard to dislike. Early spring leaves are more delicate, and later pickings are stronger and more vegetal."
+    ],
+    "infusions": 3,
+    "resteep": "Expect two or three good cups. In China it is often drunk straight from a tall glass with the leaves loose, topping up the water when a third is left.",
+    "mistakes": [
+      [
+        "Pouring boiling water onto the leaves",
+        "It flattens the chestnut note and leaves a cooked-greens taste. Warm the glass first, then use water around 80°C."
+      ],
+      [
+        "Packing it into a tea ball",
+        "The leaves are long and flat and need room. Let them float free and pour through a strainer if you need one."
+      ]
+    ],
+    "related": [
+      "bi-luo-chun",
+      "gunpowder",
+      "green"
+    ]
+  },
+  "gunpowder": {
+    "inline": "gunpowder tea",
+    "title": "Gunpowder tea",
+    "flavour": [
+      "Gunpowder is Chinese green tea rolled into small, shiny pellets. It brews stronger and brisker than most green teas, sometimes with a faint smoky edge.",
+      "It is also the usual base for Moroccan mint tea, where its strength stands up to fresh mint and plenty of sugar."
+    ],
+    "infusions": 3,
+    "resteep": "The pellets open slowly, so the second cup is often as good as the first. Stop when they have fully uncurled and the taste turns thin.",
+    "mistakes": [
+      [
+        "Measuring by the spoonful",
+        "The pellets are dense, so a heaped teaspoon can weigh twice what you want. Start with a level teaspoon, or weigh it."
+      ],
+      [
+        "Giving up on a pale first minute",
+        "The leaves are still unrolling. Wait for the full time before you decide it needs more tea."
+      ]
+    ],
+    "related": [
+      "dragon-well",
+      "peppermint",
+      "green"
+    ]
+  },
+  "assam": {
+    "inline": "Assam",
+    "flavour": [
+      "Assam comes from the low, humid valley of the Brahmaputra in northeast India. It is dark, full, and malty, and strong enough to hold its own under milk and sugar.",
+      "Much of it is sold as small pellets, called CTC, which brew fast and very strong. Whole-leaf Assam is smoother and sweeter, and is good without milk."
+    ],
+    "infusions": 2,
+    "resteep": "Whole-leaf Assam gives a softer second cup. The pellets are finished after one.",
+    "mistakes": [
+      [
+        "Giving CTC pellets the full four minutes",
+        "They can be ready in 2 to 3. Taste early, especially if you drink it without milk."
+      ],
+      [
+        "Not using enough for milk",
+        "Milk mutes a normal cup. Add an extra half gram of leaf instead of another two minutes."
+      ]
+    ],
+    "related": [
+      "english-breakfast",
+      "yunnan-black",
+      "chai"
+    ]
+  },
+  "earl-grey": {
+    "inline": "Earl Grey",
+    "flavour": [
+      "Earl Grey is black tea scented with bergamot, a fragrant citrus fruit. You smell the citrus first, then taste the black tea under it, so the base matters: a Ceylon base tends to be bright, while an Assam or Keemun base is rounder.",
+      "For a lighter cup with the bergamot in front, stop at 3 minutes. For one that stands up to milk, use the full 4."
+    ],
+    "infusions": 2,
+    "resteep": "You can get a second cup from good loose leaf, but expect plain black tea with only a hint of citrus. Most of the bergamot goes into the first one. Tea bags are usually spent after one cup.",
+    "mistakes": [
+      [
+        "Steeping longer to get more bergamot",
+        "The citrus comes out early. More time mostly adds a drying, tannic edge, so use a little more leaf or a more strongly scented blend."
+      ],
+      [
+        "Adding lemon and milk together",
+        "The acid in lemon can curdle milk. Pick one, or drink it plain, since bergamot already brings citrus."
+      ],
+      [
+        "Storing it beside other teas",
+        "The scent spreads, and your sencha will pick it up. Give Earl Grey its own sealed tin."
+      ]
+    ],
+    "related": [
+      "ceylon",
+      "keemun",
+      "english-breakfast"
+    ]
+  },
+  "english-breakfast": {
+    "inline": "English Breakfast",
+    "flavour": [
+      "English Breakfast is a blend, not a single tea. It usually mixes teas such as Assam, Ceylon, and Kenyan for strength, color, and briskness, and every brand has its own recipe.",
+      "It is made to go with milk and food. If yours tastes rough when plain, that is partly by design."
+    ],
+    "infusions": 1,
+    "resteep": "Most breakfast blends use small, broken leaf that brews completely in one go. A second cup will be thin, so use fresh tea.",
+    "mistakes": [
+      [
+        "Dunking the bag for 30 seconds",
+        "You get color without much flavor. Leave it in for at least 3 minutes."
+      ],
+      [
+        "Leaving the bag in while you drink",
+        "The last third turns harsh. Take it out at 4 minutes, even if you like it strong."
+      ]
+    ],
+    "related": [
+      "assam",
+      "ceylon",
+      "earl-grey"
+    ]
+  },
+  "ceylon": {
+    "inline": "Ceylon",
+    "flavour": [
+      "Ceylon is black tea from Sri Lanka, still sold under the island’s old name. It is bright and brisk, with a clean finish and often a hint of citrus.",
+      "Height changes it a lot. Tea from high areas such as Nuwara Eliya is light and floral, while low-grown tea is darker and closer to Assam."
+    ],
+    "infusions": 2,
+    "resteep": "A whole-leaf Ceylon gives a decent, lighter second cup. Broken grades rarely do.",
+    "mistakes": [
+      [
+        "Drowning a high-grown tea in milk",
+        "The light ones lose their citrus. Try lemon instead, and keep milk for the low-grown ones."
+      ],
+      [
+        "Icing it at normal strength",
+        "Ceylon makes very good iced tea, but ice thins it out. Use twice the leaf in the same water, then pour it over ice."
+      ]
+    ],
+    "related": [
+      "nilgiri",
+      "english-breakfast",
+      "earl-grey"
+    ]
+  },
+  "lapsang-souchong": {
+    "inline": "Lapsang Souchong",
+    "flavour": [
+      "Lapsang Souchong is black tea from the Wuyi area of Fujian, dried over pine smoke. It smells like a campfire, but the tea under it is smooth and a little sweet.",
+      "Not every Lapsang is smoked. Unsmoked versions taste of dried fruit and cocoa, so read the label if the smoke is what you want, or what you want to avoid."
+    ],
+    "infusions": 2,
+    "resteep": "The second cup is less smoky and sweeter. If the first is too much for you, this may be the one you prefer.",
+    "mistakes": [
+      [
+        "Judging it from the bag",
+        "The dry leaf smells far stronger than the cup tastes. Brew it once before you decide."
+      ],
+      [
+        "Keeping it near other tea",
+        "Smoke gets into everything in the cupboard. Use an airtight tin, on a different shelf."
+      ]
+    ],
+    "related": [
+      "keemun",
+      "da-hong-pao",
+      "yunnan-black"
+    ]
+  },
+  "darjeeling-first-flush": {
+    "inline": "first flush Darjeeling",
+    "title": "First flush Darjeeling",
+    "flavour": [
+      "First flush is the spring picking from Darjeeling, in the foothills of the Himalayas. It is sold as black tea, but the leaves are often partly green and the cup is pale gold.",
+      "It tastes light and crisp, with flowers and fresh grapes. It is closer to a green tea or a light oolong than to a breakfast tea."
+    ],
+    "infusions": 2,
+    "resteep": "There is a gentle second cup in it. Most of the floral smell goes into the first.",
+    "mistakes": [
+      [
+        "Treating it like normal black tea",
+        "Boiling water and four minutes make it sharp. Use 85°C and stop at 3 minutes."
+      ],
+      [
+        "Adding milk",
+        "It is too delicate for that, and milk covers everything you paid for."
+      ],
+      [
+        "Saving it for later",
+        "The spring freshness fades. Buy a little and drink it the same year."
+      ]
+    ],
+    "related": [
+      "darjeeling-second-flush",
+      "oriental-beauty",
+      "jasmine-green"
+    ]
+  },
+  "tieguanyin": {
+    "inline": "Tieguanyin",
+    "flavour": [
+      "Tieguanyin, or Iron Goddess, comes from Anxi in China’s Fujian province. The common modern style is green and lightly oxidized, with an orchid smell and a creamy texture.",
+      "The traditional style is roasted, and tastes of toast, nuts, and ripe fruit. Check which you have: roasted leaves are brown and like water at 95°C or hotter."
+    ],
+    "infusions": 5,
+    "resteep": "Expect five cups. The floral smell peaks at the second or third, when the balls have fully opened.",
+    "mistakes": [
+      [
+        "Judging it by the first cup",
+        "The rolled leaves are barely open. The second cup tells you what the tea is really like."
+      ],
+      [
+        "Keeping the green style in a cupboard for a year",
+        "Its floral smell fades quickly. Keep it sealed and cool, and drink it within a few months. The roasted style lasts longer."
+      ]
+    ],
+    "related": [
+      "ali-shan",
+      "milk-oolong",
+      "dong-ding"
+    ]
+  },
+  "milk-oolong": {
+    "inline": "milk oolong",
+    "flavour": [
+      "Real milk oolong contains no milk. It comes from a Taiwanese tea plant called Jin Xuan, which has a naturally soft, buttery smell and a smooth texture.",
+      "Many cheaper versions have flavoring added. If the dry leaves smell strongly of caramel or condensed milk, that is probably what you have. It can still be nice, but the flavor goes after a cup or two."
+    ],
+    "infusions": 4,
+    "resteep": "Natural Jin Xuan gives four cups and stays creamy through most of them. Flavored versions drop off sharply after the first.",
+    "mistakes": [
+      [
+        "Adding milk",
+        "The name describes the aroma. Milk hides it, so taste the tea plain first."
+      ],
+      [
+        "Buying by name alone",
+        "Look for “Jin Xuan” and check that the ingredients list only tea."
+      ]
+    ],
+    "related": [
+      "ali-shan",
+      "tieguanyin",
+      "oolong"
+    ]
+  },
+  "dong-ding": {
+    "inline": "Dong Ding",
+    "flavour": [
+      "Dong Ding is a rolled Taiwanese oolong from the hills around Lugu. A medium roast gives it a rounded taste of toasted nuts and caramel, over a light floral sweetness.",
+      "It sits neatly between the green, floral oolongs and the dark, roasted ones, so it’s a good pick if you aren’t sure which you like."
+    ],
+    "infusions": 4,
+    "resteep": "Four cups is normal. The roast is strongest at first, and the sweetness comes through later.",
+    "mistakes": [
+      [
+        "Using water that has cooled too far",
+        "The roast needs heat. Below 85°C the cup tastes dull and a little papery."
+      ],
+      [
+        "Mistaking a fresh roast for a fault",
+        "A newly roasted batch can taste of charcoal. Leave the bag for a few weeks and it usually softens."
+      ]
+    ],
+    "related": [
+      "tieguanyin",
+      "da-hong-pao",
+      "ali-shan"
+    ]
+  },
+  "oriental-beauty": {
+    "inline": "Oriental Beauty",
+    "flavour": [
+      "Oriental Beauty is a Taiwanese oolong that depends on an insect. Small leafhoppers bite the growing leaves, and the plant’s response gives the finished tea its smell of honey and ripe fruit.",
+      "It is heavily oxidized and usually not roasted, so it tastes closer to a light black tea than to a green oolong. There is very little bitterness."
+    ],
+    "infusions": 3,
+    "resteep": "Three cups is typical, fewer than for rolled oolongs, because the open leaves give up flavor sooner.",
+    "mistakes": [
+      [
+        "Brewing it with boiling water",
+        "It can make the honey note sharp. Stay between 85°C and 90°C."
+      ],
+      [
+        "Expecting toast",
+        "This isn’t a roasted oolong. If that’s what you’re after, try Dong Ding or Da Hong Pao."
+      ]
+    ],
+    "related": [
+      "darjeeling-second-flush",
+      "gaba-oolong",
+      "dong-ding"
+    ]
+  },
+  "da-hong-pao": {
+    "inline": "Da Hong Pao",
+    "flavour": [
+      "Da Hong Pao, or Big Red Robe, is a rock oolong from the Wuyi mountains in Fujian. It is dark and roasted, with cocoa, stone fruit, and a mineral finish that stays in your mouth.",
+      "Leaf from the few original bushes isn’t sold. What you can buy is made from their descendants or blended from other Wuyi oolongs, and it can be excellent."
+    ],
+    "infusions": 5,
+    "resteep": "It is made for several cups. The roast leads the first two, then fruit and minerals take over.",
+    "mistakes": [
+      [
+        "Playing safe with cooler water",
+        "The long, twisted leaves need heat. Use water just off the boil."
+      ],
+      [
+        "Steeping it for five minutes",
+        "Heavily roasted leaf turns ashy if you leave it. For more strength, add leaf and keep to 3 minutes."
+      ]
+    ],
+    "related": [
+      "dong-ding",
+      "lapsang-souchong",
+      "tieguanyin"
+    ]
+  },
+  "silver-needle": {
+    "inline": "Silver Needle",
+    "flavour": [
+      "Silver Needle is made only from unopened buds, covered in fine silver hairs. The cup is pale and delicate, with a soft texture and notes of melon, hay, and light honey.",
+      "It is a quiet tea. Drink it on its own, before food, or you’ll miss most of it."
+    ],
+    "infusions": 3,
+    "resteep": "The buds release flavor slowly, so the second and third cups are often better than the first. Keep going while it still tastes sweet.",
+    "mistakes": [
+      [
+        "Expecting a strong first cup",
+        "The hairs slow the water down, and dry buds may float for a minute. Give it the full 3 minutes, and up to 5 if you like."
+      ],
+      [
+        "Adding milk, lemon, or sugar",
+        "Any of them covers the tea completely. If you want something to dress up, White Peony or a black tea suits it better."
+      ]
+    ],
+    "related": [
+      "white-peony",
+      "moonlight-white",
+      "bi-luo-chun"
+    ]
+  },
+  "white-peony": {
+    "inline": "White Peony",
+    "flavour": [
+      "White Peony, or Bai Mu Dan, uses the bud along with the young leaves next to it. The leaves give it more body than Silver Needle, with a floral smell and a taste of melon and fresh hay.",
+      "It is a good first white tea: gentle, easy to brew, and usually much cheaper than Silver Needle."
+    ],
+    "infusions": 3,
+    "resteep": "Three cups is normal. If the third seems faint, use hotter water as well as more time.",
+    "mistakes": [
+      [
+        "Crushing the leaves to fit the infuser",
+        "Broken leaf brews faster and tastes rougher. Use a wide basket or a pot."
+      ],
+      [
+        "Using one teaspoon",
+        "The leaves are big and airy. You need closer to two heaped teaspoons to reach 2 g."
+      ]
+    ],
+    "related": [
+      "silver-needle",
+      "shou-mei",
+      "white"
+    ]
+  },
+  "shou-mei": {
+    "inline": "Shou Mei",
+    "flavour": [
+      "Shou Mei is made from larger leaves picked later in the season. It is darker and fruitier than other white teas, with notes of dried fruit, hay, and warm honey.",
+      "Aged Shou Mei, often sold in pressed cakes, turns deeper and more like dates. Use boiling water for that."
+    ],
+    "infusions": 4,
+    "resteep": "The large leaves last well, for four cups or more. Aged Shou Mei can also be simmered in a pan for a few minutes once the steeps go pale.",
+    "mistakes": [
+      [
+        "Brewing it like a delicate white tea",
+        "At 75°C it tastes watery. These mature leaves want at least 85°C."
+      ],
+      [
+        "Breaking a cake into dust",
+        "Ease flat pieces off the edge with a blunt knife. Crumbs make the cup cloudy and harsh."
+      ]
+    ],
+    "related": [
+      "white-peony",
+      "moonlight-white",
+      "ripe-pu-erh"
+    ]
+  },
+  "rooibos": {
+    "inline": "rooibos",
+    "flavour": [
+      "Rooibos comes from a South African shrub, not the tea plant. It is red, smooth, and slightly sweet, with hints of vanilla, wood, and honey, and has no caffeine.",
+      "It is low in tannins, so it rarely turns bitter. Many people leave it for 10 minutes, and it takes milk as well as black tea does."
+    ],
+    "infusions": 2,
+    "resteep": "You can get a second, lighter cup. Give it at least 6 minutes.",
+    "mistakes": [
+      [
+        "Taking it out too early",
+        "At 2 or 3 minutes it is thin and woody. Five is the minimum, and longer is fine."
+      ],
+      [
+        "Using a coarse strainer",
+        "The cut needles are fine and slip through. Use a paper filter or a very fine mesh."
+      ]
+    ],
+    "related": [
+      "honeybush",
+      "chamomile",
+      "assam"
+    ]
+  },
+  "peppermint": {
+    "inline": "peppermint tea",
+    "title": "Peppermint tea",
+    "flavour": [
+      "Peppermint is sharp, clean, and cooling, with a slight sweetness and no caffeine. The cool feeling comes from menthol, which is in the oils of the leaf.",
+      "Fresh leaves work too. Use a good handful for each mug, since they are mostly water, and tear them first."
+    ],
+    "infusions": 1,
+    "resteep": "There isn’t much left after the first cup. Start again with fresh leaves.",
+    "mistakes": [
+      [
+        "Steeping it without a lid",
+        "The menthol leaves with the steam. Cover the mug, then let the drops on the lid fall back in."
+      ],
+      [
+        "Using old, dusty leaves",
+        "If the dry mint barely smells when you rub it, the cup won’t taste of much either."
+      ]
+    ],
+    "related": [
+      "lemongrass",
+      "lemon-verbena",
+      "gunpowder"
+    ]
+  },
+  "chamomile": {
+    "inline": "chamomile tea",
+    "title": "Chamomile tea",
+    "flavour": [
+      "Chamomile is made from small, daisy-like flowers. It smells of apple and hay and tastes soft and honeyed, with no caffeine.",
+      "Whole flower heads taste sweeter and cleaner than the powder in most cheap bags. The difference is easy to notice."
+    ],
+    "infusions": 1,
+    "resteep": "One steep takes most of it. Add a few fresh flowers if you want a second cup.",
+    "mistakes": [
+      [
+        "Leaving it for 15 minutes",
+        "Chamomile does turn bitter if you forget it. Five minutes is plenty, or 7 at most."
+      ],
+      [
+        "Using too few flowers",
+        "The heads are very light. You need about two tablespoons, not a teaspoon."
+      ]
+    ],
+    "related": [
+      "honeybush",
+      "rose",
+      "lemon-verbena"
+    ]
+  },
+  "hibiscus": {
+    "inline": "hibiscus tea",
+    "title": "Hibiscus tea",
+    "flavour": [
+      "Hibiscus is deep red and tart, a lot like cranberry. It is made from the fleshy part around the flower’s seed pod, and has no caffeine.",
+      "It is just as good cold. In Mexico it is served as agua de jamaica, sweetened and over ice."
+    ],
+    "infusions": 1,
+    "resteep": "The first steep takes the color and most of the sharpness. A second is pale and sour, without much flavor.",
+    "mistakes": [
+      [
+        "Steeping longer to make it richer",
+        "It only gets more sour. Use a few more petals and keep to 5 minutes."
+      ],
+      [
+        "Brewing it in aluminum",
+        "It is acidic enough to react with bare metal. Use glass, ceramic, or stainless steel."
+      ],
+      [
+        "Splashing it",
+        "It stains cloth and wooden counters. Wipe spills straight away."
+      ]
+    ],
+    "related": [
+      "rose",
+      "lemongrass",
+      "ginger"
+    ]
+  },
+  "ginger": {
+    "inline": "ginger tea",
+    "title": "Ginger tea",
+    "flavour": [
+      "Ginger tea is hot and zesty, with a sweet, lemony smell and no caffeine. Dried ginger tastes warmer and spicier, and fresh is brighter.",
+      "For fresh ginger, use five or six thin slices per mug in place of the dried amount. Simmer them for 10 minutes if you want real heat."
+    ],
+    "infusions": 2,
+    "resteep": "Fresh slices have a second cup in them, though a milder one. Dried pieces mostly don’t.",
+    "mistakes": [
+      [
+        "Cutting thick chunks",
+        "Water only reaches the surface. Slice it thinly across the grain, or grate it and strain."
+      ],
+      [
+        "Adding honey and lemon first",
+        "Taste it when the steep is done. Ginger gets stronger as it sits, and you may need more honey than you think."
+      ]
+    ],
+    "related": [
+      "lemongrass",
+      "chai",
+      "hibiscus"
+    ]
+  },
+  "raw-pu-erh": {
+    "inline": "raw pu-erh",
+    "flavour": [
+      "Raw pu-erh, or sheng, is pressed and left to age slowly. Young ones are lively and sometimes bitter, with apricot, herbs, and a sweetness that arrives after you swallow.",
+      "With years of storage it turns darker, woodier, and smoother. Older raw pu-erh can take hotter water, up to boiling."
+    ],
+    "infusions": 5,
+    "resteep": "It changes with every cup. The bitterness usually fades by the third, and the sweetness stays.",
+    "mistakes": [
+      [
+        "Fighting the bitterness with less time only",
+        "Young raw pu-erh is naturally strong. Try less leaf too, about 2 g, and keep the water near 85°C."
+      ],
+      [
+        "Chopping the cake",
+        "Slide a blunt pick in from the side and lift off layers. Broken leaves make a harsher cup."
+      ],
+      [
+        "Sealing it in plastic",
+        "It needs a little air to age. Keep it in its paper wrapper, away from kitchen smells and damp."
+      ]
+    ],
+    "related": [
+      "ripe-pu-erh",
+      "pu-erh",
+      "moonlight-white"
+    ]
+  },
+  "ripe-pu-erh": {
+    "inline": "ripe pu-erh",
+    "flavour": [
+      "Ripe pu-erh, or shou, goes through a warm, damp fermentation that takes weeks and turns the leaves nearly black. The cup is dark and thick, with notes of earth, wood, cocoa, and dates.",
+      "It is smooth, with almost no bitterness, so it’s easy to brew and hard to spoil. It suits people who like coffee or very dark tea."
+    ],
+    "infusions": 5,
+    "resteep": "It gives five good mugs or more. The color stays dark for the first few, then drops quickly when the leaves are done.",
+    "mistakes": [
+      [
+        "Skipping the rinse",
+        "A quick rinse with boiling water washes off dust and the strongest storage smell. Pour that first splash away."
+      ],
+      [
+        "Using cooler water",
+        "Ripe pu-erh needs full heat for its body. At 80°C it tastes flat and muddy."
+      ],
+      [
+        "Giving up on a fishy smell",
+        "Some new cakes have one. Let the broken pieces air for a week or two, and it often goes."
+      ]
+    ],
+    "related": [
+      "raw-pu-erh",
+      "pu-erh",
+      "hojicha"
+    ]
+  },
+  "keemun": {
+    "inline": "Keemun",
+    "flavour": [
+      "Keemun, or Qimen, is a Chinese black tea from Anhui province. It is smooth and winey, with cocoa, a soft floral note, and sometimes a very light hint of smoke.",
+      "It is less brisk than Indian or Sri Lankan black tea, so it is easy to drink plain. It also turns up in some breakfast and Earl Grey blends."
+    ],
+    "infusions": 2,
+    "resteep": "Good Keemun gives a second cup that is gentler, with more cocoa than smoke.",
+    "mistakes": [
+      [
+        "Expecting breakfast-tea strength",
+        "Keemun is quiet. Longer steeping makes it drier, not bolder, so use more leaf if you want body."
+      ],
+      [
+        "Overfilling the spoon",
+        "The leaves are thin and tightly twisted, so they weigh more than they look. A level teaspoon is enough."
+      ]
+    ],
+    "related": [
+      "yunnan-black",
+      "lapsang-souchong",
+      "earl-grey"
+    ]
+  },
+  "yunnan-black": {
+    "inline": "Yunnan black tea",
+    "title": "Yunnan black tea",
+    "flavour": [
+      "Yunnan black tea, or Dian Hong, comes from the same large-leaf plants used for pu-erh. It is malty and naturally sweet, with honey, cocoa, and sometimes a peppery finish.",
+      "Golden tips are young buds, and more of them usually means a softer, sweeter cup. It has enough body to feel rich without milk."
+    ],
+    "infusions": 3,
+    "resteep": "This is one of the best black teas to steep again. Three cups is realistic, and the honey lasts through most of them.",
+    "mistakes": [
+      [
+        "Using boiling water on golden buds",
+        "It brings out a drying edge. Stay around 90°C, and lower still if the leaf is mostly gold."
+      ],
+      [
+        "Reaching for milk out of habit",
+        "It is already sweet and smooth. Try it plain first."
+      ]
+    ],
+    "related": [
+      "keemun",
+      "assam",
+      "moonlight-white"
+    ]
+  },
+  "nilgiri": {
+    "inline": "Nilgiri",
+    "flavour": [
+      "Nilgiri comes from the Blue Mountains of southern India. It is fragrant and brisk, with a clean, slightly fruity taste and less weight than Assam.",
+      "It is known for iced tea, because it tends to stay clear when it cools instead of going cloudy."
+    ],
+    "infusions": 2,
+    "resteep": "A whole-leaf Nilgiri gives a light second cup. For iced tea, use fresh leaves.",
+    "mistakes": [
+      [
+        "Steeping it like Assam",
+        "It is ready in 3 minutes. Another minute or two adds dryness without making it malty."
+      ],
+      [
+        "Chilling it with the leaves still in",
+        "It keeps brewing as it cools. Strain it first, then put it in the fridge."
+      ]
+    ],
+    "related": [
+      "ceylon",
+      "darjeeling-second-flush",
+      "assam"
+    ]
+  },
+  "darjeeling-second-flush": {
+    "inline": "second flush Darjeeling",
+    "title": "Second flush Darjeeling",
+    "flavour": [
+      "Second flush is picked in early summer, after the light spring teas. The cup is amber and fuller, and the best ones have a grape-like taste called muscatel.",
+      "It has more body than first flush, but it is still lighter than Assam. Drink it plain, or with only a splash of milk."
+    ],
+    "infusions": 2,
+    "resteep": "Expect a softer second cup, with some of the muscatel still there.",
+    "mistakes": [
+      [
+        "Going straight to boiling",
+        "About 90°C keeps the fruit clear. Boiling water pushes it toward plain, brisk black tea."
+      ],
+      [
+        "Mixing up the flushes",
+        "They need different settings. The packet should say FF or SF, or give a picking month. Use cooler water and less time for first flush."
+      ]
+    ],
+    "related": [
+      "darjeeling-first-flush",
+      "keemun",
+      "oriental-beauty"
+    ]
+  },
+  "bancha": {
+    "inline": "bancha",
+    "grams": "4 g",
+    "flavour": [
+      "Bancha is an everyday Japanese green tea made from later pickings or larger, older leaves. It is lighter and less savory than sencha, with a clean, straw-like taste.",
+      "It is forgiving and easy to drink with food, which is how it is mostly served."
+    ],
+    "infusions": 2,
+    "resteep": "The second cup is mild. Use slightly hotter water if you want more from it.",
+    "mistakes": [
+      [
+        "Expecting it to taste like sencha",
+        "Bancha is meant to be plain and light. Steeping it longer won’t make it richer, only rougher."
+      ],
+      [
+        "Using too little leaf",
+        "The leaves are coarse and take up space, so a spoonful weighs less than it looks. With a one-minute steep, you need about 4 g."
+      ]
+    ],
+    "related": [
+      "sencha",
+      "hojicha",
+      "genmaicha"
+    ]
+  },
+  "kukicha": {
+    "inline": "kukicha",
+    "flavour": [
+      "Kukicha is made from the stems and stalks left over from sencha or gyokuro. It tastes lighter than leaf tea, with a sweet, creamy, slightly nutty side.",
+      "Stems contain less caffeine than leaves, so it is a gentle choice for later in the day. Roasted versions exist too. Brew those like hojicha, with boiling water and a short steep."
+    ],
+    "infusions": 2,
+    "resteep": "The stems give up most of their flavor in the first cup. A second is light but pleasant.",
+    "mistakes": [
+      [
+        "Mistaking stems for poor quality",
+        "The pale twigs are the point. They bring the sweetness, so don’t sieve them out."
+      ],
+      [
+        "Pouring through a wide strainer",
+        "Thin stems slip through ordinary holes. Use a fine mesh."
+      ]
+    ],
+    "related": [
+      "bancha",
+      "gyokuro",
+      "hojicha"
+    ]
+  },
+  "bi-luo-chun": {
+    "inline": "Bi Luo Chun",
+    "flavour": [
+      "Bi Luo Chun is a Chinese spring tea made from tiny buds and leaves twisted into spirals. It smells of fruit and flowers, and tastes fresh with a soft sweetness.",
+      "The buds are covered in fine down, so a slightly cloudy cup with specks floating in it is a good sign, not a fault."
+    ],
+    "infusions": 3,
+    "resteep": "It gives two or three cups. The fruit is brightest in the first, and the later ones are greener and simpler.",
+    "mistakes": [
+      [
+        "Pouring water on top of the leaves",
+        "These buds are small and tender. Put the water in first and drop the tea on top, then let it sink."
+      ],
+      [
+        "Letting it sit past two minutes",
+        "Small leaves brew quickly. If the first sip is already strong, pour it off early."
+      ]
+    ],
+    "related": [
+      "dragon-well",
+      "silver-needle",
+      "green"
+    ]
+  },
+  "ali-shan": {
+    "inline": "Ali Shan",
+    "flavour": [
+      "Ali Shan is grown high in the mountains of central Taiwan, where cool, misty weather slows the leaves down. The result is thick and buttery, with a clean floral smell and a sweet finish.",
+      "It is one of the lighter oolongs, close to green tea in color but much rounder in taste."
+    ],
+    "infusions": 5,
+    "resteep": "The tight balls open over several steeps. Five cups is realistic, and the second and third are usually the best.",
+    "mistakes": [
+      [
+        "Giving it a tiny infuser",
+        "The leaves are often whole, with stems attached, and unroll to the size of your thumb. They need space."
+      ],
+      [
+        "Brewing it at green tea temperature",
+        "It looks green, but at 75°C the balls barely open. Use 90°C or a little hotter."
+      ]
+    ],
+    "related": [
+      "milk-oolong",
+      "tieguanyin",
+      "dong-ding"
+    ]
+  },
+  "gaba-oolong": {
+    "inline": "GABA oolong",
+    "flavour": [
+      "GABA oolong gets its name from an amino acid that builds up when fresh leaves rest in nitrogen, without oxygen. The method was developed in Japan and is now common in Taiwan.",
+      "It usually tastes of baked or dried fruit, with a round sweetness and sometimes a slightly sour edge. It varies a lot between producers, so treat these settings as a first try."
+    ],
+    "infusions": 4,
+    "resteep": "Four cups is normal. Any sourness is mostly in the first, so the second may suit you better.",
+    "mistakes": [
+      [
+        "Being put off by a tangy smell",
+        "The oxygen-free step can leave a sour or bready note on the dry leaf. It softens a lot in the cup."
+      ],
+      [
+        "Buying it as a remedy",
+        "Buy it because you like the taste. How much GABA ends up in a cup varies widely."
+      ]
+    ],
+    "related": [
+      "oriental-beauty",
+      "dong-ding",
+      "oolong"
+    ]
+  },
+  "moonlight-white": {
+    "inline": "Moonlight White",
+    "flavour": [
+      "Moonlight White, or Yue Guang Bai, comes from the large-leaf tea plants of Yunnan. The leaves are dark on one side and silver on the other, and are withered out of direct sun.",
+      "It tastes fuller than most white teas, with honey and apricot and a smooth finish. If you usually drink black tea, this is a good white to start with."
+    ],
+    "infusions": 3,
+    "resteep": "It gives three good cups. The honey note lasts longest, so go on until that fades.",
+    "mistakes": [
+      [
+        "Keeping the water too cool",
+        "This is a sturdy white tea. If your cup is flat, go up to 90°C or more. Some sellers recommend boiling."
+      ],
+      [
+        "Storing it with pu-erh",
+        "Both come from Yunnan, but the earthy smell of ripe pu-erh spreads and will cover the honey."
+      ]
+    ],
+    "related": [
+      "shou-mei",
+      "silver-needle",
+      "yunnan-black"
+    ]
+  },
+  "honeybush": {
+    "inline": "honeybush",
+    "flavour": [
+      "Honeybush is a relative of rooibos from South Africa’s Cape. It is sweeter and rounder, with honey and a little baked fruit, and has no caffeine.",
+      "The name comes from its flowers, which smell of honey. You may find you don’t need to add any."
+    ],
+    "infusions": 2,
+    "resteep": "A second cup works if you give it longer. After that it is just sweet water.",
+    "mistakes": [
+      [
+        "Stopping at the first sign of color",
+        "It turns amber well before it is ready. Give it the full 5 minutes, or up to 10."
+      ],
+      [
+        "Sweetening before you taste",
+        "It is naturally sweet. Try it plain first."
+      ]
+    ],
+    "related": [
+      "rooibos",
+      "chamomile",
+      "lemon-verbena"
+    ]
+  },
+  "lemongrass": {
+    "inline": "lemongrass tea",
+    "title": "Lemongrass tea",
+    "flavour": [
+      "Lemongrass tastes of lemon without the sourness, with a light, grassy sweetness and a hint of ginger. It has no caffeine.",
+      "It mixes well with ginger or mint, and it is good iced."
+    ],
+    "infusions": 1,
+    "resteep": "Dried lemongrass is mostly done after one cup. Fresh stalks can take a second, longer steep.",
+    "mistakes": [
+      [
+        "Putting fresh stalks in whole",
+        "The flavor is locked in the tough lower part. Bruise it with the back of a knife, then slice it."
+      ],
+      [
+        "Expecting it to taste sour",
+        "Lemongrass has the smell of lemon but little acid. Add a squeeze of juice if you want the bite."
+      ]
+    ],
+    "related": [
+      "lemon-verbena",
+      "ginger",
+      "peppermint"
+    ]
+  },
+  "tulsi": {
+    "inline": "tulsi",
+    "flavour": [
+      "Tulsi, or holy basil, is an Indian herb related to kitchen basil. It tastes of clove and pepper, with a sweet, minty finish, and has no caffeine.",
+      "Types differ. Rama is mild and sweet, Krishna is darker and more peppery, and Vana is more lemony. Many packets mix all three."
+    ],
+    "infusions": 1,
+    "resteep": "The first cup takes most of the clove and pepper. A second is faint.",
+    "mistakes": [
+      [
+        "Swapping in ordinary basil",
+        "Sweet basil makes a savory, soup-like cup. Look for holy basil on the label."
+      ],
+      [
+        "Steeping it uncovered",
+        "The clove smell is the best part and it goes quickly. Cover the mug."
+      ]
+    ],
+    "related": [
+      "ginger",
+      "peppermint",
+      "chai"
+    ]
+  },
+  "lemon-verbena": {
+    "inline": "lemon verbena tea",
+    "title": "Lemon verbena tea",
+    "flavour": [
+      "Lemon verbena has the cleanest lemon taste of any herb, closer to sherbet than to fruit. It is soft and slightly sweet, with no sourness and no caffeine.",
+      "In France it is sold as verveine and often served after dinner."
+    ],
+    "infusions": 1,
+    "resteep": "Whole leaves can make a pale second cup, but the lemon is mostly gone.",
+    "mistakes": [
+      [
+        "Buying crushed leaves",
+        "The scent goes quickly once the leaves are broken. Choose whole dried leaves and crumble them just before brewing."
+      ],
+      [
+        "Mixing it up with vervain",
+        "Common vervain is a different, bitter herb with a similar name. Check for “lemon verbena” or Aloysia."
+      ]
+    ],
+    "related": [
+      "lemongrass",
+      "chamomile",
+      "peppermint"
+    ]
+  },
+  "rose": {
+    "inline": "rose tea",
+    "title": "Rose tea",
+    "flavour": [
+      "Rose tea is made from dried buds or petals. It smells stronger than it tastes: the cup is light and softly sweet, with a slight dryness at the end, and has no caffeine.",
+      "It is lovely mixed with something fuller. Add a few buds to black or green tea and brew at that tea’s temperature."
+    ],
+    "infusions": 2,
+    "resteep": "Whole buds open slowly and give a second cup. Loose petals usually don’t.",
+    "mistakes": [
+      [
+        "Using florist’s roses",
+        "They are often sprayed and aren’t sold as food. Buy buds labeled for tea or cooking."
+      ],
+      [
+        "Leaving the green base on when you use petals",
+        "It adds bitterness. With whole buds, just keep to 5 minutes."
+      ]
+    ],
+    "related": [
+      "hibiscus",
+      "jasmine-green",
+      "chamomile"
+    ]
+  },
+  "koicha": {
+    "inline": "koicha",
+    "whisked": true,
+    "grams": "4 g",
+    "water": "30 ml (1 oz)",
+    "summary": "Slowly knead 4 g of matcha with 30 ml (1 oz) of water at about 80°C (176°F) for 45 seconds.",
+    "action": "Knead",
+    "steps": [
+      "Warm the bowl with hot water, then empty and dry it.",
+      "Sift 4 g of matcha into the bowl. That is about two level teaspoons.",
+      "Add half of the water, at about 80°C (176°F), and work it slowly into a smooth paste.",
+      "Add the rest and knead gently until it is glossy and pours slowly, about 45 seconds in all."
+    ],
+    "flavour": [
+      "Koicha is matcha made thick, about the texture of warm honey. It uses twice the powder and less than half the water of an ordinary bowl, so it is intense, savory, and sweet, with no foam.",
+      "It needs very good matcha. Look for one the seller recommends for koicha, because any bitterness in the powder is magnified here."
+    ],
+    "infusions": 1,
+    "resteep": "There is nothing to steep again, because you drink the powder. If some is left in the bowl, add a little hot water and whisk it into a thin matcha.",
+    "mistakes": [
+      [
+        "Whisking it like ordinary matcha",
+        "Fast whisking makes foam and leaves lumps. Move slowly, as if you were kneading it."
+      ],
+      [
+        "Adding all the water at once",
+        "The powder clumps before you can work it. Make a paste with half, then add the rest."
+      ],
+      [
+        "Using everyday or cooking matcha",
+        "At this strength it is harshly bitter. Make a normal bowl or a latte with it instead."
+      ]
+    ],
+    "related": [
+      "matcha",
+      "gyokuro",
+      "sencha"
+    ]
+  }
+}

@@ -216,8 +216,19 @@ button {
   text-decoration: none;
 }
 
+/* The leaf makes the cup sit low in the image, so lift it to line the cup up with the name. */
 .brand img {
-  border-radius: 0.5rem;
+  margin-left: -0.15rem;
+  transform: translateY(-16%);
+}
+
+.brand .logo-dark,
+:root[data-theme="dark"] .brand .logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand .logo-dark {
+  display: block;
 }
 
 .site-nav {
@@ -587,6 +598,44 @@ button {
   opacity: 1;
 }
 
+/* Android waitlist */
+
+.waitlist label {
+  display: block;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.waitlist-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.waitlist-row input {
+  flex: 1 1 15rem;
+}
+
+.waitlist .button {
+  border: 0;
+}
+
+.waitlist .button:disabled {
+  opacity: 0.6;
+}
+
+.waitlist .meta {
+  margin-top: 0.75rem;
+}
+
+.waitlist-extra {
+  position: absolute;
+  left: -100vw;
+}
+
+.waitlist-status {
+  font-weight: 600;
+}
+
 /* Tea library */
 
 .library-family + .library-family {
@@ -639,6 +688,214 @@ button {
 
 .library-time:focus-visible {
   outline-color: var(--ink);
+}
+
+/* Tools */
+
+.tool {
+  background: var(--tea);
+  color: var(--on-tea);
+}
+
+.tool-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: end;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.tool-body h1,
+.tool-body h2 {
+  margin-bottom: 1.75rem;
+}
+
+.tool-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1rem;
+  max-width: 28rem;
+}
+
+.tool-fields .wide {
+  grid-column: 1 / -1;
+}
+
+.tool-fields label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.tool-fields select,
+.tool-fields input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid currentColor;
+  border-radius: 0.4rem;
+  background: transparent;
+}
+
+.tool-fields option,
+.tool-fields optgroup {
+  background: #ffffff;
+  color: #15181a;
+}
+
+.tool-number {
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  font-weight: 600;
+  font-stretch: 76%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.tool-result .tool-number + p {
+  margin-top: 1.25rem;
+}
+
+.tool-result p:not(.tool-number) {
+  font-size: 1.2rem;
+}
+
+.tool-result .tool-link {
+  margin-top: 1rem;
+}
+
+.mix {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.mix .tool-number {
+  font-size: clamp(3.25rem, 8vw, 6rem);
+}
+
+.mix p:not(.tool-number) {
+  margin-top: 0.35rem;
+}
+
+.mixer {
+  --tea: var(--band);
+  --on-tea: var(--ink);
+  margin-top: var(--space);
+}
+
+.mixer + .page {
+  padding-top: var(--space);
+}
+
+.steep-table.temperature-table th {
+  white-space: nowrap;
+}
+
+.steep-table.temperature-table td {
+  white-space: normal;
+}
+
+.index-tools {
+  margin-top: 1.75rem;
+}
+
+/* Tea pages */
+
+.tea-head {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  background: var(--tea);
+  color: var(--on-tea);
+}
+
+.tea-head h1 {
+  margin-top: 1.25rem;
+}
+
+.tea-summary {
+  max-width: 40rem;
+  margin-top: 1.1rem;
+  font-size: clamp(1.125rem, 1.7vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.tea-spec {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 1.5rem clamp(2rem, 7vw, 6rem);
+  margin-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.tea-spec dt {
+  font-weight: 600;
+}
+
+.tea-spec dd {
+  font-size: clamp(2.5rem, 6.5vw, 5rem);
+  font-weight: 600;
+  font-stretch: 76%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
+  line-height: 1.05;
+}
+
+.tea-spec span {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  word-spacing: 0;
+  line-height: 1.4;
+}
+
+.tea-head .button {
+  background: var(--on-tea);
+  color: var(--tea);
+}
+
+.tea-head .button:focus-visible {
+  outline-color: var(--on-tea);
+}
+
+.mistakes {
+  margin-top: 1.25rem;
+}
+
+.mistakes div {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.mistakes dt {
+  font-weight: 640;
+}
+
+.prose > .related-teas {
+  padding: 0;
+  list-style: none;
+}
+
+.related-teas li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding: 0.6rem 0 0.6rem 1rem;
+  border-left: 0.75rem solid var(--tea);
+}
+
+.prose .related-teas li + li {
+  margin-top: 0;
+}
+
+.related-teas a {
+  font-weight: 640;
+}
+
+.related-teas span {
+  color: var(--muted);
 }
 
 /* App page */
@@ -851,6 +1108,10 @@ h2 + .features {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .tool-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .timer-body {
     min-height: 0;
   }
@@ -937,9 +1198,23 @@ h2 + .features {
 }
 
 @media (max-width: 560px) {
+  .tea-head .actions .button {
+    flex: 1 0 100%;
+    text-align: center;
+  }
+
+  .tea-spec {
+    grid-template-columns: repeat(2, auto);
+  }
+
   .header-download,
   .brand span {
     display: none;
+  }
+
+  /* No name to line up with here, so center the whole logo. */
+  .brand img {
+    transform: none;
   }
 
   .header-row {

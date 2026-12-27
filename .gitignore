@@ -84,6 +84,12 @@ AppIcon.iconset/
 # Website
 Website/node_modules/
 Website/dist/
+Website/tea/
+
+# Waitlist
+Waitlist/node_modules/
+Waitlist/.wrangler/
+Waitlist/.dev.vars
 
 # App Store listing metadata (kept local, not tracked)
 appmeta*.txt

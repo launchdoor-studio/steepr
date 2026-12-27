@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tea Water Temperature Guide in °C and °F - Steepr</title>
+    <meta name="description" content="How hot the water should be for 52 teas, and how much boiling and room-temperature water to mix if you don’t have a thermometer." />
+    <link rel="canonical" href="https://steepr.launchdoor.studio/tea-water-temperature/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tea water temperature guide" />
+    <meta property="og:description" content="How hot the water should be for 52 teas, and how much boiling and room-temperature water to mix if you don’t have a thermometer." />
+    <meta property="og:url" content="https://steepr.launchdoor.studio/tea-water-temperature/" />
+    <!-- include head -->
+  </head>
+  <body>
+    <!-- include header -->
+    <main id="content">
+      <div class="wrap page">
+        <header class="page-head">
+          <h1>How hot should the water be for tea?</h1>
+          <p class="lede">Use boiling water for herbal tea, about 95°C (203°F) for most black tea, 90°C (194°F) for oolong, and 75 to 80°C (167 to 176°F) for most green and white tea.</p>
+        </header>
+        <div class="prose">
+          <h2>Temperatures for 52 teas</h2>
+          <table class="steep-table temperature-table">
+            <thead><tr><th scope="col">Water</th><th scope="col">Teas</th></tr></thead>
+            <tbody>
+                <!-- include temperature-table -->
+            </tbody>
+          </table>
+          <p>For how long to steep each one, see the <a href="/blog/tea-steeping-times/">steeping time chart</a>.</p>
+        </div>
+      </div>
+      <section class="tool mixer" id="mixer" aria-labelledby="mixer-title">
+        <div class="wrap tool-body">
+          <div>
+            <h2 id="mixer-title">No thermometer? Mix it.</h2>
+            <form class="tool-fields" id="mix" autocomplete="off">
+              <div class="wide"><label for="mix-target">Temperature you want</label><select id="mix-target"><!-- include temperature-options --></select></div>
+              <div><label for="mix-amount">Water in total</label><input id="mix-amount" type="number" inputmode="decimal" min="0" step="any" value="240" /></div>
+              <div><label for="mix-unit">Unit</label><select id="mix-unit"><option value="ml">ml</option><option value="oz">US fl oz</option></select></div>
+              <div class="wide"><label for="mix-cool">Your cooler water</label><select id="mix-cool"><option value="5">From the fridge, about 5°C / 41°F</option><option value="20" selected>Room temperature, about 20°C / 68°F</option><option value="28">Warm room, about 28°C / 82°F</option></select></div>
+            </form>
+          </div>
+          <div class="mix" role="status">
+            <div><p class="tool-number" id="mix-hot">180 ml</p><p>just-boiled water</p></div>
+            <div><p class="tool-number" id="mix-cold">60 ml</p><p>cooler water</p></div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap page">
+        <div class="prose">
+          <p>Mix the water first, then add the tea. A cold mug takes off a few more degrees, so rinse it with hot water before you start. Use water that is safe to drink, since the cooler part won’t have boiled.</p>
+          <h2>Why temperature matters</h2>
+          <p>Hotter water pulls more out of the leaf, and faster. That suits black tea, ripe pu-erh, and herbs, which taste flat if the water is too cool. In green tea it also brings out more of the bitter, drying compounds, which hide the sweet and savory ones.</p>
+          <p>If a cup is bitter, drop the water by about 5°C (10°F) and keep the time the same. If it tastes flat, go up by the same amount.</p>
+          <h2>Other ways to judge it</h2>
+          <ul>
+            <li><strong>Pour it between cups:</strong> each move into a cool, empty cup takes off roughly 5 to 10°C.</li>
+            <li><strong>Watch the kettle:</strong> small bubbles on the bottom mean it is hot enough for most green tea. Steady strings of bubbles mean it is close to 90°C. This is only a rough guide.</li>
+            <li><strong>Leave the lid off:</strong> an open kettle cools faster than a closed one, but how fast depends on the kettle and how full it is.</li>
+          </ul>
+          <h2>If you live high up</h2>
+          <p>Water boils about 1°C cooler for every 300 meters (1,000 feet) you climb. At 1,600 meters, the height of Denver, it boils near 95°C (203°F). That is still fine for black tea, though herbal tea may want an extra minute or two. The mixer assumes you are near sea level, so use a little less cooler water.</p>
+          <aside class="post-app">
+            <h2>Then let Steepr time it</h2>
+            <p>Steepr is a free tea timer for iPhone and Apple Watch, with times and temperatures for 52 teas. No iPhone? <a href="/">Use the online timer</a>.</p>
+            <a class="button" href="https://apps.apple.com/us/app/steepr/id6775478425" target="_blank" rel="noopener">Download on the App Store</a>
+            <p class="meta">On Android? <a href="/android/">Join the waitlist</a></p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <!-- include footer -->
+    <script type="module" src="/src/mixer.js"></script>
+  </body>
+</html>

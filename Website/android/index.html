@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Steepr for Android: Join the Waitlist - Steepr</title>
+    <meta name="description" content="Steepr isn’t on Android yet. Join the waitlist to say you’d use it, and get one email if it launches." />
+    <link rel="canonical" href="https://steepr.launchdoor.studio/android/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Steepr for Android: join the waitlist" />
+    <meta property="og:description" content="Steepr isn’t on Android yet. Join the waitlist to say you’d use it, and get one email if it launches." />
+    <meta property="og:url" content="https://steepr.launchdoor.studio/android/" />
+    <!-- include head -->
+  </head>
+  <body>
+    <!-- include header -->
+    <main id="content" class="wrap page">
+      <header class="page-head">
+        <h1>Want Steepr on Android?</h1>
+        <p class="lede">It isn’t built yet. Join the list if you’d use it. The number of people here will help decide whether it gets made.</p>
+        <form class="waitlist" id="waitlist" method="post" action="https://steepr-waitlist.launchdoor.studio/">
+          <label for="waitlist-email">Your email</label>
+          <div class="waitlist-row">
+            <input id="waitlist-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="waitlist-note waitlist-status" />
+            <button class="button" type="submit">Join the waitlist</button>
+          </div>
+          <div class="waitlist-extra" aria-hidden="true">
+            <label for="waitlist-website">Leave this empty</label>
+            <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="meta" id="waitlist-note">You’ll get one email if it launches, and nothing else. <a href="/privacy/#waitlist">What is stored</a></p>
+        </form>
+        <p class="waitlist-status" id="waitlist-status" role="status"></p>
+        <noscript><p>The form needs JavaScript. You can also email <a href="mailto:hello@launchdoor.studio?subject=Steepr%20for%20Android">hello@launchdoor.studio</a>.</p></noscript>
+      </header>
+      <div class="prose">
+        <h2>What you can use today</h2>
+        <p>These all work in the browser on your phone:</p>
+        <ul>
+          <li><a href="/">The tea timer</a>, with a chime when your cup is ready. Keep the page open to hear it.</li>
+          <li><a href="/teas/">Brewing guides for 52 teas</a>, with temperature, time, and common mistakes.</li>
+          <li><a href="/tea-ratio-calculator/">The ratio calculator</a>, for how much tea to use.</li>
+          <li><a href="/tea-water-temperature/">The water temperature guide</a>, for when you have no thermometer.</li>
+        </ul>
+        <h2>What the app adds</h2>
+        <p>On iPhone, Steepr alerts you with the phone locked, remembers how you liked each tea, and lets you add your own. <a href="/app/">See the iPhone app</a>.</p>
+      </div>
+    </main>
+    <!-- include footer -->
+    <script type="module" src="/src/waitlist.js"></script>
+  </body>
+</html>

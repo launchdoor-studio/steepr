@@ -43,7 +43,7 @@
   {"slug": "kukicha", "name": "Kukicha", "family": "green", "seconds": 120, "celsius": 85, "taste": "Nutty and sweet", "note": "Twig tea made from stems; naturally low in caffeine.", "color": "#a9b04a"},
   {"slug": "bi-luo-chun", "name": "Bi Luo Chun", "family": "green", "seconds": 120, "celsius": 75, "taste": "Fruity and floral", "note": "Tightly curled spring leaves; keep the water cool and the steep short.", "color": "#a9b04a"},
   {"slug": "ali-shan", "name": "Ali Shan", "family": "oolong", "seconds": 210, "celsius": 90, "taste": "Buttery and floral", "note": "A high-mountain Taiwanese oolong with a buttery, floral cup.", "color": "#d9bd5c"},
-  {"slug": "gaba-oolong", "name": "GABA Oolong", "family": "oolong", "seconds": 180, "celsius": 95, "taste": "Fruity and round", "note": "Oxygen-processed leaves give a fruity, rounded sweetness.", "color": "#e3a32c"},
+  {"slug": "gaba-oolong", "name": "GABA Oolong", "family": "oolong", "seconds": 180, "celsius": 95, "taste": "Fruity and round", "note": "Leaves rested without oxygen give a fruity, rounded sweetness.", "color": "#e3a32c"},
   {"slug": "moonlight-white", "name": "Moonlight White", "family": "white", "seconds": 180, "celsius": 85, "taste": "Honeyed and smooth", "note": "Shade-withered Yunnan leaves with a honeyed, smooth finish.", "color": "#dcc47c"},
   {"slug": "honeybush", "name": "Honeybush", "family": "herbal", "seconds": 300, "celsius": 100, "taste": "Honeyed and warm", "note": "Rooibos's sweeter cousin; caffeine-free and forgiving.", "color": "#b8561c"},
   {"slug": "lemongrass", "name": "Lemongrass", "family": "herbal", "seconds": 300, "celsius": 100, "taste": "Citrus and clean", "note": "A clean, citrusy infusion that suits any time of day.", "color": "#d3a94e"},

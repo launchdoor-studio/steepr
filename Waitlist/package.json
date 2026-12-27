@@ -1,0 +1,14 @@
+{
+  "name": "steepr-waitlist",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "migrate:local": "wrangler d1 migrations apply steepr-waitlist --local",
+    "migrate:remote": "wrangler d1 migrations apply steepr-waitlist --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
