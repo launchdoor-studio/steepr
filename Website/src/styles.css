@@ -216,10 +216,9 @@ button {
   text-decoration: none;
 }
 
-/* The leaf makes the cup sit low in the image, so lift it to line the cup up with the name. */
+/* The logo has its own background, so round it like the app icon. */
 .brand img {
-  margin-left: -0.15rem;
-  transform: translateY(-16%);
+  border-radius: 22%;
 }
 
 .brand .logo-dark,
@@ -1210,11 +1209,6 @@ h2 + .features {
   .header-download,
   .brand span {
     display: none;
-  }
-
-  /* No name to line up with here, so center the whole logo. */
-  .brand img {
-    transform: none;
   }
 
   .header-row {
