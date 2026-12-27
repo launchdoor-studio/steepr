@@ -183,14 +183,12 @@ private struct CurrentBrewWidgetView: View {
                 activeBrewContent(snapshot)
                 if snapshot.state == .running || snapshot.state == .paused {
                     HStack(spacing: 7) {
-                        if snapshot.state == .running {
-                            Button(intent: PauseBrewTimerIntent()) {
-                                controlLabel("Pause", systemImage: "pause.fill")
-                            }
-                        } else {
-                            Button(intent: ResumeBrewTimerIntent()) {
-                                controlLabel("Resume", systemImage: "play.fill")
-                            }
+                        PauseToggle(isPaused: snapshot.state == .paused) { isPaused in
+                            PauseLabel(isPaused: isPaused)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                                .frame(maxWidth: .infinity, minHeight: 30)
+                                .background(.thinMaterial, in: Capsule())
                         }
 
                         Button(intent: CancelBrewTimerIntent()) {
@@ -212,14 +210,6 @@ private struct CurrentBrewWidgetView: View {
             }
         }
         .padding(14)
-    }
-
-    private func controlLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
-        Label(title, systemImage: systemImage)
-            .font(.caption.weight(.semibold))
-            .lineLimit(1)
-            .frame(maxWidth: .infinity, minHeight: 30)
-            .background(.thinMaterial, in: Capsule())
     }
 
     private func activeBrewContent(_ snapshot: WidgetActiveTimerSnapshot) -> some View {
@@ -512,14 +502,13 @@ private struct LiveBrewControls: View {
     var body: some View {
         if brew.state == .running || brew.state == .paused {
             HStack(spacing: 10) {
-                if brew.state == .running {
-                    Button(intent: PauseBrewTimerIntent()) {
-                        wideLabel("Pause", systemImage: "pause.fill")
-                    }
-                } else {
-                    Button(intent: ResumeBrewTimerIntent()) {
-                        wideLabel("Resume", systemImage: "play.fill")
-                    }
+                PauseToggle(isPaused: brew.state == .paused) { isPaused in
+                    PauseLabel(isPaused: isPaused)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LivePalette.ink)
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(LivePalette.control, in: Capsule())
                 }
 
                 // Small and set apart, because it ends the brew without asking.
@@ -535,14 +524,35 @@ private struct LiveBrewControls: View {
             .buttonStyle(.plain)
         }
     }
+}
 
-    private func wideLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
-        Label(title, systemImage: systemImage)
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(LivePalette.ink)
-            .lineLimit(1)
-            .frame(maxWidth: .infinity, minHeight: 40)
-            .background(LivePalette.control, in: Capsule())
+/// Shows Pause or Resume, and swaps between them as soon as it is tapped.
+private struct PauseToggle<Label: View>: View {
+    let isPaused: Bool
+    @ViewBuilder let label: (Bool) -> Label
+
+    var body: some View {
+        Toggle(isOn: isPaused, intent: SetBrewPausedIntent(paused: !isPaused)) {
+            EmptyView()
+        }
+        .toggleStyle(Style(label: label))
+        .accessibilityLabel(isPaused ? "Resume" : "Pause")
+    }
+
+    private struct Style: ToggleStyle {
+        let label: (Bool) -> Label
+
+        func makeBody(configuration: Configuration) -> some View {
+            label(configuration.isOn)
+        }
+    }
+}
+
+private struct PauseLabel: View {
+    let isPaused: Bool
+
+    var body: some View {
+        Label(isPaused ? "Resume" : "Pause", systemImage: isPaused ? "play.fill" : "pause.fill")
     }
 }
 
@@ -869,16 +879,18 @@ private struct WidgetTea: Codable, Equatable, Hashable, Identifiable {
 // Buttons need these types here, but Live Activity intents run inside the app.
 // The working versions, with the same names, are in the app's BrewControlIntents.swift.
 
-struct PauseBrewTimerIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "Pause Brew"
+struct SetBrewPausedIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Pause or Resume Brew"
     static let isDiscoverable = false
 
-    func perform() async throws -> some IntentResult { .result() }
-}
+    @Parameter(title: "Paused")
+    var paused: Bool
 
-struct ResumeBrewTimerIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "Resume Brew"
-    static let isDiscoverable = false
+    init() {}
+
+    init(paused: Bool) {
+        self.paused = paused
+    }
 
     func perform() async throws -> some IntentResult { .result() }
 }

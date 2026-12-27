@@ -40,22 +40,23 @@ enum BrewControl {
 // The widget extension declares intents with these same names for its buttons.
 // Because they are Live Activity intents, the system runs these versions, inside the app.
 
-struct PauseBrewTimerIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "Pause Brew"
+/// Behind a toggle rather than a button: iOS can take over a second to run an intent,
+/// but it flips a toggle on screen the moment it is tapped.
+struct SetBrewPausedIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Pause or Resume Brew"
     static let isDiscoverable = false
 
-    func perform() async throws -> some IntentResult {
-        await BrewControl.pause.perform()
-        return .result()
+    @Parameter(title: "Paused")
+    var paused: Bool
+
+    init() {}
+
+    init(paused: Bool) {
+        self.paused = paused
     }
-}
-
-struct ResumeBrewTimerIntent: LiveActivityIntent {
-    static let title: LocalizedStringResource = "Resume Brew"
-    static let isDiscoverable = false
 
     func perform() async throws -> some IntentResult {
-        await BrewControl.resume.perform()
+        await (paused ? BrewControl.pause : .resume).perform()
         return .result()
     }
 }
