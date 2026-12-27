@@ -40,6 +40,54 @@ enum SteeprPalette {
     static let divider = Color(light: "#D9D4C8", dark: "#343930")
 }
 
+// MARK: - Cards and buttons
+
+extension View {
+    /// The one card look used across the app.
+    func steeprCard() -> some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        return background(SteeprPalette.surface, in: shape)
+            .overlay { shape.stroke(SteeprPalette.controlStroke.opacity(0.7), lineWidth: 1) }
+    }
+}
+
+/// Full-width, single-line button. Every large action shares this height.
+struct SteeprButtonStyle: ButtonStyle {
+    enum Kind {
+        case primary
+        case secondary
+    }
+
+    var kind: Kind = .primary
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(kind == .primary ? Color(light: "#F6F3EB", dark: "#F2F0E8") : SteeprPalette.ink)
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(kind == .primary ? SteeprPalette.accentSolid : SteeprPalette.surfaceMuted, in: Capsule())
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed ? 0.75 : 1)
+    }
+}
+
+/// Keeps a screen's main actions in reach, above the scrolling content.
+struct BottomActionBar<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        HStack(spacing: 12) { content }
+            .frame(maxWidth: 420)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+            .background(SteeprPalette.background)
+    }
+}
+
 // MARK: - Tea icon
 
 struct TeaIconView: View {
@@ -65,21 +113,17 @@ struct TeaIconView: View {
 struct TimerRingView: View {
     let progress: Double
     let timeText: String
+    let totalText: String
     let statusText: String
     let color: Color
-    var showsLeafAccents: Bool = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private let lineWidth: CGFloat = 14
+    private let lineWidth: CGFloat = 10
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
-            let radius = side / 2
-            // Sit just inside the ring stroke (inner edge of the track).
-            let leafSize = max(11, side * 0.045)
-            let leafOffset = radius - lineWidth - leafSize * 0.55
 
             ZStack {
                 Circle()
@@ -87,103 +131,70 @@ struct TimerRingView: View {
 
                 Circle()
                     .trim(from: 0, to: max(0, min(1, progress)))
-                    .stroke(
-                        color,
-                        style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round)
-                    )
+                    .stroke(color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(reduceMotion ? nil : .linear(duration: 1), value: progress)
 
-                if showsLeafAccents {
-                    leafAccent(size: leafSize)
-                        .offset(y: -leafOffset)
-                        .rotationEffect(.degrees(-28))
-                    leafAccent(size: leafSize)
-                        .offset(y: -leafOffset)
-                        .rotationEffect(.degrees(28))
-                }
-
-                VStack(spacing: 6) {
+                VStack(spacing: 4) {
                     Text(statusText)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(color)
-                        .lineLimit(1)
 
                     Text(timeText)
-                        .font(.system(size: min(64, side * 0.22), weight: .bold, design: .serif).monospacedDigit())
+                        .font(.system(size: side * 0.27, weight: .bold, design: .serif).monospacedDigit())
                         .foregroundStyle(SteeprPalette.ink)
-                        .minimumScaleFactor(0.55)
-                        .lineLimit(1)
-                        .padding(.horizontal, 20)
+                        .minimumScaleFactor(0.5)
 
-                    Text("REMAINING")
-                        .font(.caption.weight(.semibold))
-                        .tracking(1.6)
+                    Text("of \(totalText)")
+                        .font(.subheadline.monospacedDigit())
                         .foregroundStyle(SteeprPalette.inkSecondary)
                 }
-                .padding(28)
+                .lineLimit(1)
+                .padding(.horizontal, 32)
             }
+            .padding(lineWidth / 2)
             .frame(width: side, height: side)
-            .clipShape(Circle())
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(statusText), \(timeText) remaining")
     }
-
-    private func leafAccent(size: CGFloat) -> some View {
-        Image(systemName: "leaf.fill")
-            .font(.system(size: size, weight: .semibold))
-            .foregroundStyle(color.opacity(0.85))
-            .rotationEffect(.degrees(-20))
-    }
 }
 
-// MARK: - Meta info cards
+// MARK: - Session details
 
+/// Water temperature and taste side by side in one card, so neither can outgrow the other.
 struct BrewMetaCard: View {
-    let icon: String
-    let iconColor: Color
-    let title: String
-    let subtitle: String
+    let temperature: String
+    let taste: String
 
     var body: some View {
-        HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(iconColor.opacity(0.14))
-                    .frame(width: 36, height: 36)
-                Image(systemName: icon)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(iconColor)
-            }
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(SteeprPalette.ink)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(SteeprPalette.inkSecondary)
-                    .lineLimit(1)
-            }
-
-            Spacer(minLength: 0)
+        HStack(spacing: 0) {
+            column(title: temperature, subtitle: "Water temp")
+            Rectangle()
+                .fill(SteeprPalette.divider)
+                .frame(width: 1, height: 32)
+            column(title: taste, subtitle: "Taste")
         }
-        .padding(.horizontal, 14)
         .padding(.vertical, 14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(SteeprPalette.surface)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(SteeprPalette.controlStroke.opacity(0.7), lineWidth: 1)
+        .steeprCard()
+    }
+
+    private func column(title: String, subtitle: LocalizedStringKey) -> some View {
+        VStack(spacing: 3) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(SteeprPalette.ink)
+                .minimumScaleFactor(0.6)
+            Text(subtitle)
+                .font(.caption)
+                .foregroundStyle(SteeprPalette.inkSecondary)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(title), \(subtitle)")
+        .lineLimit(1)
+        .padding(.horizontal, 10)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -214,21 +225,21 @@ struct SessionControlButton: View {
                                     .stroke(SteeprPalette.controlStroke, lineWidth: 1)
                             }
                         }
-                        .shadow(
-                            color: style == .primary ? SteeprPalette.accentSolid.opacity(0.28) : .clear,
-                            radius: 10,
-                            y: 4
-                        )
 
                     Image(systemName: systemImage)
                         .font(.system(size: iconSize, weight: .semibold))
                         .foregroundStyle(iconColor)
                 }
+                // Same height for both sizes, so circles share a center and labels a baseline.
+                .frame(height: 72)
 
                 Text(label)
                     .font(.caption.weight(.medium))
                     .foregroundStyle(SteeprPalette.inkSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
+            .frame(maxWidth: 96)
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
@@ -266,7 +277,7 @@ struct SessionControlBar: View {
     let onFinishEarly: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: 28) {
+        HStack(alignment: .top, spacing: 12) {
             SessionControlButton(
                 systemImage: "xmark",
                 label: "Cancel",
@@ -296,26 +307,22 @@ struct SessionControlBar: View {
 
 struct ActiveSessionHeader: View {
     let tea: Tea
-    let statusLine: String
+    let infusionNumber: Int
 
     var body: some View {
-        VStack(spacing: 14) {
-            TeaIconView(tea: tea, size: 64)
+        VStack(spacing: 12) {
+            TeaIconView(tea: tea, size: 56)
 
-            VStack(spacing: 8) {
+            VStack(spacing: 4) {
                 Text(tea.name)
-                    .font(.title2.weight(.semibold))
+                    .font(.title.bold())
                     .foregroundStyle(SteeprPalette.ink)
-                    .multilineTextAlignment(.center)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
 
-                Capsule()
-                    .fill(SteeprPalette.accent.opacity(0.55))
-                    .frame(width: 36, height: 2)
-
-                Text(statusLine)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(SteeprPalette.accent)
-                    .multilineTextAlignment(.center)
+                Text("Infusion \(infusionNumber)")
+                    .font(.subheadline)
+                    .foregroundStyle(SteeprPalette.inkSecondary)
             }
         }
         .frame(maxWidth: .infinity)
@@ -325,18 +332,41 @@ struct ActiveSessionHeader: View {
 
 // MARK: - Shared helpers
 
+/// Icon and text at a fixed distance. `Label` spreads them apart inside lists.
+struct IconText: View {
+    let text: String
+    let systemImage: String
+
+    var body: some View {
+        HStack(spacing: 5) {
+            Image(systemName: systemImage)
+                .accessibilityHidden(true)
+            Text(text)
+                .monospacedDigit()
+        }
+        .lineLimit(1)
+    }
+}
+
 struct TeaMetaLine: View {
     let tea: Tea
     let useCelsius: Bool
+    /// Gives the time a fixed width, so temperatures line up down a list.
+    var alignsColumns = false
+
+    @ScaledMetric(relativeTo: .footnote) private var timeColumnWidth: CGFloat = 78
 
     var body: some View {
-        HStack(spacing: 8) {
-            Label(formatDuration(tea.effectiveSteepSeconds), systemImage: "clock")
-            Text("•")
-            Label(formatTemperature(tea.temperatureCelsius, useCelsius: useCelsius), systemImage: "thermometer.medium")
+        HStack(spacing: alignsColumns ? 8 : 12) {
+            IconText(text: formatDuration(tea.effectiveSteepSeconds), systemImage: "clock")
+                .frame(minWidth: alignsColumns ? timeColumnWidth : nil, alignment: .leading)
+            IconText(
+                text: formatTemperature(tea.temperatureCelsius, useCelsius: useCelsius),
+                systemImage: "thermometer.medium"
+            )
         }
         .font(.footnote.weight(.medium))
-        .foregroundStyle(.secondary)
+        .foregroundStyle(SteeprPalette.inkSecondary)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(formatDuration(tea.effectiveSteepSeconds)), \(formatTemperature(tea.temperatureCelsius, useCelsius: useCelsius))")
     }

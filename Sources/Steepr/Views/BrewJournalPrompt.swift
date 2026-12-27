@@ -34,28 +34,30 @@ struct BrewJournalPrompt: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Text("Tasting notes")
+                Text("How was it?")
                     .font(.headline)
+                    .foregroundStyle(SteeprPalette.ink)
                 Spacer()
-                if saved || session?.rating != nil || session?.outcome != nil || !(session?.note ?? "").isEmpty {
+                if saved {
                     Text("Saved")
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(TeaColorSlot.green.color)
+                        .foregroundStyle(SteeprPalette.accent)
                 }
             }
 
-            HStack(spacing: 8) {
+            HStack(spacing: 0) {
                 ForEach(1...5, id: \.self) { value in
                     Button {
                         rating = value
                         saved = false
                     } label: {
                         Image(systemName: (rating ?? 0) >= value ? "star.fill" : "star")
-                            .font(.title3)
-                            .foregroundStyle((rating ?? 0) >= value ? .yellow : .secondary)
-                            .frame(width: 32, height: 32)
+                            .font(.title2)
+                            .foregroundStyle((rating ?? 0) >= value ? .yellow : SteeprPalette.inkSecondary)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(value) star\(value == 1 ? "" : "s")")
@@ -82,39 +84,36 @@ struct BrewJournalPrompt: View {
 
             TextField("Add a tasting note", text: $note, axis: .vertical)
                 .lineLimit(2...4)
-                .textFieldStyle(.roundedBorder)
-                .onChange(of: note) { _, _ in
-                    saved = false
+                .textFieldStyle(.plain)
+                .padding(12)
+                .background(SteeprPalette.surfaceMuted, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .onChange(of: note) { _, newNote in
+                    if newNote != session?.note ?? "" { saved = false }
                 }
 
-            Button {
-                brewSessionStore.updateJournal(sessionID: sessionID, rating: rating, note: note, outcome: outcome)
-                if let suggestedTiming, useSuggestedTiming, let teaID = session?.teaID {
-                    teaStore.setPreferredSteepSeconds(suggestedTiming, for: teaID)
-                }
-                saved = true
-                if dismissAfterSave {
-                    dismiss()
-                }
-            } label: {
-                Label("Save journal entry", systemImage: "square.and.pencil")
-                    .frame(maxWidth: .infinity)
+            if hasJournalEntry && !saved {
+                Button("Save notes", action: save)
+                    .buttonStyle(SteeprButtonStyle())
             }
-            .buttonStyle(.bordered)
-            .disabled(!hasJournalEntry)
         }
-        .padding(14)
+        .padding(16)
         .frame(maxWidth: 420, alignment: .leading)
-        .background(.background)
-        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .stroke(.quaternary, lineWidth: 1)
-        }
+        .steeprCard()
         .onAppear(perform: loadSessionIfNeeded)
         .onChange(of: sessionID) { _, _ in
             loadedSessionID = nil
             loadSessionIfNeeded()
+        }
+    }
+
+    private func save() {
+        brewSessionStore.updateJournal(sessionID: sessionID, rating: rating, note: note, outcome: outcome)
+        if let suggestedTiming, useSuggestedTiming, let teaID = session?.teaID {
+            teaStore.setPreferredSteepSeconds(suggestedTiming, for: teaID)
+        }
+        saved = true
+        if dismissAfterSave {
+            dismiss()
         }
     }
 
@@ -128,32 +127,24 @@ struct BrewJournalPrompt: View {
         saved = session?.rating != nil || session?.outcome != nil || !(session?.note ?? "").isEmpty
     }
 
-    @ViewBuilder
     private func outcomeButton(_ value: BrewOutcome) -> some View {
-        if value == outcome {
-            Button {
-                outcome = value
-                useSuggestedTiming = true
-                saved = false
-            } label: {
-                outcomeLabel(value)
-            }
-            .buttonStyle(.borderedProminent)
-        } else {
-            Button {
-                outcome = value
-                useSuggestedTiming = true
-                saved = false
-            } label: {
-                outcomeLabel(value)
-            }
-            .buttonStyle(.bordered)
+        let isSelected = value == outcome
+        return Button {
+            outcome = value
+            useSuggestedTiming = true
+            saved = false
+        } label: {
+            Text(value.label)
+                .font(.subheadline.weight(.medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(isSelected ? Color.white : SteeprPalette.ink)
+                .padding(.horizontal, 6)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(isSelected ? SteeprPalette.accentSolid : SteeprPalette.surfaceMuted, in: Capsule())
+                .contentShape(Capsule())
         }
-    }
-
-    private func outcomeLabel(_ value: BrewOutcome) -> some View {
-        Text(value.label)
-            .font(.footnote.weight(.medium))
-            .frame(maxWidth: .infinity)
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

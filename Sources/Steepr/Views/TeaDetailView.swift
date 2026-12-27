@@ -46,53 +46,12 @@ struct TeaDetailView: View {
 
                 brewStepsPreview
 
-                VStack(spacing: 12) {
-                    Button {
-                        timerCoordinator.start(currentTea, preferences: teaStore.preferences)
-                        selectedTab = 0
-                    } label: {
-                        Label("Brew now", systemImage: "play.fill")
-                            .frame(maxWidth: .infinity)
+                if !currentTea.isBuiltIn {
+                    Button("Delete Tea", role: .destructive) {
+                        showingDeleteConfirmation = true
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(SteeprPalette.accentSolid)
-                    .controlSize(.large)
-
-                    Button {
-                        showingEdit = true
-                    } label: {
-                        Label("Edit Tea Profile", systemImage: "slider.horizontal.3")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(SteeprPalette.accent)
-
-                    Button {
-                        if !currentTea.isFavorite && teaStore.favoriteTeas.count >= 6 {
-                            showingFavoriteLimit = true
-                            return
-                        }
-                        teaStore.toggleFavorite(currentTea)
-                    } label: {
-                        Label(
-                            currentTea.isFavorite ? "Remove from Favorites" : "Add to Favorites",
-                            systemImage: currentTea.isFavorite ? "star.slash" : "star"
-                        )
-                        .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-
-                    if !currentTea.isBuiltIn {
-                        Button(role: .destructive) {
-                            showingDeleteConfirmation = true
-                        } label: {
-                            Label("Delete Tea", systemImage: "trash")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                    }
+                    .frame(minHeight: 44)
                 }
-                .frame(maxWidth: 420)
             }
             .padding()
             .frame(maxWidth: .infinity)
@@ -102,6 +61,31 @@ struct TeaDetailView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button(action: toggleFavorite) {
+                    Image(systemName: currentTea.isFavorite ? "star.fill" : "star")
+                        .foregroundStyle(currentTea.isFavorite ? .yellow : SteeprPalette.accent)
+                }
+                .accessibilityLabel(currentTea.isFavorite ? "Remove from Favorites" : "Add to Favorites")
+
+                Button("Edit") {
+                    showingEdit = true
+                }
+                .accessibilityLabel("Edit Tea Profile")
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            BottomActionBar {
+                Button {
+                    timerCoordinator.start(currentTea, preferences: teaStore.preferences)
+                    selectedTab = 0
+                } label: {
+                    Label("Brew now", systemImage: "play.fill")
+                }
+                .buttonStyle(SteeprButtonStyle())
+            }
+        }
         .sheet(isPresented: $showingEdit) {
             EditTeaProfileView(
                 editingTea: currentTea,
@@ -122,6 +106,14 @@ struct TeaDetailView: View {
         } message: {
             Text("This tea profile will be permanently removed.")
         }
+    }
+
+    private func toggleFavorite() {
+        if !currentTea.isFavorite && teaStore.favoriteTeas.count >= 6 {
+            showingFavoriteLimit = true
+            return
+        }
+        teaStore.toggleFavorite(currentTea)
     }
 
     private func personalTimingCard(_ seconds: Int) -> some View {
@@ -147,12 +139,7 @@ struct TeaDetailView: View {
         }
         .padding(14)
         .frame(maxWidth: 420)
-        .background(SteeprPalette.surface)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(SteeprPalette.controlStroke, lineWidth: 1)
-        }
+        .steeprCard()
         .accessibilityElement(children: .contain)
     }
 
@@ -200,12 +187,7 @@ struct TeaDetailView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
-                .background(SteeprPalette.surface)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(SteeprPalette.controlStroke.opacity(0.7), lineWidth: 1)
-                }
+                .steeprCard()
             }
         }
         .frame(maxWidth: 420)

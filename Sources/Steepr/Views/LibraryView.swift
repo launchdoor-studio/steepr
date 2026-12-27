@@ -178,7 +178,7 @@ private struct TeaRow: View {
                             }
                         }
 
-                        TeaMetaLine(tea: tea, useCelsius: teaStore.preferences.useCelsius)
+                        TeaMetaLine(tea: tea, useCelsius: teaStore.preferences.useCelsius, alignsColumns: true)
                     }
                 }
             }

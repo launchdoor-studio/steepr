@@ -144,13 +144,8 @@ struct BrewView: View {
             }
             .buttonStyle(.bordered)
         }
-        .padding(12)
-        .background(SteeprPalette.surface)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(SteeprPalette.controlStroke, lineWidth: 1)
-        }
+        .padding(14)
+        .steeprCard()
     }
 
     private var idleContent: some View {
@@ -194,11 +189,8 @@ struct BrewView: View {
                     selectedTab = 1
                 } label: {
                     Label("Browse all teas", systemImage: "books.vertical")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .tint(SteeprPalette.accent)
-                .controlSize(.large)
+                .buttonStyle(SteeprButtonStyle(kind: .secondary))
             } else {
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 6) {
@@ -239,11 +231,7 @@ struct BrewView: View {
                         Button {
                             timerCoordinator.start(tea, preferences: teaStore.preferences)
                         } label: {
-                            FavoriteTeaCard(
-                                tea: tea,
-                                useCelsius: teaStore.preferences.useCelsius,
-                                lastBrewedAt: lastBrewedDates[tea.id]
-                            )
+                            FavoriteTeaCard(tea: tea, useCelsius: teaStore.preferences.useCelsius)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Start \(tea.name) timer")
@@ -284,11 +272,8 @@ struct BrewView: View {
                     selectedTab = 1
                 } label: {
                     Label("Browse all teas", systemImage: "books.vertical")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .tint(SteeprPalette.accent)
-                .controlSize(.large)
+                .buttonStyle(SteeprButtonStyle(kind: .secondary))
             }
         }
     }
@@ -370,7 +355,7 @@ struct BrewView: View {
                 if let tea = timerCoordinator.activeTea {
                     ActiveSessionHeader(
                         tea: tea,
-                        statusLine: statusLine(for: tea)
+                        infusionNumber: timerCoordinator.infusionNumber
                     )
                     .padding(.horizontal, 24)
 
@@ -379,6 +364,7 @@ struct BrewView: View {
                     TimerRingView(
                         progress: timerCoordinator.progress,
                         timeText: timerCoordinator.formattedTime(),
+                        totalText: formatDuration(timerCoordinator.durationSeconds),
                         statusText: timerCoordinator.state == .paused ? "Paused" : "Steeping",
                         color: tea.colorSlot.color
                     )
@@ -390,21 +376,11 @@ struct BrewView: View {
 
                     Spacer(minLength: isCompact ? 16 : 28)
 
-                    HStack(spacing: 12) {
-                        BrewMetaCard(
-                            icon: "thermometer.medium",
-                            iconColor: SteeprPalette.temperature,
-                            title: formatTemperature(tea.temperatureCelsius, useCelsius: teaStore.preferences.useCelsius),
-                            subtitle: "Water temp"
-                        )
-
-                        BrewMetaCard(
-                            icon: "leaf.fill",
-                            iconColor: tea.colorSlot.color,
-                            title: tea.tasteProfile,
-                            subtitle: "Taste profile"
-                        )
-                    }
+                    BrewMetaCard(
+                        temperature: formatTemperature(tea.temperatureCelsius, useCelsius: teaStore.preferences.useCelsius),
+                        taste: tea.tasteProfile
+                    )
+                    .frame(maxWidth: 420)
                     .padding(.horizontal, 20)
 
                     Spacer(minLength: isCompact ? 20 : 32)
@@ -431,35 +407,33 @@ struct BrewView: View {
 
     // MARK: - Completed
 
+    @ViewBuilder
     private var completedContent: some View {
-        ScrollView {
-            if let tea = timerCoordinator.activeTea {
-                VStack(spacing: 20) {
-                    ZStack {
-                        Circle()
-                            .fill(tea.colorSlot.color.opacity(0.14))
-                            .frame(width: 96, height: 96)
-                        Image(systemName: "bell.fill")
-                            .font(.system(size: 36, weight: .medium))
-                            .foregroundStyle(tea.colorSlot.color)
+        if let tea = timerCoordinator.activeTea {
+            ScrollView {
+                VStack(spacing: 28) {
+                    VStack(spacing: 14) {
+                        TeaIconView(tea: tea, size: 72)
+                            .overlay(alignment: .bottomTrailing) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.title2)
+                                    .symbolRenderingMode(.palette)
+                                    .foregroundStyle(.white, SteeprPalette.accentSolid)
+                                    .background(Circle().fill(SteeprPalette.background).padding(-3))
+                                    .accessibilityHidden(true)
+                            }
+
+                        VStack(spacing: 4) {
+                            Text("Your \(tea.name) is ready")
+                                .font(.title.bold())
+                                .foregroundStyle(SteeprPalette.ink)
+                                .multilineTextAlignment(.center)
+
+                            Text("Infusion \(timerCoordinator.infusionNumber) complete")
+                                .font(.subheadline)
+                                .foregroundStyle(SteeprPalette.inkSecondary)
+                        }
                     }
-
-                    VStack(spacing: 8) {
-                        Text("Done!")
-                            .font(.largeTitle.bold())
-                            .foregroundStyle(SteeprPalette.ink)
-
-                        Text("Your \(tea.name) is ready.")
-                            .font(.title3)
-                            .foregroundStyle(SteeprPalette.inkSecondary)
-                            .multilineTextAlignment(.center)
-
-                        Text("Infusion \(timerCoordinator.infusionNumber) complete")
-                            .font(.footnote.weight(.medium))
-                            .foregroundStyle(SteeprPalette.accent)
-                    }
-
-                    reSteepSequenceHint(for: tea)
 
                     BrewJournalPrompt(
                         sessionID: timerCoordinator.currentSessionID,
@@ -467,58 +441,32 @@ struct BrewView: View {
                         context: .completion
                     )
 
-                    if shouldShowMilestonePrompt {
-                        Button {
-                            teaStore.markBrewMilestoneProPromptSeen()
-                            showingPaywall = true
-                        } label: {
-                            Label("Unlock full tea journal", systemImage: "sparkles")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(SteeprPalette.accent)
-                        .frame(maxWidth: 420)
-                    }
-
-                    HStack(spacing: 28) {
-                        SessionControlButton(
-                            systemImage: "checkmark",
-                            label: "Done",
-                            style: .secondary
-                        ) {
-                            timerCoordinator.done()
-                        }
-
-                        SessionControlButton(
-                            systemImage: "arrow.clockwise",
-                            label: nextInfusionTitle(for: tea),
-                            style: .primary
-                        ) {
-                            timerCoordinator.reSteep(preferences: teaStore.preferences)
-                        }
-                    }
+                    completionHint(for: tea)
                 }
-                .padding(.horizontal, 24)
+                .padding(.horizontal, 16)
                 .padding(.vertical, 28)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                BottomActionBar {
+                    Button("Done") {
+                        timerCoordinator.done()
+                    }
+                    .buttonStyle(SteeprButtonStyle(kind: .secondary))
+
+                    Button {
+                        timerCoordinator.reSteep(preferences: teaStore.preferences)
+                    } label: {
+                        Label(nextInfusionTitle(for: tea), systemImage: "arrow.clockwise")
+                    }
+                    .buttonStyle(SteeprButtonStyle())
+                }
             }
         }
-        .frame(maxWidth: 640)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     // MARK: - Helpers
-
-    private func statusLine(for tea: Tea) -> String {
-        let time = timerCoordinator.formattedTime()
-        switch timerCoordinator.state {
-        case .paused:
-            return "Paused · \(time) remaining"
-        case .running:
-            return "Steeping · \(time) remaining"
-        default:
-            return tea.name
-        }
-    }
 
     private func togglePause() {
         if timerCoordinator.state == .running {
@@ -534,22 +482,33 @@ struct BrewView: View {
     }
 
     @ViewBuilder
-    private func reSteepSequenceHint(for tea: Tea) -> some View {
-        if tea.supportsGuidedReSteep {
+    private func completionHint(for tea: Tea) -> some View {
+        if shouldShowMilestonePrompt {
+            proLink("Unlock full tea journal") {
+                teaStore.markBrewMilestoneProPromptSeen()
+            }
+        } else if tea.supportsGuidedReSteep {
             if teaStore.preferences.proPurchased {
                 Text("Next guided steep: \(formatDuration(nextInfusionSeconds(for: tea))).")
                     .font(.footnote)
                     .foregroundStyle(SteeprPalette.inkSecondary)
             } else {
-                Button {
-                    showingPaywall = true
-                } label: {
-                    Label("Unlock guided infusion timing", systemImage: "sparkles")
-                }
-                .buttonStyle(.bordered)
-                .tint(SteeprPalette.accent)
+                proLink("Unlock guided infusion timing")
             }
         }
+    }
+
+    private func proLink(_ title: LocalizedStringKey, onTap: @escaping () -> Void = {}) -> some View {
+        Button {
+            onTap()
+            showingPaywall = true
+        } label: {
+            Label(title, systemImage: "sparkles")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(SteeprPalette.accent)
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(.plain)
     }
 
     private func nextInfusionTitle(for tea: Tea) -> String {
@@ -610,6 +569,7 @@ struct BrewView: View {
 }
 
 private struct RecentBrewRow: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let session: BrewSession
     let tea: Tea
     let onBrewAgain: () -> Void
@@ -620,72 +580,55 @@ private struct RecentBrewRow: View {
 
     var body: some View {
         Button(action: onBrewAgain) {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
-                    TeaIconView(tea: tea, size: 44)
+            HStack(spacing: 12) {
+                TeaIconView(tea: tea, size: 44)
 
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(tea.name)
-                            .font(.headline)
-                            .foregroundStyle(SteeprPalette.ink)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(tea.name)
+                        .font(.headline)
+                        .foregroundStyle(SteeprPalette.ink)
 
-                        HStack(spacing: 6) {
-                            Text("Last brewed")
-                            Text(completedAt, style: .relative)
-                            Text("•")
-                            Label(formatDuration(tea.effectiveSteepSeconds), systemImage: "clock")
-                        }
-                        .font(.footnote)
-                        .foregroundStyle(SteeprPalette.inkSecondary)
-                    }
-
-                    Spacer(minLength: 0)
-
-                    Image(systemName: "play.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 34, height: 34)
-                        .background(Circle().fill(SteeprPalette.accentSolid))
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 10) {
-                        TeaIconView(tea: tea, size: 40)
-                        Text(tea.name)
-                            .font(.headline)
-                            .foregroundStyle(SteeprPalette.ink)
-                        Spacer()
-                        Image(systemName: "play.fill")
-                            .foregroundStyle(SteeprPalette.accentSolid)
-                    }
-
-                    Text("Last brewed \(completedAt.formatted(.relative(presentation: .named))) · \(formatDuration(tea.effectiveSteepSeconds))")
+                    Text("\(formatDuration(tea.effectiveSteepSeconds)) · \(completedAt.formatted(.relative(presentation: .named)))")
                         .font(.footnote)
                         .foregroundStyle(SteeprPalette.inkSecondary)
                 }
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "play.fill")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(SteeprPalette.accentSolid))
             }
+            .padding(14)
+            .steeprCard()
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .padding(14)
-        .background(SteeprPalette.surface)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(SteeprPalette.controlStroke, lineWidth: 1)
-        }
         .accessibilityLabel("Brew \(tea.name) again, \(formatDuration(tea.effectiveSteepSeconds))")
         .accessibilityHint("Starts a new timer using your current timing")
     }
 }
 
+/// Every card has the same lines, so the grid stays even.
 private struct FavoriteTeaCard: View {
     let tea: Tea
     let useCelsius: Bool
-    var lastBrewedAt: Date? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            TeaIconView(tea: tea, size: 52)
+            HStack(alignment: .top) {
+                TeaIconView(tea: tea, size: 48)
+                Spacer(minLength: 0)
+                if tea.preferredSteepSeconds != nil {
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(SteeprPalette.accent)
+                        .accessibilityLabel("Your timing")
+                }
+            }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(tea.name)
@@ -695,30 +638,11 @@ private struct FavoriteTeaCard: View {
                     .minimumScaleFactor(0.82)
 
                 TeaMetaLine(tea: tea, useCelsius: useCelsius)
-
-                if tea.preferredSteepSeconds != nil {
-                    Label("Your timing", systemImage: "slider.horizontal.3")
-                        .font(.caption)
-                        .foregroundStyle(SteeprPalette.accent)
-                }
-
-                if let lastBrewedAt {
-                    Text("Brewed \(lastBrewedAt.formatted(.relative(presentation: .named)))")
-                        .font(.caption)
-                        .foregroundStyle(SteeprPalette.inkSecondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.82)
-                }
             }
         }
         .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 134, alignment: .leading)
-        .background(SteeprPalette.surface)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(SteeprPalette.controlStroke, lineWidth: 1)
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .steeprCard()
         .accessibilityElement(children: .combine)
     }
 }

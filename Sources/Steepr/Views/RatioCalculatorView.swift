@@ -81,12 +81,7 @@ struct RatioCalculatorView: View {
                 .pickerStyle(.segmented)
             }
             .padding(14)
-            .background(SteeprPalette.surface)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .stroke(SteeprPalette.controlStroke.opacity(0.7), lineWidth: 1)
-            }
+            .steeprCard()
         }
         .frame(maxWidth: 420)
         .onChange(of: millilitres) { reportUse() }
