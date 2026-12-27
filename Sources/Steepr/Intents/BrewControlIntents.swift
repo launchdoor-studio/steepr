@@ -22,7 +22,7 @@ enum BrewControl {
 
         switch self {
         case .pause:
-            coordinator.pause()
+            coordinator.pause(fromWidget: true)
         case .resume:
             coordinator.resume(preferences: preferences)
         case .cancel:

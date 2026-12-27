@@ -35,6 +35,26 @@ final class BrewControlTests: XCTestCase {
         XCTAssertEqual(resumed.secondsRemaining, paused.secondsRemaining, accuracy: 1)
     }
 
+    func testPauseNeverShowsMoreTimeThanTheClockDid() async throws {
+        let running = TimerCoordinator()
+        running.start(tea, preferences: .defaults)
+        try await Task.sleep(for: .milliseconds(300))
+        let endDate = try XCTUnwrap(savedTimer().endDate)
+
+        let paused = TimerCoordinator()
+        await BrewControl.pause.perform(on: paused, sessionStore: nil)
+
+        let left = endDate.timeIntervalSinceNow
+        XCTAssertLessThanOrEqual(Double(paused.secondsRemaining), left)
+        XCTAssertGreaterThan(Double(paused.secondsRemaining), left - 1.1)
+        XCTAssertEqual(try savedTimer().pausedRemainingSeconds, paused.secondsRemaining)
+    }
+
+    private func savedTimer() throws -> ActiveTimerSnapshot {
+        let data = try XCTUnwrap(AppGroup.userDefaults.data(forKey: ActiveTimerSnapshot.storageKey))
+        return try JSONDecoder().decode(ActiveTimerSnapshot.self, from: data)
+    }
+
     func testCancelAfterRelaunchClearsTheBrewAndRecordsItOnce() async {
         let store = BrewSessionStore(modelContainer: SteeprModelContainer.make(inMemory: true))
         TimerCoordinator().start(tea, preferences: .defaults)

@@ -152,9 +152,14 @@ final class TimerCoordinator: ObservableObject {
         }
     }
 
-    func pause() {
+    /// Widgets and the Lock Screen redraw a moment after the pause, and their clock may tick
+    /// in between. Pausing on the next second down keeps the time from jumping back up.
+    func pause(fromWidget: Bool = false) {
         guard state == .running else { return }
         refreshRemaining()
+        if fromWidget {
+            secondsRemaining = max(1, secondsRemaining - 1)
+        }
         pausedRemainingSeconds = secondsRemaining
         state = .paused
         endDate = nil
