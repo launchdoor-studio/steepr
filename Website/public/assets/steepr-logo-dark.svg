@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 238" width="1024" height="1024">
   <title>Steepr</title>
   <rect width="238" height="238" fill="#f4efe3"/>
-  <path d="M159 103 Q207 92 196 121 Q189 151 157 135" fill="none" stroke="#2a4a34" stroke-width="15"/>
-  <circle cx="99" cy="119" r="67.5" fill="#2a4a34"/>
-  <circle cx="99" cy="119" r="52.5" fill="#b08650"/>
-  <path d="M99 68 A50 50 0 0 1 145 136" fill="none" stroke="#f4efe3" stroke-width="8" stroke-linecap="round"/>
+  <g transform="translate(14 6) rotate(-45 99 119)">
+    <path d="M159 103 Q207 92 196 121 Q189 151 157 135" fill="none" stroke="#2a4a34" stroke-width="15"/>
+    <circle cx="99" cy="119" r="67.5" fill="#2a4a34"/>
+    <circle cx="99" cy="119" r="52.5" fill="#b08650"/>
+    <path d="M99 68 A50 50 0 0 1 145 136" fill="none" stroke="#f4efe3" stroke-width="8" stroke-linecap="round"/>
+  </g>
 </svg>
