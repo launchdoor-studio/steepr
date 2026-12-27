@@ -15,9 +15,10 @@ Then run the website with `npm run dev` in `Website/`. In development the form p
 ## Read the list
 
 ```sh
-npx wrangler d1 execute steepr-waitlist --remote --command "SELECT count(*) FROM signups"
-npx wrangler d1 execute steepr-waitlist --remote --command "SELECT source, count(*) AS signups FROM signups GROUP BY source ORDER BY signups DESC"
+./signups.sh
 ```
+
+It shows the total, and the signups from each page. `direct` means they didn't come from another page on the site.
 
 ## Remove someone
 
