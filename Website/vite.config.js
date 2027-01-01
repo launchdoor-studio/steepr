@@ -7,19 +7,21 @@ import { guides } from './src/tea-data.js'
 
 // Each page and the date its content last changed, for the sitemap.
 const pages = {
-  '': '2026-12-27',
+  '': '2027-01-01',
   teas: '2026-12-27',
   'tea-ratio-calculator': '2026-12-27',
   'tea-water-temperature': '2026-12-27',
   app: '2026-12-27',
   android: '2026-12-27',
-  blog: '2026-12-27',
-  'blog/tea-steeping-times': '2026-12-27',
-  'blog/apple-watch-tea-timer': '2026-12-27',
+  blog: '2027-01-01',
+  'blog/tea-steeping-times': '2027-01-01',
+  'blog/apple-watch-tea-timer': '2027-01-01',
+  'blog/how-many-times-can-you-steep-tea': '2027-01-01',
+  'blog/best-tea-timer-apps': '2027-01-01',
   support: '2026-06-05',
   privacy: '2026-12-27'
 }
-const teaPagesUpdated = '2026-12-27'
+const teaPagesUpdated = '2027-01-01'
 
 for (const slug of Object.keys(guides)) pages[`tea/${slug}`] = teaPagesUpdated
 

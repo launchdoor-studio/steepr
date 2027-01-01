@@ -93,6 +93,7 @@ export const teaPage = (slug) => {
           <h2>${guide.whisked ? 'Can you use it twice?' : tea.family === 'herbal' ? 'Can you steep it again?' : 'Steeping the leaves again'}</h2>
           ${resteepTimes(tea, guide)}
           <p>${guide.resteep}</p>
+          ${guide.whisked ? '' : '<p>Compare it with other teas in <a href="/blog/how-many-times-can-you-steep-tea/">how many times you can steep tea leaves</a>.</p>'}
           <h2>Common mistakes</h2>
           <dl class="mistakes">
             ${guide.mistakes.map(([mistake, fix]) => `<div><dt>${mistake}</dt><dd>${fix}</dd></div>`).join('\n            ')}
